@@ -1988,12 +1988,16 @@ function openWhen() {
   // a new letter behind every envelope each day; "opened" marks start fresh too
   const day = Math.floor((new Date(now().toDateString()) - new Date(parseLocal(DATA.met).toDateString())) / 864e5);
   const saved = store.get("owDay", null), read = new Set(saved && saved.day === day ? saved.read : []);
-  const pick = (o, k) => { const t = o.texts || [o.text]; return t[(day + k * 3) % t.length].replace("{days}", day); };
+  // each envelope moves on to a letter she hasn't read yet every new day she opens it, so with ~90 letters
+  // behind each one nothing comes back for months; if the phone forgets, it carries on from the day count
+  const turn = k => { const s = store.get("ow_" + k, null); return s && typeof s.n === "number" ? s : { n: day + k * 11, last: -1 }; };
+  const pick = (o, k) => { const t = o.texts || [o.text], n = turn(k).n; return t[((n % t.length) + t.length) % t.length].replace("{days}", day); };
+  const advance = k => { const s = turn(k); if (s.last !== day) { if (s.last >= 0) s.n++; s.last = day; store.set("ow_" + k, s); } };
   $("#envs").innerHTML = L.map((o, k) => `<button class="ow${read.has(k) ? " read" : ""}" type="button" data-k="${k}"><span class="i">${o.icon}</span><small>Open when…</small><span></span></button>`).join("");
   $("#envs").querySelectorAll(".ow").forEach(b => {
     const o = L[+b.dataset.k]; b.querySelector("span:last-child").textContent = o.label;
     b.onclick = () => {
-      const k = +b.dataset.k; read.add(k); store.set("owDay", { day, read: [...read] }); b.classList.add("read");
+      const k = +b.dataset.k; advance(k); read.add(k); store.set("owDay", { day, read: [...read] }); b.classList.add("read");
       modal(`<span class="pill" style="background:#ffe4e8;color:#b5182f">${o.icon} Open when ${esc(o.label)}</span><p class="day" dir="ltr">Today's letter ✨</p><p class="body">${esc(pick(o, k))}</p><p class="sign">— ${esc(DATA.from || "أنا")} 🤍</p>` + waBtn(`✉️ فتحت جواب «Open when ${o.label}» ${o.icon}\n«${firstLine(pick(o, k))}»`));
     };
   });
