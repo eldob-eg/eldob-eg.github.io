@@ -548,7 +548,7 @@ body.lite .name{filter:none}
   background:repeating-conic-gradient(rgba(255,240,200,.55) 0 6deg,transparent 6deg 18deg);border-radius:50%;
   -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 40s linear infinite}
 #dawn .hills{position:absolute;left:0;right:0;bottom:0;height:24vh;background:radial-gradient(60% 100% at 20% 100%,#3a3a7a 60%,transparent 61%),radial-gradient(70% 110% at 78% 100%,#2a2a62 60%,transparent 61%),linear-gradient(#0000 60%,#1f2050 60%)}
-#dawn .mcard2{position:relative;z-index:2;width:min(420px,92vw);margin-bottom:12vh;padding:26px 22px 22px;border-radius:22px;text-align:center;color:#3a2a1a;
+#dawn .mcard2{position:relative;z-index:2;width:min(420px,92vw);margin-bottom:12vh;max-height:calc(88vh - 70px);max-height:calc(88svh - 70px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:26px 22px 22px;border-radius:22px;text-align:center;color:#3a2a1a;
   background:repeating-linear-gradient(180deg,transparent 0 35px,rgba(200,140,100,.18) 35px 36px),linear-gradient(170deg,#fffdf6,#fbeedd);
   box-shadow:0 30px 80px rgba(0,0,0,.35);opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
 #dawn.card .mcard2{opacity:1;transform:none}
