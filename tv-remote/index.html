@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="الريموت">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>ريموت التليفزيون</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #181b22; --btn: #232733; --btn-hi: #2e3442;
+    --text: #e9ecf2; --muted: #8b93a7; --accent: #3d8bfd; --red: #e5484d; --green: #30a46c;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+  body { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  .wrap { max-width: 420px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 16px 28px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+  .tv { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; }
+  .dot.on { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .tv-name { font-weight: 700; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tv-sub { font-size: 12px; color: var(--muted); }
+  .icon-btn { background: var(--btn); border: 0; color: var(--text); width: 42px; height: 42px;
+    border-radius: 12px; font-size: 20px; cursor: pointer; flex: none; }
+
+  button.k { background: var(--btn); color: var(--text); border: 0; border-radius: var(--radius);
+    font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center;
+    justify-content: center; gap: 6px; transition: transform .06s, background .1s; font-family: inherit; }
+  button.k:active, button.k.pressed { transform: scale(.94); background: var(--btn-hi); }
+  button.k svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2;
+    stroke-linecap: round; stroke-linejoin: round; }
+
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+  .row3 .k { height: 56px; }
+  .power { background: var(--red) !important; color: #fff !important; }
+
+  /* الدائرة: اتجاهاتها ثابتة يمين وشمال فعلي */
+  .dpad { direction: ltr; position: relative; width: 260px; height: 260px; margin: 0 auto 22px;
+    border-radius: 50%; background: var(--panel); display: grid;
+    grid-template: 1fr 1.1fr 1fr / 1fr 1.1fr 1fr; padding: 8px; gap: 2px; }
+  .dpad .k { background: transparent; border-radius: 30px; }
+  .dpad .k:active, .dpad .k.pressed { background: var(--btn-hi); }
+  .dpad .up { grid-area: 1 / 2; } .dpad .left { grid-area: 2 / 1; }
+  .dpad .right { grid-area: 2 / 3; } .dpad .down { grid-area: 3 / 2; }
+  .dpad .ok { grid-area: 2 / 2; background: var(--btn) !important; border-radius: 50%;
+    font-size: 18px; box-shadow: 0 4px 14px #0007; }
+  .dpad .ok:active, .dpad .ok.pressed { background: var(--accent) !important; }
+
+  .nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+  .nav .k { height: 52px; font-size: 14px; }
+
+  .rockers { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; margin-bottom: 22px; }
+  .rocker { background: var(--btn); border-radius: 30px; display: flex; flex-direction: column; overflow: hidden; }
+  .rocker .k { background: transparent; border-radius: 0; height: 62px; font-size: 26px; }
+  .rocker .lbl { text-align: center; font-size: 12px; color: var(--muted); padding: 2px 0; }
+  .mute { width: 62px; height: 62px; border-radius: 50% !important; }
+
+  .media { direction: ltr; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 22px; }
+  .media .k { height: 48px; border-radius: 14px; }
+  .media .k svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
+
+  .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+  .apps .k { height: 48px; font-size: 14px; }
+  .yt { background: #c4302b !important; color: #fff !important; }
+  .nf { background: #111 !important; color: #e50914 !important; border: 1px solid #333 !important; font-weight: 800 !important; }
+  .pv { background: #1a98ff !important; color: #fff !important; }
+
+  details { background: var(--panel); border-radius: var(--radius); padding: 4px 12px; margin-bottom: 14px; }
+  summary { cursor: pointer; padding: 12px 4px; color: var(--muted); font-size: 14px; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "▾"; float: left; }
+  details[open] summary::after { content: "▴"; }
+  .nums { direction: ltr; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-bottom: 12px; }
+  .nums .k { height: 52px; font-size: 20px; }
+  .extra { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-bottom: 12px; }
+  .extra .k { height: 46px; font-size: 13px; }
+
+  /* الإعدادات */
+  .sheet-bg { position: fixed; inset: 0; background: #000a; display: none; z-index: 10; }
+  .sheet-bg.open { display: block; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 460px; margin: 0 auto; background: var(--panel);
+    border-radius: 22px 22px 0 0; padding: 20px 18px max(24px, env(safe-area-inset-bottom)); z-index: 11;
+    transform: translateY(105%); visibility: hidden; transition: transform .22s ease, visibility 0s .22s; max-height: 88vh; overflow-y: auto; }
+  .sheet.open { transform: none; visibility: visible; transition: transform .22s ease; }
+  .sheet h2 { margin: 0 0 14px; font-size: 18px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .field input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid #2c3140;
+    border-radius: 12px; padding: 12px; font-size: 16px; direction: ltr; text-align: left; font-family: inherit; }
+  .field input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .actions .k { height: 48px; }
+  .primary { background: var(--accent) !important; color: #fff !important; }
+  .found { display: grid; gap: 8px; margin-bottom: 14px; }
+  .found button { text-align: right; background: var(--bg); border: 1px solid #2c3140; color: var(--text);
+    border-radius: 12px; padding: 12px; cursor: pointer; font-family: inherit; font-size: 14px; }
+  .found small { color: var(--muted); display: block; direction: ltr; text-align: right; }
+  .help { font-size: 13px; color: var(--muted); line-height: 1.8; background: var(--bg); border-radius: 12px; padding: 12px 14px; }
+  .help b { color: var(--text); }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%); background: #2b303c;
+    color: var(--text); padding: 12px 18px; border-radius: 14px; font-size: 14px; max-width: 92vw; z-index: 20;
+    box-shadow: 0 8px 24px #0009; visibility: hidden; transition: transform .2s, visibility 0s .2s; text-align: center; line-height: 1.6; }
+  .toast.show { transform: translate(-50%, 0); visibility: visible; transition: transform .2s; }
+  .toast.err { background: #4a1f24; }
+  .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-top-color: transparent;
+    border-radius: 50%; animation: s .8s linear infinite; vertical-align: -2px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+
+  .steps { display: grid; gap: 14px; margin-bottom: 14px; }
+  .step { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; }
+  .step .num { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; margin-top: 9px; }
+  .step p { margin: 8px 2px 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .step p b { color: var(--text); }
+  .linkbtn { height: 48px; width: 100%; display: flex; align-items: center; justify-content: center;
+    text-decoration: none; color: var(--text); background: var(--btn-hi); border-radius: var(--radius);
+    font-size: 15px; font-weight: 600; }
+  .linkbtn:active { transform: scale(.97); }
+  .toast a { color: #9cc3ff; font-weight: 600; }
+  .linkbtn.disabled { opacity: .45; }
+  .wrap { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="tv">
+      <span class="dot" id="dot"></span>
+      <div style="min-width:0">
+        <div class="tv-name" id="tvName">ريموت التليفزيون</div>
+        <div class="tv-sub" id="tvSub">اضغط ⚙️ عشان تربط الشاشة</div>
+      </div>
+    </div>
+    <button class="icon-btn" id="openSettings" aria-label="الإعدادات">⚙️</button>
+  </header>
+
+  <div class="row3">
+    <button class="k power" data-action="power" aria-label="تشغيل / إيقاف">
+      <svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+    </button>
+    <button class="k" data-key="KEY_SOURCE">المصدر</button>
+    <button class="k" data-key="KEY_HOME" aria-label="الرئيسية">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+    </button>
+  </div>
+
+  <div class="dpad">
+    <button class="k up" data-key="KEY_UP" data-repeat aria-label="فوق"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button class="k left" data-key="KEY_LEFT" data-repeat aria-label="شمال"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="k ok" data-key="KEY_ENTER">OK</button>
+    <button class="k right" data-key="KEY_RIGHT" data-repeat aria-label="يمين"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="k down" data-key="KEY_DOWN" data-repeat aria-label="تحت"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+
+  <div class="nav">
+    <button class="k" data-key="KEY_RETURN">↩ رجوع</button>
+    <button class="k" data-key="KEY_MENU">القائمة</button>
+    <button class="k" data-key="KEY_EXIT">خروج</button>
+  </div>
+
+  <div class="rockers">
+    <div class="rocker">
+      <button class="k" data-key="KEY_VOLUP" data-repeat aria-label="علّي الصوت">+</button>
+      <div class="lbl">الصوت</div>
+      <button class="k" data-key="KEY_VOLDOWN" data-repeat aria-label="وطّي الصوت">−</button>
+    </div>
+    <button class="k mute" data-key="KEY_MUTE" aria-label="كتم الصوت">
+      <svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+    </button>
+    <div class="rocker">
+      <button class="k" data-key="KEY_CHUP" data-repeat aria-label="القناة اللي بعدها">˄</button>
+      <div class="lbl">القناة</div>
+      <button class="k" data-key="KEY_CHDOWN" data-repeat aria-label="القناة اللي قبلها">˅</button>
+    </div>
+  </div>
+
+  <div class="media">
+    <button class="k" data-key="KEY_REWIND" aria-label="ترجيع"><svg viewBox="0 0 24 24"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg></button>
+    <button class="k" data-key="KEY_PLAY" aria-label="تشغيل"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg></button>
+    <button class="k" data-key="KEY_PAUSE" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+    <button class="k" data-key="KEY_STOP" aria-label="إيقاف"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button>
+    <button class="k" data-key="KEY_FF" aria-label="تقديم"><svg viewBox="0 0 24 24"><path d="M13 6v12l9-6zM3 6v12l9-6z"/></svg></button>
+  </div>
+
+  <div class="apps">
+    <button class="k yt" data-app="youtube">YouTube</button>
+    <button class="k nf" data-app="netflix">NETFLIX</button>
+    <button class="k pv" data-app="prime">Prime Video</button>
+  </div>
+
+  <details>
+    <summary>الأرقام</summary>
+    <div class="nums">
+      <button class="k" data-key="KEY_1">1</button><button class="k" data-key="KEY_2">2</button><button class="k" data-key="KEY_3">3</button>
+      <button class="k" data-key="KEY_4">4</button><button class="k" data-key="KEY_5">5</button><button class="k" data-key="KEY_6">6</button>
+      <button class="k" data-key="KEY_7">7</button><button class="k" data-key="KEY_8">8</button><button class="k" data-key="KEY_9">9</button>
+      <button class="k" data-key="KEY_PRECH" style="font-size:13px">السابقة</button>
+      <button class="k" data-key="KEY_0">0</button>
+      <button class="k" data-key="KEY_CH_LIST" style="font-size:13px">القنوات</button>
+    </div>
+  </details>
+
+  <details>
+    <summary>زراير زيادة</summary>
+    <div class="extra">
+      <button class="k" data-key="KEY_INFO">معلومات</button>
+      <button class="k" data-key="KEY_GUIDE">الدليل</button>
+      <button class="k" data-key="KEY_TOOLS">أدوات</button>
+      <button class="k" data-key="KEY_CAPTION">الترجمة</button>
+      <button class="k" data-key="KEY_PICTURE_SIZE">حجم الصورة</button>
+      <button class="k" data-key="KEY_HDMI">HDMI</button>
+      <button class="k" data-key="KEY_RED" style="color:#ff6b6b">● أحمر</button>
+      <button class="k" data-key="KEY_GREEN" style="color:#4cd28c">● أخضر</button>
+      <button class="k" data-key="KEY_YELLOW" style="color:#ffd84d">● أصفر</button>
+    </div>
+  </details>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="الإعدادات">
+  <h2>ربط التليفزيون</h2>
+  <div class="field">
+    <label for="ip">عنوان التليفزيون (IP)</label>
+    <input id="ip" inputmode="decimal" placeholder="192.168.1.50" autocomplete="off">
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="num">1</span>
+      <div>
+        <a class="k linkbtn" id="trustLink" href="#" target="_blank" rel="noopener">افتح صفحة التليفزيون</a>
+        <p>هتظهرلك رسالة إن الاتصال مش آمن، ودي طبيعية لأنها شاشتك. دوس <b>إظهار التفاصيل</b> ثم <b>زيارة هذا الموقع</b> ووافق. لما تشوف كلام كتير بالإنجليزي ارجع للصفحة دي.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="num">2</span>
+      <div>
+        <button class="k primary" id="saveBtn" style="width:100%;height:48px">حفظ وربط</button>
+        <p>هتظهر رسالة على التليفزيون، اختار <b>سماح (Allow)</b>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="actions" style="grid-template-columns:1fr">
+    <button class="k" id="closeSettings">قفل</button>
+  </div>
+  <div class="help">
+    <b>عنوان الـ IP</b> تلاقيه في التليفزيون: الإعدادات ← عام ← الشبكة ← حالة الشبكة ← إعدادات IP.<br>
+    الآيفون والتليفزيون لازم يكونوا على <b>نفس الواي فاي</b>.<br>
+    <b>عشان يبقى زي التطبيق:</b> بعد ما يشتغل، دوس زرار المشاركة في Safari ← <b>إضافة إلى الشاشة الرئيسية</b>.<br>
+    <b>ملحوظة:</b> من المتصفح مقدرش أشغّل الشاشة وهي مقفولة؛ زرار التشغيل بيقفلها بس.
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const APP_NAME = "Eldob Remote";
+  const APPS = { youtube: "111299001912", netflix: "3201907018807", prime: "3201910019365" };
+  const IP_RE = /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/;
+  const store = {
+    get(k) { try { return localStorage.getItem(k) || ""; } catch { return ""; } },
+    set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} },
+  };
+  let ip = store.get("tv_ip");
+  let token = store.get("tv_token");
+  let ws = null, connecting = null, toastTimer;
+
+  const trustUrl = (addr) => `https://${addr}:8002/api/v2/`;
+  const buzz = () => navigator.vibrate && navigator.vibrate(12);
+
+  function toast(html, err = false, ms = 2600) {
+    const t = $("toast");
+    t.innerHTML = html;
+    t.classList.toggle("err", err);
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    if (ms) toastTimer = setTimeout(() => t.classList.remove("show"), ms);
+  }
+  const hideToast = () => $("toast").classList.remove("show");
+
+  function render() {
+    const on = !!(ws && ws.readyState === 1);
+    $("dot").classList.toggle("on", on);
+    $("tvName").textContent = ip ? "تليفزيون سامسونج" : "ريموت التليفزيون";
+    $("tvSub").textContent = !ip ? "اضغط ⚙️ عشان تربط الشاشة" : on ? "متصل — " + ip : (token ? "جاهز — " : "لسه محتاج ربط — ") + ip;
+  }
+
+  function connect() {
+    if (ws && ws.readyState === 1) return Promise.resolve(ws);
+    if (connecting) return connecting;
+    if (!ip) return Promise.reject(new Error("setup"));
+    connecting = new Promise((resolve, reject) => {
+      let url = `wss://${ip}:8002/api/v2/channels/samsung.remote.control?name=${btoa(APP_NAME)}`;
+      if (token) url += "&token=" + encodeURIComponent(token);
+      let sock, opened = false, done = false;
+      const fail = (code) => {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        try { sock.close(); } catch {}
+        reject(new Error(code));
+      };
+      const timer = setTimeout(() => fail(opened ? "timeout" : "cert"), 35000);
+      try { sock = new WebSocket(url); } catch { clearTimeout(timer); return reject(new Error("cert")); }
+      sock.onopen = () => {
+        opened = true;
+        if (!token) toast('<span class="spin"></span> بصّ على التليفزيون واختار <b>سماح (Allow)</b>', false, 0);
+      };
+      sock.onmessage = (ev) => {
+        let msg; try { msg = JSON.parse(ev.data); } catch { return; }
+        if (msg.event === "ms.channel.connect") {
+          const t = msg.data && msg.data.token;
+          if (t) { token = t; store.set("tv_token", t); }
+          if (!done) { done = true; clearTimeout(timer); ws = sock; render(); resolve(sock); }
+        } else if (msg.event === "ms.channel.unauthorized") fail("denied");
+        else if (msg.event === "ms.channel.timeOut") fail("timeout");
+      };
+      sock.onclose = () => {
+        if (ws === sock) { ws = null; render(); }
+        fail(opened ? "closed" : "cert");
+      };
+    }).finally(() => { connecting = null; });
+    return connecting;
+  }
+
+  function explain(err) {
+    const code = err && err.message;
+    if (code === "setup") { toast("اربط التليفزيون الأول من ⚙️", true); openSheet(); return; }
+    if (code === "denied") return toast("التليفزيون رفض الاتصال. في الشاشة: الإعدادات ← عام ← إدارة الأجهزة الخارجية ← مدير اتصال الجهاز ← قائمة الأجهزة، وخلّي <b>Eldob Remote</b> مسموح.", true, 9000);
+    if (code === "timeout") return toast("محدش وافق على الرسالة اللي على التليفزيون. جرّب تاني واختار <b>سماح</b>.", true, 6000);
+    toast(`مش قادر أوصل للتليفزيون.<br>اتأكد إنه شغال وعلى نفس الواي فاي، ولو دي أول مرة <a href="${trustUrl(ip)}" target="_blank" rel="noopener" style="color:#9cc3ff">افتح صفحة التليفزيون</a> ووافق على التحذير.`, true, 9000);
+  }
+
+  async function sendRaw(payload) {
+    const sock = await connect();
+    sock.send(JSON.stringify(payload));
+  }
+
+  const sendKey = (key) => sendRaw({
+    method: "ms.remote.control",
+    params: { Cmd: "Click", DataOfCmd: key, Option: "false", TypeOfRemote: "SendRemoteKey" },
+  });
+
+  let queue = Promise.resolve();
+  function enqueue(fn) {
+    queue = queue.then(fn).then(() => { if (!$("toast").classList.contains("err")) hideToast(); }, explain);
+    return queue;
+  }
+
+  // ضغط + ضغط مطوّل يكرر (للصوت والأسهم)
+  document.querySelectorAll("button.k[data-key]").forEach((btn) => {
+    const key = btn.dataset.key;
+    const repeat = btn.hasAttribute("data-repeat");
+    let holdTimer, repTimer, fired = false;
+    const stop = () => { clearTimeout(holdTimer); clearInterval(repTimer); btn.classList.remove("pressed"); };
+    btn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      btn.classList.add("pressed"); buzz(); fired = true;
+      enqueue(() => sendKey(key));
+      if (repeat) holdTimer = setTimeout(() => { repTimer = setInterval(() => enqueue(() => sendKey(key)), 170); }, 420);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => btn.addEventListener(ev, stop));
+    btn.addEventListener("click", () => { if (fired) { fired = false; return; } enqueue(() => sendKey(key)); });
+    btn.addEventListener("contextmenu", (e) => e.preventDefault());
+  });
+
+  document.querySelector("[data-action=power]").addEventListener("click", () => {
+    buzz();
+    enqueue(() => sendKey("KEY_POWER"));
+  });
+
+  document.querySelectorAll("[data-app]").forEach((btn) => btn.addEventListener("click", () => {
+    buzz();
+    enqueue(async () => {
+      await sendRaw({ method: "ms.channel.emit",
+        params: { event: "ed.apps.launch", to: "host", data: { appId: APPS[btn.dataset.app], action_type: "DEEP_LINK" } } });
+      toast("بيفتح " + btn.textContent + "…");
+    });
+  }));
+
+  // الإعدادات
+  function syncTrustLink() {
+    const v = $("ip").value.trim();
+    const ok = IP_RE.test(v);
+    $("trustLink").href = ok ? trustUrl(v) : "#";
+    $("trustLink").classList.toggle("disabled", !ok);
+  }
+  function openSheet() {
+    $("ip").value = ip; syncTrustLink();
+    $("sheet").classList.add("open"); $("sheetBg").classList.add("open");
+  }
+  function closeSheet() { $("sheet").classList.remove("open"); $("sheetBg").classList.remove("open"); }
+  $("openSettings").onclick = openSheet;
+  $("closeSettings").onclick = closeSheet;
+  $("sheetBg").onclick = closeSheet;
+  $("ip").addEventListener("input", syncTrustLink);
+  $("trustLink").addEventListener("click", (e) => {
+    if ($("trustLink").classList.contains("disabled")) { e.preventDefault(); toast("اكتب عنوان الـ IP صح الأول", true); }
+  });
+
+  $("saveBtn").onclick = async () => {
+    const v = $("ip").value.trim();
+    if (!IP_RE.test(v)) { toast("اكتب عنوان الـ IP صح، زي 192.168.1.50", true); return; }
+    if (v !== ip) {
+      if (ws) { try { ws.close(); } catch {} ws = null; }
+      ip = v; token = ""; store.set("tv_ip", ip); store.set("tv_token", "");
+    }
+    render();
+    const b = $("saveBtn"); b.disabled = true;
+    toast('<span class="spin"></span> بنوصل بالتليفزيون…', false, 0);
+    try {
+      await connect();
+      closeSheet();
+      toast("تمام! الريموت اتربط بالتليفزيون ✅");
+    } catch (e) { explain(e); }
+    finally { b.disabled = false; }
+  };
+
+  // كيبورد
+  const keymap = { ArrowUp: "KEY_UP", ArrowDown: "KEY_DOWN", ArrowLeft: "KEY_LEFT", ArrowRight: "KEY_RIGHT",
+    Enter: "KEY_ENTER", Backspace: "KEY_RETURN", Escape: "KEY_RETURN", "+": "KEY_VOLUP", "=": "KEY_VOLUP",
+    "-": "KEY_VOLDOWN", m: "KEY_MUTE", h: "KEY_HOME", " ": "KEY_PLAY" };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" || $("sheet").classList.contains("open")) return;
+    const k = keymap[e.key] || (/^[0-9]$/.test(e.key) ? "KEY_" + e.key : null);
+    if (k) { e.preventDefault(); enqueue(() => sendKey(k)); }
+  });
+
+  // لما ترجع للصفحة بعد ما الآيفون قفل الاتصال
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+
+  render();
+  if (!ip) openSheet();
+}
+</script>
+</body>
+</html>
