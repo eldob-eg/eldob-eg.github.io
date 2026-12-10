@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>اقتراحات اللوجو</title>
+<style>
+@font-face{font-family:Ruqaa;src:url(fonts/aref-ruqaa-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Kufi;src:url(fonts/reem-kufi-arabic-600-normal.woff2);font-weight:600}
+*{box-sizing:border-box;margin:0}
+body{background:#050608;color:#eee;font-family:Amiri,serif;padding:28px}
+h2{font:700 26px Amiri;margin:0 0 14px;color:#cfc6b0}
+.row{display:flex;gap:18px;margin-bottom:34px}
+.cell{width:380px;height:440px;border-radius:14px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg)}
+.cell::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 30%,var(--halo),transparent 70%)}
+.cell>*{position:relative}
+.navy {--bg:#0A1324;--ac:#E8C26A;--ink:#F2EAD6;--halo:rgba(232,194,106,.14)}
+.teal {--bg:#0B272B;--ac:#86DCDC;--ink:#EAF4F2;--halo:rgba(134,220,220,.13)}
+.olive{--bg:#13241A;--ac:#E3C66C;--ink:#EEE8D4;--halo:rgba(227,198,108,.13)}
+svg.mark{width:120px;height:120px;overflow:visible}
+.mark .ln{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mark .ac{fill:var(--ac);filter:drop-shadow(0 0 6px var(--ac)) drop-shadow(0 0 16px var(--ac))}
+.mark .acl{fill:none;stroke:var(--ac);stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--ac))}
+.series{font-weight:700;color:var(--ink);line-height:1.1;margin-top:10px}
+.divider{display:flex;align-items:center;gap:8px;margin:22px 0 8px;color:var(--ac)}
+.divider i{display:block;width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--ac))}
+.divider i:last-child{transform:scaleX(-1)}
+.divider b{width:6px;height:6px;background:var(--ac);transform:rotate(45deg)}
+.name{font:700 30px Ruqaa;color:var(--ac)}
+.tag{position:absolute;bottom:14px;font:700 15px Amiri;color:var(--ink);opacity:.45}
+/* corner watermark preview */
+.wm{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:6px;opacity:.9}
+.wm svg{width:26px;height:26px}
+.wm span{font:700 15px Ruqaa;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<!-- ===== Option 1: سِراج ===== -->
+<h2>١) سِراج: قنديل منوّر جوه شباك جامع</h2>
+<div class="row">
+  <template id="t1">
+    <svg class="mark" viewBox="0 0 100 100">
+      <path class="ln" d="M50 4v8"/><circle class="ln" cx="50" cy="15" r="3"/>
+      <path class="ln" d="M30 92V52Q30 30 50 20Q70 30 70 52V92"/>
+      <path class="ln" d="M24 92h52"/>
+      <path class="ac" d="M50 44C57 55 59 61 59 66A9 9 0 0 1 41 66C41 61 43 55 50 44Z"/>
+    </svg>
+    <div class="series" style="font-family:Amiri;font-size:76px">سِراج</div>
+    <div class="divider"><i></i><b></b><i></i></div>
+    <div class="name">إسلام الفرماوي</div>
+  </template>
+</div>
+
+<!-- ===== Option 2: زاد ===== -->
+<h2>٢) زاد: هلال ونجمة ، من «وتزوّدوا فإن خير الزاد التقوى»</h2>
+<div class="row">
+  <template id="t2">
+    <svg class="mark" viewBox="0 0 100 100">
+      <path class="ln" d="M62 14A38 38 0 1 0 62 86A31 31 0 1 1 62 14Z"/>
+      <path class="ac" d="M70 34l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+    </svg>
+    <div class="series" style="font-family:Kufi;font-size:84px">زاد</div>
+    <div class="divider"><i></i><b></b><i></i></div>
+    <div class="name">إسلام الفرماوي</div>
+  </template>
+</div>
+
+<!-- ===== Option 3: خُطى ===== -->
+<h2>٣) خُطى: طريق طالع لنقطة نور</h2>
+<div class="row">
+  <template id="t3">
+    <svg class="mark" viewBox="0 0 100 100">
+      <path class="ln" d="M4 80h8" stroke-dasharray="3 5"/>
+      <path class="ln" d="M18 80h18C54 80 52 38 70 38h8"/>
+      <circle class="ac" cx="88" cy="38" r="6"/>
+    </svg>
+    <div class="series" style="font-family:Amiri;font-size:76px">خُطى</div>
+    <div class="divider"><i></i><b></b><i></i></div>
+    <div class="name">إسلام الفرماوي</div>
+  </template>
+</div>
+
+<script>
+const themes=[['navy','كحلي ودهبي'],['teal','تيل'],['olive','زيتوني']];
+document.querySelectorAll('template').forEach(t=>{
+  const row=t.parentElement;
+  themes.forEach(([cls,label])=>{
+    const c=document.createElement('div');c.className='cell '+cls;
+    c.appendChild(t.content.cloneNode(true));
+    const wm=document.createElement('div');wm.className='wm';
+    wm.appendChild(c.querySelector('svg').cloneNode(true));
+    const s=document.createElement('span');s.textContent='إسلام الفرماوي';wm.appendChild(s);
+    c.appendChild(wm);
+    const tag=document.createElement('div');tag.className='tag';tag.textContent=label;c.appendChild(tag);
+    row.appendChild(c);
+  });
+});
+</script>
+</body>
+</html>
