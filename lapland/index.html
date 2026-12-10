@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>❄️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cairo:wght@400;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cairo:wght@400;600;800&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
   --night:#050a1c;--glass:rgba(12,22,54,.58);--line:rgba(200,225,255,.16);
@@ -912,6 +912,113 @@ body.lite #tabs,body.lite #topbar,body.lite .cue,body.lite .btn.ghost,body.lite 
 body.lite #tabs,body.lite #topbar{background:linear-gradient(rgba(12,20,52,.96),rgba(8,14,38,.98)) padding-box,var(--edge) border-box}
 body.lite::before,body.lite .hero::before{display:none}
 @media (prefers-reduced-motion:reduce){.btn::after,.hero::before,.flake-ring::before{animation:none}}
+
+/* =====================================================================
+   v3 — "The Lapland Journal": an editorial, magazine-like art direction
+   ===================================================================== */
+:root{--ink:#060a17;--frost:#eef3ff;--mint:#9ff5d6;--serif:"Cormorant Garamond","Aref Ruqaa",serif;--hair:rgba(214,230,255,.14)}
+/* scroll progress, a thin aurora line on the very top */
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:46;transform-origin:left;transform:scaleX(0);pointer-events:none;
+  background:linear-gradient(90deg,var(--mint),#7fd8ff,#c59bff);box-shadow:0 0 12px rgba(159,245,214,.8)}
+html[dir=rtl] #progress{transform-origin:right}
+
+/* ---------- printed frames: hairline border + corner marks ---------- */
+.card{border-radius:6px!important;border:1px solid var(--hair)!important;
+  background:linear-gradient(#9ff5d6,#9ff5d6) left top/18px 1.5px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) left top/1.5px 18px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) right top/18px 1.5px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) right top/1.5px 18px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) left bottom/18px 1.5px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) left bottom/1.5px 18px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) right bottom/18px 1.5px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) right bottom/1.5px 18px no-repeat,
+    linear-gradient(180deg,rgba(15,24,56,.74),rgba(6,11,30,.86))!important;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05)!important}
+body.lite .card{background:linear-gradient(#9ff5d6,#9ff5d6) left top/18px 1.5px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) left top/1.5px 18px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) right top/18px 1.5px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) right top/1.5px 18px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) left bottom/18px 1.5px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) left bottom/1.5px 18px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) right bottom/18px 1.5px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) right bottom/1.5px 18px no-repeat,rgba(8,14,36,.94)!important}
+
+/* ---------- chapters ---------- */
+#app > section.sec:not(.hero):not(.today-sec){border-top:1px solid var(--hair)}
+.sec{position:relative;padding:104px 22px 96px}
+#app > .sec > .kicker{justify-content:flex-start;gap:12px;font:italic 600 21px/1.2 var(--serif);letter-spacing:.01em;text-transform:none;color:var(--mint);text-shadow:none;margin-bottom:6px;direction:ltr}
+html[dir=rtl] #app > .sec > .kicker{justify-content:flex-end}
+#app > .sec > .kicker::before{content:attr(data-ch);position:absolute;top:26px;inset-inline-start:16px;background:none;width:auto;height:auto;
+  font:italic 600 108px/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(214,230,255,.28);letter-spacing:-.04em;pointer-events:none}
+#app > .sec > .kicker::after{content:"";order:-1;width:34px;height:1px;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+html[dir=rtl] #app > .sec > .kicker::after{order:2}
+#app > .sec > .h{text-align:start;font-family:var(--serif);font-weight:700;font-size:clamp(38px,10vw,60px);line-height:1.12;letter-spacing:-.015em;color:var(--frost);
+  text-shadow:0 0 40px rgba(127,216,255,.22);margin-bottom:14px;unicode-bidi:plaintext}
+#app > .sec > .h::after{margin:18px 0 0;width:72px;height:1px;background:linear-gradient(90deg,var(--mint),transparent);box-shadow:none}
+html[dir=rtl] #app > .sec > .h::after{margin-inline-start:0;background:linear-gradient(270deg,var(--mint),transparent)}
+#app > .sec > .sub{text-align:start;margin-inline:0 auto;max-width:520px;color:#aab9da;font-size:15.5px;line-height:1.95;margin-bottom:34px}
+
+/* ---------- the home page as a magazine cover ---------- */
+.cover{position:absolute;inset:calc(14px + env(safe-area-inset-top)) 12px 26vh;pointer-events:none;z-index:0}
+.cover i{position:absolute;width:22px;height:22px;border-color:rgba(214,230,255,.45);border-style:solid;border-width:0}
+.cover i:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px}.cover i:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px}
+.cover i:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}.cover i:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+.cover b{position:absolute;font:600 9.5px/1 "Cairo",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:rgba(214,230,255,.62);direction:ltr;white-space:nowrap}
+.cover .c1{top:10px;left:30px}.cover .c2{top:10px;right:30px}.cover .c3{bottom:10px;left:30px}.cover .c4{bottom:10px;right:30px}
+.cover .mast{position:absolute;top:34px;left:0;right:0;text-align:center;font:italic 600 15px/1 var(--serif);letter-spacing:.5em;color:rgba(238,243,255,.75);direction:ltr}
+.hero .name{font-size:clamp(110px,34vw,210px);filter:drop-shadow(0 0 36px rgba(159,245,214,.35))}
+.hero .hi{font-family:var(--serif);font-style:italic}
+.hero .coords,.hero .season-tag{border-radius:3px;background:transparent;border:1px solid var(--hair);letter-spacing:.3em}
+.hero .season-tag{letter-spacing:.06em}
+.cue{border-radius:3px;background:transparent;border:1px solid var(--hair);font:600 11px "Cairo",sans-serif;letter-spacing:.3em;text-transform:uppercase;direction:ltr}
+/* a ribbon of words running across the cover */
+.ribbon{position:absolute;left:0;right:0;bottom:calc(30vh + 6px);overflow:hidden;pointer-events:none;z-index:1;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ribbon div{display:inline-flex;gap:28px;white-space:nowrap;animation:ribbon 38s linear infinite;direction:ltr;
+  font:italic 600 30px/1.2 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(214,230,255,.32)}
+.ribbon div span:nth-child(odd){color:rgba(159,245,214,.85);-webkit-text-stroke:0;font-size:16px;align-self:center}
+@keyframes ribbon{to{transform:translateX(-50%)}}
+
+/* ---------- buttons: sharper, quieter, more confident ---------- */
+.btn{border-radius:4px;padding:16px 28px;font-weight:800;letter-spacing:.02em;
+  background:linear-gradient(180deg,#ffffff,#e3ecff);color:#0a1230;box-shadow:0 18px 40px -18px rgba(159,245,214,.55),0 0 0 1px rgba(255,255,255,.6) inset}
+.btn.ghost{border-radius:4px;background:transparent!important;border:1px solid rgba(214,230,255,.3)!important;color:var(--frost);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.btn.wa{border-radius:4px;background:linear-gradient(180deg,#5ff0a0,#1fbf63);color:#04210f}
+.t-row .go{border-radius:3px;background:var(--frost);color:#0a1230;box-shadow:none}
+.t-row.ok .go{background:transparent;color:var(--mint);border:1px solid rgba(159,245,214,.5)}
+.chips button{border-radius:3px}
+
+/* ---------- details ---------- */
+.today{padding:20px 18px 14px}
+.t-head b{font:italic 700 24px var(--serif);background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--frost)}
+.t-row{border-radius:0;border-top:1px solid var(--hair)}
+.t-row .ic{border-radius:4px;background:transparent;border:1px solid var(--hair);box-shadow:none}
+.tile b{font-family:var(--serif);font-weight:700;font-size:clamp(34px,10vw,56px)}
+.tile span{letter-spacing:.24em;text-transform:uppercase;font-size:10px}
+.since-from{font-family:var(--serif);font-style:italic;letter-spacing:.3em}
+.tl h3{font-family:var(--serif);font-weight:700;font-size:28px}
+.tl .d{font-family:var(--serif);font-style:italic;font-size:17px;letter-spacing:.14em}
+.timeline::before{width:1px;background:linear-gradient(var(--mint),rgba(159,245,214,.1));box-shadow:none}
+.tl::before{border-radius:2px;background:var(--ink);border-color:var(--mint);box-shadow:none}
+.mcard{border-radius:8px}
+.modal .mcard.night,.mcard.night{border-radius:8px}
+.polaroid{border-radius:2px}
+
+/* ---------- dock and top bar, editorial version ---------- */
+#tabs{border-radius:10px;background:rgba(6,10,26,.86) padding-box,linear-gradient(90deg,rgba(214,230,255,.18),rgba(214,230,255,.06)) border-box}
+#tabs .ind{top:auto;bottom:4px;height:2px;border-radius:2px;background:var(--mint);box-shadow:0 0 14px var(--mint),0 -18px 30px -6px rgba(159,245,214,.25)}
+#tabs button span{font:700 9.5px "Cairo",sans-serif;letter-spacing:.22em;text-transform:uppercase}
+#tabs button.on span{color:var(--mint);text-shadow:none}
+#topbar{border-radius:8px;background:rgba(6,10,26,.84) padding-box,linear-gradient(90deg,rgba(214,230,255,.18),rgba(214,230,255,.06)) border-box}
+#topbar .tt{font:italic 700 20px var(--serif);text-shadow:none}
+#topbar .dd{border-radius:3px;background:transparent;border:1px solid var(--hair);letter-spacing:.18em;font-size:10.5px}
+#topbar .up{border-radius:3px;background:transparent;border:1px solid var(--hair)}
+#music,#songBtn,#menuBtn{border-radius:8px!important}
+.kicker:not(#app > .sec > .kicker){font-family:var(--serif)}
+@media (max-width:380px){#app > .sec > .kicker::before{font-size:84px}}
+
+/* v3 fixes: one reading side for every title, room for the cover, the lock screen in the same print */
+#app > .sec > .h,#app > .sec > .sub{text-align:right}
+#app > .sec > .h::after{margin:18px 0 0 auto!important;background:linear-gradient(270deg,var(--mint),transparent)!important}
+#app > .sec > .sub{margin-inline:auto 0}
+.hero{padding-top:calc(104px + env(safe-area-inset-top))}
+.cover .mast{top:30px;font-size:12px;letter-spacing:.6em}
+.ribbon{bottom:calc(34vh - 34px)}
+.ribbon div{font-size:26px;-webkit-text-stroke:1px rgba(214,230,255,.5)}
+.lock-card{border-radius:6px;border:1px solid var(--hair);background:linear-gradient(#9ff5d6,#9ff5d6) left top/18px 1.5px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) left top/1.5px 18px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) right top/18px 1.5px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) right top/1.5px 18px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) left bottom/18px 1.5px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) left bottom/1.5px 18px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) right bottom/18px 1.5px no-repeat,linear-gradient(#9ff5d6,#9ff5d6) right bottom/1.5px 18px no-repeat,linear-gradient(180deg,rgba(15,24,56,.80),rgba(6,11,30,.90));
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.85),0 0 120px -40px rgba(159,245,214,.30)}
+.lock-card h1{font-family:var(--serif);font-weight:700;font-size:36px;line-height:1.15}
+.ice input{border-radius:4px}
+.flake-ring{border-radius:50%}
+
+.ribbon{position:relative!important;bottom:auto!important;margin:-74px -22px 56px;padding:14px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.cover .mast{letter-spacing:.42em;font-size:11px}
 </style>
 </head>
 <body>
@@ -950,10 +1057,13 @@ body.lite::before,body.lite .hero::before{display:none}
   </form>
 </section>
 
+<div id="progress" aria-hidden="true"></div>
 <div id="topbar" aria-hidden="true"><span class="tt" id="tbTitle">Lapland</span><span class="dd" id="tbDay"></span><button class="up" type="button" id="tbUp" aria-label="Back to top">↑</button></div>
 <main id="app" hidden>
   <section class="hero">
     <div class="fanoos-row" id="fanoosRow" hidden><span class="fanoos"><svg viewBox="0 0 30 70"><line x1="15" y1="0" x2="15" y2="14" stroke="#c9a24a" stroke-width="1.2"/><polygon points="8,20 22,20 15,13" fill="#c9993b"/><rect x="6" y="20" width="18" height="30" rx="4" fill="#7a1630" stroke="#f6d58e" stroke-width="1.5"/><rect class="glow" x="9" y="23" width="12" height="24" rx="3" fill="#ffd36e"/><path d="M15,20 V50 M6,35 H24" stroke="#f6d58e" stroke-width="1"/><polygon points="6,50 24,50 15,60" fill="#c9993b"/><circle cx="15" cy="63" r="2.5" fill="#f6d58e"/></svg></span><span class="fanoos"><svg viewBox="0 0 30 70"><line x1="15" y1="0" x2="15" y2="14" stroke="#c9a24a" stroke-width="1.2"/><polygon points="8,20 22,20 15,13" fill="#c9993b"/><rect x="6" y="20" width="18" height="30" rx="4" fill="#7a1630" stroke="#f6d58e" stroke-width="1.5"/><rect class="glow" x="9" y="23" width="12" height="24" rx="3" fill="#ffd36e"/><path d="M15,20 V50 M6,35 H24" stroke="#f6d58e" stroke-width="1"/><polygon points="6,50 24,50 15,60" fill="#c9993b"/><circle cx="15" cy="63" r="2.5" fill="#f6d58e"/></svg></span><span class="fanoos"><svg viewBox="0 0 30 70"><line x1="15" y1="0" x2="15" y2="14" stroke="#c9a24a" stroke-width="1.2"/><polygon points="8,20 22,20 15,13" fill="#c9993b"/><rect x="6" y="20" width="18" height="30" rx="4" fill="#7a1630" stroke="#f6d58e" stroke-width="1.5"/><rect class="glow" x="9" y="23" width="12" height="24" rx="3" fill="#ffd36e"/><path d="M15,20 V50 M6,35 H24" stroke="#f6d58e" stroke-width="1"/><polygon points="6,50 24,50 15,60" fill="#c9993b"/><circle cx="15" cy="63" r="2.5" fill="#f6d58e"/></svg></span><span class="fanoos"><svg viewBox="0 0 30 70"><line x1="15" y1="0" x2="15" y2="14" stroke="#c9a24a" stroke-width="1.2"/><polygon points="8,20 22,20 15,13" fill="#c9993b"/><rect x="6" y="20" width="18" height="30" rx="4" fill="#7a1630" stroke="#f6d58e" stroke-width="1.5"/><rect class="glow" x="9" y="23" width="12" height="24" rx="3" fill="#ffd36e"/><path d="M15,20 V50 M6,35 H24" stroke="#f6d58e" stroke-width="1"/><polygon points="6,50 24,50 15,60" fill="#c9993b"/><circle cx="15" cy="63" r="2.5" fill="#f6d58e"/></svg></span><span class="fanoos"><svg viewBox="0 0 30 70"><line x1="15" y1="0" x2="15" y2="14" stroke="#c9a24a" stroke-width="1.2"/><polygon points="8,20 22,20 15,13" fill="#c9993b"/><rect x="6" y="20" width="18" height="30" rx="4" fill="#7a1630" stroke="#f6d58e" stroke-width="1.5"/><rect class="glow" x="9" y="23" width="12" height="24" rx="3" fill="#ffd36e"/><path d="M15,20 V50 M6,35 H24" stroke="#f6d58e" stroke-width="1"/><polygon points="6,50 24,50 15,60" fill="#c9993b"/><circle cx="15" cy="63" r="2.5" fill="#f6d58e"/></svg></span></div>
+    <div class="cover" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="mast">THE LAPLAND JOURNAL</span>
+      <b class="c1">Vol. I</b><b class="c2" id="cvSeason">Winter 2026</b><b class="c3" id="cvNo">No. 1</b><b class="c4">66°33′N · 25°43′E</b></div>
     <p class="kicker">Welcome to Lapland</p>
     <p class="coords">ROVANIEMI · 66°33′ N</p>
     <p class="season-tag" id="seasonTag"></p>
@@ -971,6 +1081,7 @@ body.lite::before,body.lite .hero::before{display:none}
   </section>
 
   <section class="sec reveal" id="since">
+    <div class="ribbon" aria-hidden="true"><div id="ribbon"></div></div>
     <p class="kicker">Since day one</p>
     <h2 class="h">من أول يوم… and counting</h2>
     <div class="tiles">
@@ -3523,6 +3634,24 @@ function timoPet() {
   };
   new MutationObserver(place).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["class"] });
   addEventListener("resize", place); setTimeout(place, 300); setTimeout(place, 1500);
+  const chapters = () => {
+    const secs = [...document.querySelectorAll("#app > section.sec:not(.nopage)")].filter(x => !x.hidden && !x.classList.contains("hero"))
+      .sort((a, b) => (+a.style.order || 0) - (+b.style.order || 0));
+    let n = 0; secs.forEach(x => { const k = x.querySelector(":scope > .kicker"); if (k) k.dataset.ch = String(++n).padStart(2, "0"); });
+  };
+  const cover = () => {
+    if (!DATA) return;
+    const t = now(), seas = { winter: "Winter", spring: "Spring", summer: "Summer", autumn: "Autumn" }[SEASON] || "Winter";
+    $("#cvSeason").textContent = seas + " " + t.getFullYear(); $("#cvNo").textContent = "No. " + (dayIndex() + 1);
+    const words = [DATA.nick || "", "Lapland", "11 · 10 · 2026", "Timo Hoor Asd El8aba", "Aurora", (DATA.from || "")].filter(Boolean);
+    const run = words.map(w => `<span>✦</span><b style="font-weight:600">${esc(w)}</b>`).join("");
+    $("#ribbon").innerHTML = run + run;
+  };
+  const prog = $("#progress");
+  const progress = () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = "scaleX(" + (h > 0 ? Math.min(1, scrollY / h) : 0) + ")"; };
+  addEventListener("scroll", progress, { passive: true });
+  const boot = setInterval(() => { if (DATA && !$("#app").hidden) { clearInterval(boot); chapters(); cover(); progress(); } }, 300);
+  addEventListener("hashchange", () => setTimeout(() => { chapters(); progress(); }, 80));
   const TITLES = { home: "Lapland ❄️", surprises: "Surprises 🎁", games: "Games 🎮", timo: "Timo 🦁" };
   const bar = $("#topbar");
   const upd = () => {
