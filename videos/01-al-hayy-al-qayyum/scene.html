@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>يقين 01: الحيّ القيّوم</title>
+<!-- فيديو 1: "فإنت قلقان من إيه". الصوت: محمد محروس. ثيم: navy
+     ?t=ثانية بيرسم فريم واحد، ومن غيرها بيشتغل لوحده. -->
+<style>
+@font-face{font-family:Ruqaa;src:url(../../video-brand/fonts/aref-ruqaa-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(../../video-brand/fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(../../video-brand/fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#000}
+:root{--bg1:#0F1B33;--bg2:#060B16;--ac:#E8C26A;--ink:#F2EAD6;--dim:#8590A8}
+.frame{width:1080px;height:1920px;position:relative;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 38%,var(--bg1),var(--bg2) 75%)}
+canvas,svg.stage{position:absolute;inset:0}
+/* العلامة الثابتة */
+.wm{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:13px;
+  filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.wm svg{width:65px;height:65px;overflow:visible}
+.wm .w{font:700 44px Amiri;color:var(--ink);line-height:1}
+.wm .s{width:1px;height:42px;background:var(--ink);opacity:.35}
+.wm .n{font:700 34px Ruqaa;color:var(--ac);line-height:1}
+/* الكلام */
+.cap{position:absolute;top:300px;left:60px;right:60px;text-align:center;font:700 74px/1.5 Amiri;color:var(--ink)}
+.cap span{display:inline-block;margin:0 9px}
+.cap .a{color:var(--ac);text-shadow:0 0 22px rgba(232,194,106,.45)}
+.credit{position:absolute;bottom:150px;left:0;right:0;text-align:center;font:400 34px Amiri;color:var(--ink);opacity:.55}
+.credit b{font:700 38px Ruqaa;color:var(--ac);opacity:1}
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="frame" id="F">
+  <canvas id="stars" width="1080" height="1920"></canvas>
+  <svg class="stage" viewBox="0 0 1080 1920">
+    <defs>
+      <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#E8C26A" stop-opacity=".34"/>
+        <stop offset=".75" stop-color="#E8C26A" stop-opacity=".07"/>
+        <stop offset="1" stop-color="#E8C26A" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="poolG"><stop offset="0" stop-color="#E8C26A" stop-opacity=".35"/><stop offset="1" stop-color="#E8C26A" stop-opacity="0"/></radialGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <g id="world" transform="translate(0 60) translate(540 1380) scale(1.18) translate(-540 -1380)">
+    <polygon id="beam" points="470,0 610,0 830,1420 250,1420" fill="url(#beamG)"/>
+    <ellipse id="pool" cx="540" cy="1385" rx="300" ry="46" fill="url(#poolG)"/>
+
+
+    <!-- الأرض -->
+    <line id="ground" class="ln" x1="80" y1="1380" x2="1000" y2="1380" stroke="#E8C26A" stroke-width="3" pathLength="1"/>
+
+    <!-- حلقات الرعاية -->
+    <circle id="ringL" class="ln" r="150" stroke="#E8C26A" stroke-width="3" filter="url(#glow)"/>
+    <circle id="ringR" class="ln" r="150" stroke="#E8C26A" stroke-width="3" filter="url(#glow)"/>
+    <circle id="ringM" class="ln" r="190" stroke="#E8C26A" stroke-width="3.5" filter="url(#glow)"/>
+
+    <!-- خطوط الرجاء في الناس -->
+    <path id="reachR" class="ln" stroke="#C3CADB" stroke-width="4" stroke-dasharray="12 12"/>
+    <path id="reachL" class="ln" stroke="#C3CADB" stroke-width="4" stroke-dasharray="12 12"/>
+
+    <!-- الناس (فلان وعلّان) -->
+    <g id="figL"></g><g id="figR"></g>
+    <!-- الشخص -->
+    <g id="figM"></g>
+
+    <!-- القلق فوق الراس -->
+    <path id="worry" class="ln" stroke="#AEB6C9" stroke-width="3"/>
+    <text id="q2" x="540" y="960" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="96" fill="#E8C26A" filter="url(#glow)">؟</text>
+
+    <!-- أفكار المشهد الأول -->
+    <g id="thoughts">
+      <path id="tl1" class="ln" d="M520 1080 L360 950" stroke="#F2EAD6" stroke-width="2" stroke-dasharray="4 10" opacity=".5"/>
+      <path id="tl2" class="ln" d="M540 1075 L540 930" stroke="#F2EAD6" stroke-width="2" stroke-dasharray="4 10" opacity=".5"/>
+      <path id="tl3" class="ln" d="M560 1080 L720 950" stroke="#F2EAD6" stroke-width="2" stroke-dasharray="4 10" opacity=".5"/>
+      <g id="iq"><text x="0" y="36" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="120" fill="#E8C26A" filter="url(#glow)">؟</text></g>
+      <g id="iw" class="ln" stroke="#E8C26A" stroke-width="3.5" filter="url(#glow)">
+        <path d="M0 62V-60"/>
+        <path d="M0 -42c-16-6-22-20-20-32 14 4 20 16 20 32zm0 0c16-6 22-20 20-32-14 4-20 16-20 32z"/>
+        <path d="M0 -12c-16-6-22-20-20-32 14 4 20 16 20 32zm0 0c16-6 22-20 20-32-14 4-20 16-20 32z"/>
+        <path d="M0 18c-16-6-22-20-20-32 14 4 20 16 20 32zm0 0c16-6 22-20 20-32-14 4-20 16-20 32z"/>
+      </g>
+      <g id="ic">
+        <rect x="-58" y="-56" width="116" height="112" rx="12" class="ln" stroke="#F2EAD6" stroke-width="3.5"/>
+        <path d="M-58 -26H58M-30 -68V-44M30 -68V-44" class="ln" stroke="#F2EAD6" stroke-width="3.5"/>
+        <text x="0" y="34" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="40" fill="#E8C26A">بُكرة</text>
+      </g>
+    </g>
+    <g id="sparks"></g>
+    </g>
+    <!-- الاسم الكبير -->
+    <g id="big" filter="url(#softglow)">
+      <text x="540" y="660" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="140" fill="#E8C26A">الحَيُّ القَيُّوم</text>
+    </g>
+    <text id="sub" x="540" y="750" text-anchor="middle" font-family="Amiri" font-weight="400" font-size="56" fill="#F2EAD6">سبحانه وتعالى</text>
+  </svg>
+
+  <div class="wm">
+    <svg viewBox="0 0 100 100">
+      <path d="M50 4v8" fill="none" stroke="#F2EAD6" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="50" cy="15" r="3" fill="none" stroke="#F2EAD6" stroke-width="2.2"/>
+      <path d="M30 92V52Q30 30 50 20Q70 30 70 52V92M24 92h52" fill="none" stroke="#F2EAD6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M50 44C57 55 59 61 59 66A9 9 0 0 1 41 66C41 61 43 55 50 44Z" fill="#E8C26A" style="filter:drop-shadow(0 0 3px #E8C26A) drop-shadow(0 0 9px #E8C26A)"/>
+    </svg>
+    <div class="w">يَقين</div><div class="s"></div><div class="n">إسلام الفرماوي</div>
+  </div>
+  <div class="cap" id="cap"></div>
+  <div class="credit">بصوت: <b>محمد محروس</b></div>
+</div>
+
+<script>
+/* ===== الكلام بالتوقيت (من الصوت الأصلي) =====
+   كل سطر: [بداية, نهاية, [[كلمة, وقت ظهورها, مميزة؟], ...]] */
+const CAPS=[
+ [0.00,1.20,[['فإنت',0],['قلقان',0,1],['من',.75],['إيه؟',.75]]],
+ [1.25,2.25,[['قلقان',1.25],['ليه',1.25],['على',1.75],['رزقك',1.75,1]]],
+ [2.50,3.45,[['وقلقان',2.5],['ليه',2.5],['على',3.0],['بُكرة',3.0,1]]],
+ [4.00,4.70,[['وليه؟',4.0]]],
+ [4.75,5.45,[['ليه؟',4.75,1]]],
+ [6.00,7.20,[['حيٌّ',6.0,1],['قيّوم',6.0,1]]],
+ [8.75,9.70,[['سبحانه',8.75],['وتعالى',8.75]]],
+ [10.50,12.20,[['خايف',10.5,1],['ليه',10.5],['من',11.25],['فلان',11.25],['وعلّان',11.75]]],
+ [14.75,15.70,[['ليه',14.75],['خايف؟',14.75,1]]],
+ [16.75,17.95,[['حيٌّ',16.75,1],['قيّوم',16.75,1]]],
+ [18.00,18.95,[['سبحانه',18.0],['وتعالى',18.0]]],
+ [19.25,20.45,[['هو',19.25],['القائم',19.25,1],['عليك',20.25]]],
+ [20.50,22.00,[['والقائم',20.5,1],['على',20.5],['فلان',21.25],['ده',21.25]]],
+ [23.50,25.20,[['فإنت',23.5],['قلقانلي',23.5,1],['منه',24.25],['وخايفلي',24.25,1],['منه',25.0]]],
+ [25.50,27.20,[['بترجو',25.5,1],['ليه',26.25],['فلان',26.25],['وعلّان؟',26.75]]],
+ [29.25,30.70,[['هو',29.25],['حيٌّ',29.25,1],['قيّوم',30.25,1]]],
+ [32.50,34.10,[['فارجُه',32.5,1],['هو',32.5,1]]],
+];
+
+/* ===== أدوات ===== */
+const $=id=>document.getElementById(id);
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const easeOut=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.8;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+/* كي فريمز: [[وقت,قيمة],...] وبيتحرك بينهم بنعومة */
+function kf(t,k){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++){if(t<=k[i][0]){const[a,va]=k[i-1],[b,vb]=k[i];return va+(vb-va)*ease((t-a)/(b-a))}}return k[k.length-1][1]}
+const mix=(a,b,m)=>a.map((v,i)=>v+(b[i]-v)*m);
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* ===== النجوم ===== */
+const SC=$('stars').getContext('2d');
+const STARS=[...Array(150)].map(()=>({x:rnd()*1080,y:rnd()*1920,z:rnd()*1.7+.4,p:rnd()*6.3,s:.5+rnd()*1.5}));
+function drawStars(t,boost){SC.clearRect(0,0,1080,1920);SC.fillStyle='#F2EAD6';
+  STARS.forEach(o=>{SC.globalAlpha=Math.min(1,(.1+.26*(.5+.5*Math.sin(o.p+t*o.s)))*(1+boost));SC.beginPath();SC.arc(o.x,o.y,o.z,0,6.3);SC.fill()})}
+
+/* ===== راجل الخطوط =====
+   الإحداثيات من عند رجليه، والطول حوالي 300 */
+const NS='http://www.w3.org/2000/svg';
+function makeFigure(g,stroke,w){
+  const mk=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);g.appendChild(e);return e};
+  const st={class:'ln',stroke,'stroke-width':w,'vector-effect':'non-scaling-stroke'};
+  return{g,
+    body:mk('path',st),armL:mk('path',st),armR:mk('path',st),head:mk('circle',{...st,r:34}),
+    eyeL:mk('circle',{r:4.5,fill:stroke}),eyeR:mk('circle',{r:4.5,fill:stroke}),mouth:mk('path',{...st,'stroke-width':w*.6})};
+}
+const POSE={down:[14,8,14,8],reach:[78,90,78,90],dua:[40,150,40,150]};
+function arm(side,a1,a2){
+  const r=d=>d*Math.PI/180,sx=0,sy=-205;
+  const ex=sx+side*62*Math.sin(r(a1)),ey=sy+62*Math.cos(r(a1));
+  const hx=ex+side*58*Math.sin(r(a2)),hy=ey+58*Math.cos(r(a2));
+  return{d:`M${sx} ${sy}L${ex} ${ey}L${hx} ${hy}`,hx,hy};
+}
+function drawFigure(F,o){
+  const{x,y=1380,s=1,sy=1,pose=POSE.down,look=0,mood=0,op=1,lean=0}=o;
+  F.g.setAttribute('transform',`translate(${x} ${y}) scale(${s} ${s*sy}) rotate(${lean})`);
+  F.g.setAttribute('opacity',op);
+  F.body.setAttribute('d','M0 -228L0 -110M0 -110L-38 0M0 -110L38 0');
+  const L=arm(-1,pose[0],pose[1]),R=arm(1,pose[2],pose[3]);
+  F.armL.setAttribute('d',L.d);F.armR.setAttribute('d',R.d);
+  const hx=look*0, hy=-262, ey=hy-6-look*8;
+  F.head.setAttribute('cx',hx);F.head.setAttribute('cy',hy);
+  F.eyeL.setAttribute('cx',hx-12);F.eyeL.setAttribute('cy',ey);
+  F.eyeR.setAttribute('cx',hx+12);F.eyeR.setAttribute('cy',ey);
+  const my=hy+16-look*6;
+  F.mouth.setAttribute('d',`M${hx-12} ${my}Q${hx} ${my+mood*1.4} ${hx+12} ${my}`);
+  return{hand:[R.hx,R.hy],handL:[L.hx,L.hy]};
+}
+const FM=makeFigure($('figM'),'#E8C26A',6);
+const FL=makeFigure($('figL'),'#8590A8',5);
+const FR=makeFigure($('figR'),'#8590A8',5);
+
+/* خربشة القلق: خطوط متلخبطة فوق الراس */
+(function(){seed=5;let x=540,y=1020,d='M540 1020';
+  for(let i=0;i<34;i++){const nx=540+(rnd()-.5)*130,ny=1020+(rnd()-.5)*62;
+    d+=`Q${(x+nx)/2+(rnd()-.5)*60} ${(y+ny)/2+(rnd()-.5)*50} ${nx.toFixed(1)} ${ny.toFixed(1)}`;x=nx;y=ny}
+  $('worry').setAttribute('d',d)})();
+
+/* شرار النور في الآخر */
+const SPARKS=[...Array(26)].map(()=>{const c=document.createElementNS(NS,'circle');c.setAttribute('fill','#E8C26A');$('sparks').appendChild(c);
+  return{c,x:540+(rnd()-.5)*420,r:1.5+rnd()*3,sp:60+rnd()*90,ph:rnd()}});
+
+/* ===== الكلام ===== */
+const capEl=$('cap');let lastCap=-1;
+function drawCaption(t){
+  const i=CAPS.findIndex(c=>t>=c[0]-.05&&t<c[1]+.25);
+  if(i!==lastCap){capEl.innerHTML=i<0?'':CAPS[i][2].map(w=>`<span class="${w[2]?'a':''}">${w[0]}</span>`).join('');lastCap=i}
+  if(i<0)return;
+  const[,end,words]=CAPS[i],out=1-seg(t,end,end+.25);
+  [...capEl.children].forEach((s,k)=>{const p=easeOut(seg(t,words[k][1]-.05,words[k][1]+.2));
+    s.style.opacity=p*out;s.style.transform=`translateY(${(1-p)*18}px)`;s.style.filter=`blur(${(1-p)*6}px)`});
+}
+
+/* ===== المشاهد ===== */
+function render(t){
+  drawCaption(t);
+  // الأرض
+  $('ground').style.strokeDasharray='1 1';$('ground').style.strokeDashoffset=1-ease(seg(t,0,.9));
+  $('ground').setAttribute('opacity',.75);
+
+  // النور من فوق
+  const beam=kf(t,[[0,0],[5.9,0],[6.5,.85],[10.2,.6],[10.8,0],[16.7,0],[17.2,.85],[22.5,.6],[27.3,.4],[28.6,.15],[29.2,.15],[29.8,1],[34,1]]);
+  $('beam').setAttribute('opacity',beam);$('pool').setAttribute('opacity',beam);
+  drawStars(t,kf(t,[[0,0],[31.8,0],[33,1.2]]));
+
+  // الاسم الكبير
+  $('big').setAttribute('opacity',kf(t,[[0,0],[5.9,0],[6.4,1],[10.2,1],[10.6,0],[16.7,0],[17.1,1],[19.1,1],[19.4,0],[29.2,0],[29.6,1],[32.2,1],[32.6,0]]));
+  const bs=1+.04*seg(t,6,10.5);
+  $('big').setAttribute('transform',`translate(540 620) scale(${bs}) translate(-540 -620)`);
+  $('sub').setAttribute('opacity',kf(t,[[0,0],[8.7,0],[9.1,.85],[10.2,.85],[10.6,0],[17.95,0],[18.3,.85],[19.1,.85],[19.4,0]]));
+
+  // الشخص
+  const pose=t<25.4?POSE.down:t<28.6?mix(POSE.down,POSE.reach,seg(t,25.5,26.1)*(1-seg(t,27.6,28.5))):mix(POSE.down,POSE.dua,ease(seg(t,32.4,33.1)));
+  const shake=kf(t,[[0,1],[5.6,1],[6.2,0],[10.5,0],[11,1],[15.8,1],[16.9,0],[23.5,0],[23.9,.6],[25.3,.6],[25.6,0]]);
+  const ms=kf(t,[[0,1],[10.5,1],[12.2,.86],[16.75,.86],[19.3,1]]);
+  const look=kf(t,[[0,0],[29.1,0],[29.7,1]]);
+  const mood=kf(t,[[0,-6],[5.6,-8],[6.3,0],[8.8,6],[10.3,6],[10.7,-8],[17,-8],[19.4,6],[23.3,6],[23.7,-6],[29.2,-6],[29.8,6],[34,8]]);
+  const m=drawFigure(FM,{x:540+shake*2.6*Math.sin(t*31),s:ms,pose,look,mood,op:kf(t,[[0,0],[.5,1]])});
+
+  // القلق
+  const wo=kf(t,[[0,0],[.4,.9],[5.6,.9],[6.3,0],[10.6,0],[11,.9],[16.8,.9],[17.3,0],[23.5,0],[23.9,.7],[27.5,.7],[29.4,0]]);
+  $('worry').setAttribute('opacity',wo);
+  $('worry').setAttribute('transform',`translate(0 ${(1-ms)*150})`);
+  $('worry').style.strokeDasharray='140 10';$('worry').style.strokeDashoffset=-t*90;
+  const q2=kf(t,[[0,0],[14.7,0],[14.95,1],[16.6,1],[16.9,0],[23.6,0],[23.9,1],[25.3,1],[25.6,0]]);
+  $('q2').setAttribute('opacity',q2);
+  $('q2').setAttribute('transform',`translate(0 ${(1-ms)*150 - 40})`);
+
+  // أفكار المشهد الأول: ؟ ورزق وبُكرة
+  const lift=ease(seg(t,6.0,7.4));
+  const icon=(id,line,x,y,tin)=>{
+    const a=back(seg(t,tin,tin+.45));
+    const pulse=1+.18*Math.exp(-Math.pow((t-4.1)*7,2))+.22*Math.exp(-Math.pow((t-4.85)*7,2));
+    const sway=Math.sin(t*2.2+x)*4;
+    $(id).setAttribute('transform',`translate(${x} ${y-lift*260+sway}) scale(${Math.max(0,a*pulse*(1-lift*.6))}) rotate(${Math.sin(t*3+x)*4*shake})`);
+    $(id).setAttribute('opacity',clamp(seg(t,tin,tin+.2))*(1-seg(t,6.0,6.55)));
+    $(line).setAttribute('opacity',.5*clamp(seg(t,tin,tin+.3))*(1-seg(t,5.9,6.4)));
+  };
+  icon('iq','tl1',330,900,.15);icon('iw','tl3',750,900,1.75);icon('ic','tl2',540,830,3.0);
+
+  // فلان وعلّان
+  const grow=(a)=>easeOut(seg(t,a,a+.6));
+  const ps=kf(t,[[0,1.9],[16.8,1.9],[19.2,1]]);
+  const po=kf(t,[[0,1],[27.4,1],[28.8,.25],[29.3,0]]);
+  const sw=Math.sin(t*1.3)*1.2*(ps-1);
+  drawFigure(FL,{x:kf(t,[[0,210],[16.8,210],[19.2,240]]),s:ps,sy:grow(11.25),lean:sw,mood:kf(t,[[0,-2],[17,-2],[19,4]]),op:po*grow(11.25)});
+  drawFigure(FR,{x:kf(t,[[0,870],[16.8,870],[19.2,840]]),s:ps,sy:grow(11.75),lean:-sw,mood:kf(t,[[0,-2],[17,-2],[19,4]]),op:po*grow(11.75)});
+
+  // حلقات: "هو القائم عليك... والقائم على فلان ده"
+  const ring=(id,x,y,o,s)=>{$(id).setAttribute('cx',x);$(id).setAttribute('cy',y);$(id).setAttribute('opacity',o);
+    $(id).setAttribute('transform',`translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})`)};
+  const rm=kf(t,[[0,0],[19.2,0],[19.8,1],[27.4,1],[28.6,.5],[29.4,1],[34,1]]);
+  ring('ringM',540,1380-150*ms,rm,back(seg(t,19.2,19.8))*(1+.25*seg(t,32.4,33.4))*(1+.02*Math.sin(t*4)));
+  ring('ringL',240,1230,kf(t,[[0,0],[20.5,0],[21,1],[27.3,1],[28.6,0]]),back(seg(t,20.5,21.0)));
+  ring('ringR',840,1230,kf(t,[[0,0],[21.2,0],[21.7,1],[27.3,1],[28.6,0]]),back(seg(t,21.2,21.7)));
+
+  // خطوط الرجاء في الناس، وبعدين بتتقطع
+  const reach=(id,from,to,tin)=>{
+    const p=ease(seg(t,tin,tin+.45)),br=ease(seg(t,27.4,28.6));
+    const fx=540+from[0],fy=1380+from[1];
+    const mx=fx+(to[0]-fx)*p,my=fy+(to[1]-fy)*p;
+    const gx=(fx+mx)/2,gy=(fy+my)/2,gap=br*.5;
+    $(id).setAttribute('d',`M${fx} ${fy}L${gx+(fx-gx)*gap} ${gy+(fy-gy)*gap}M${gx+(mx-gx)*gap} ${gy+(my-gy)*gap}L${mx} ${my}`);
+    $(id).setAttribute('opacity',p*(1-br));
+  };
+  reach('reachR',m.hand,[800,1200],26.25);reach('reachL',m.handL,[280,1200],26.75);
+
+  // الشرار وهو بيدعي
+  const so=kf(t,[[0,0],[32.5,0],[33.1,1]]);
+  SPARKS.forEach(o=>{const k=((t-32.5)*o.sp/400+o.ph)%1;
+    o.c.setAttribute('cx',o.x+Math.sin(k*9+o.ph*6)*14);o.c.setAttribute('cy',1360-k*700);
+    o.c.setAttribute('r',o.r);o.c.setAttribute('opacity',so*Math.sin(k*Math.PI)*.9)});
+}
+
+window.renderAt=render;
+document.fonts.ready.then(()=>{
+  const q=new URLSearchParams(location.search);
+  if(q.has('t'))render(+q.get('t'));
+  else{const t0=performance.now();const loop=()=>{render(((performance.now()-t0)/1000)%34.2);requestAnimationFrame(loop)};loop()}
+  window.ready=true;
+});
+</script>
+</body>
+</html>
