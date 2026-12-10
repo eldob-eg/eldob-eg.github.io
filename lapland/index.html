@@ -3384,7 +3384,7 @@ function newYear() {
 
 /* ---- the surprises after midnight, one after another ---- */
 function story(letterHTML) {
-  const N = DATA.ny || {}, steps = [];
+  const N = DATA.ny || {}, steps = []; prepVoice();
   const next = i => `<button class="btn next" type="button" data-step="${i}">${i < 0 ? "🤍 Done" : "في كمان… 👀"}</button>`;
   steps.push(() => letterHTML());
   if (N.voice) steps.push(() => `<span class="pill" style="background:#1f3a7a;color:#c9f5ff">🎙️ Voice note</span><p class="body">${esc(N.voiceIntro || "")}</p>
@@ -3407,14 +3407,18 @@ async function playVoice(btn) {
     try { v.url = v.url || await media(v); } catch { btn.textContent = "▶"; toast("الصوت مفتحش… جربي تاني 🎧"); return; }
     voiceEl = new Audio(v.url);
     const box = $("#voiceBox");
-    voiceEl.ontimeupdate = () => { const t = voiceEl.currentTime | 0; $("#vtime").textContent = `${t / 60 | 0}:${String(t % 60).padStart(2, "0")}`; };
+    const mm = x => `${x / 60 | 0}:${String(x % 60 | 0).padStart(2, "0")}`;
+    voiceEl.ontimeupdate = () => { $("#vtime").textContent = mm(voiceEl.currentTime) + (isFinite(voiceEl.duration) ? " / " + mm(voiceEl.duration) : ""); };
     voiceEl.onplay = () => { Music.pause(); box.classList.add("playing"); document.querySelectorAll(".vbtn").forEach(b => b.textContent = "❚❚"); };
     voiceEl.onpause = voiceEl.onended = () => { Music.resume(); box.classList.remove("playing"); document.querySelectorAll(".vbtn").forEach(b => b.textContent = "▶"); };
   }
   if (voiceEl.paused) voiceEl.play().catch(() => toast("دوسي تاني علشان يشتغل 🎧")); else voiceEl.pause();
 }
+// unlock the voice ahead of time, so her tap plays it at once (phones only allow sound straight from a tap)
+function prepVoice() { const v = DATA.ny && DATA.ny.voice; if (v && !v.url && !v.prep) v.prep = media(v).then(u => { v.url = u; }).catch(() => { v.prep = null; }); }
 function showYear() {
   const N = DATA.ny; if (!N) return;
+  prepVoice();
   const sec = $("#y2027"); if (!sec.hidden) return;
   sec.hidden = false;
   if (N.voice) { $("#yVoice").hidden = false; $("#voiceBox .bars").innerHTML = "<i></i>".repeat(14); [...$("#voiceBox .bars").children].forEach((b, i) => b.style.animationDelay = (i % 5) * -.18 + "s"); $("#vbtn").onclick = () => playVoice($("#vbtn")); }
