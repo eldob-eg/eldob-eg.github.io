@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>يقين: هوية الفيديوهات</title>
+<!--
+  صفحة واحدة بترسم كل أشكال اللوجو.
+  ?mode=logo | mark | watermark | overlay | endcard
+  &theme=navy | teal | olive
+  &t=ثواني   (لشاشة الختام بس، ولو مش موجودة بتشتغل لوحدها)
+-->
+<style>
+@font-face{font-family:Ruqaa;src:url(fonts/aref-ruqaa-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;overflow:hidden}
+#root.pad{display:inline-block;padding:28px}
+.navy {--bg1:#0F1B33;--bg2:#060B16;--ac:#E8C26A;--ink:#F2EAD6}
+.teal {--bg1:#103538;--bg2:#061719;--ac:#86DCDC;--ink:#EAF4F2}
+.olive{--bg1:#1B3324;--bg2:#09140D;--ac:#E3C66C;--ink:#EEE8D4}
+
+/* ---------- الرمز (القنديل) ---------- */
+svg.mark{overflow:visible;display:block}
+.mark .ln{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mark .fl{fill:var(--ac);transform-box:fill-box;transform-origin:50% 100%;
+  filter:drop-shadow(0 0 3px var(--ac)) drop-shadow(0 0 9px var(--ac))}
+
+/* ---------- اللوجو الكامل ---------- */
+.logo{display:flex;flex-direction:column;align-items:center}
+.logo .mark{width:calc(var(--s)*1.25);height:calc(var(--s)*1.25)}
+.logo .word{font:700 calc(var(--s)*0.95) Amiri;color:var(--ink);line-height:1.15;margin-top:calc(var(--s)*0.32)}
+.divider{display:flex;align-items:center;gap:calc(var(--s)*0.09);margin:calc(var(--s)*0.18) 0 calc(var(--s)*0.06)}
+.divider i{display:block;width:calc(var(--s)*0.62);height:max(1px,calc(var(--s)*0.012));background:linear-gradient(90deg,transparent,var(--ac))}
+.divider i:last-child{transform:scaleX(-1)}
+.divider b{width:calc(var(--s)*0.07);height:calc(var(--s)*0.07);background:var(--ac);transform:rotate(45deg)}
+.logo .name{font:700 calc(var(--s)*0.36) Ruqaa;color:var(--ac)}
+
+/* ---------- العلامة الصغيرة ---------- */
+.wm{display:flex;align-items:center;gap:calc(var(--w)*0.35);direction:rtl;
+  filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.wm .mark{width:calc(var(--w)*1.7);height:calc(var(--w)*1.7)}
+.wm .word{font:700 calc(var(--w)*1.15) Amiri;color:var(--ink);line-height:1}
+.wm .sep{width:1px;height:calc(var(--w)*1.1);background:var(--ink);opacity:.35}
+.wm .name{font:700 calc(var(--w)*0.9) Ruqaa;color:var(--ac);line-height:1}
+
+/* ---------- الشاشة 1080×1920 ---------- */
+.frame{width:1080px;height:1920px;position:relative;overflow:hidden}
+.frame.bg{background:radial-gradient(120% 70% at 50% 35%,var(--bg1),var(--bg2) 75%)}
+.stars,.halo,.beam{position:absolute;inset:0}
+.halo{background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 26%,transparent),transparent);
+  width:1100px;height:1100px;left:-10px;top:180px;inset:auto}
+.beam{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 16%,transparent),transparent 70%);
+  clip-path:polygon(40% 0,60% 0,82% 100%,18% 100%);opacity:.0}
+.center{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:120px}
+.dua{position:absolute;left:0;right:0;bottom:250px;text-align:center;font:400 46px Amiri;color:var(--ink)}
+.overlay-wm{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:center}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<template id="markTpl">
+  <svg class="mark" viewBox="0 0 100 100">
+    <path class="ln p-hook" pathLength="1" d="M50 4v8"/>
+    <circle class="ln p-ring" pathLength="1" cx="50" cy="15" r="3"/>
+    <path class="ln p-arch" pathLength="1" d="M30 92V52Q30 30 50 20Q70 30 70 52V92"/>
+    <path class="ln p-base" pathLength="1" d="M24 92h52"/>
+    <path class="fl" d="M50 44C57 55 59 61 59 66A9 9 0 0 1 41 66C41 61 43 55 50 44Z"/>
+  </svg>
+</template>
+
+<script>
+const q=new URLSearchParams(location.search);
+const mode=q.get('mode')||'endcard', theme=q.get('theme')||'navy';
+const root=document.getElementById('root');
+document.body.className=theme;
+if(['logo','mark','watermark'].includes(mode)) root.classList.add('pad');
+const mark=()=>document.getElementById('markTpl').content.firstElementChild.cloneNode(true);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
+
+function logo(size){
+  const L=el('div','logo');L.style.setProperty('--s',size+'px');
+  L.append(mark(),el('div','word','يَقين'));
+  const d=el('div','divider');d.append(el('i'),el('b'),el('i'));
+  L.append(d,el('div','name','إسلام الفرماوي'));
+  return L;
+}
+function watermark(size){
+  const W=el('div','wm');W.style.setProperty('--w',size+'px');
+  W.append(mark(),el('div','word','يَقين'),el('div','sep'),el('div','name','إسلام الفرماوي'));
+  return W;
+}
+
+/* ---------- نجوم ثابتة (نفس الشكل كل مرة) ---------- */
+function stars(n){
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;c.className='stars';
+  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  const list=[...Array(n)].map(()=>({x:r()*1080,y:r()*1920,z:r()*1.6+.4,p:r()*6.28,sp:.6+r()*1.4}));
+  c.draw=t=>{const g=c.getContext('2d');g.clearRect(0,0,1080,1920);
+    const ink=getComputedStyle(document.body).getPropertyValue('--ink');
+    list.forEach(o=>{g.globalAlpha=.12+.28*(.5+.5*Math.sin(o.p+t*o.sp));g.fillStyle=ink;
+      g.beginPath();g.arc(o.x,o.y,o.z,0,6.29);g.fill()});};
+  return c;
+}
+
+/* ---------- أدوات التوقيت ---------- */
+const clamp=x=>Math.max(0,Math.min(1,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const easeOut=x=>1-Math.pow(1-x,3);
+const easeInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const easeBack=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+
+let render=()=>{};
+if(mode==='logo'){root.append(logo(+q.get('size')||220));}
+else if(mode==='mark'){const m=mark();m.style.width=m.style.height=(+q.get('size')||400)+'px';root.append(m);}
+else if(mode==='watermark'){root.append(watermark(+q.get('size')||40));}
+else if(mode==='overlay'){
+  const F=el('div','frame');const o=el('div','overlay-wm');o.append(watermark(38));F.append(o);root.append(F);
+}
+else{ /* endcard */
+  const F=el('div','frame bg');const S=stars(140);const H=el('div','halo');const B=el('div','beam');
+  const C=el('div','center');const L=logo(250);C.append(L);
+  const D=el('div','dua','لا تنسونا من صالح دعائكم');
+  F.append(B,S,H,C,D);root.append(F);
+  const $=s=>L.querySelector(s);
+  const parts={hook:$('.p-hook'),ring:$('.p-ring'),arch:$('.p-arch'),base:$('.p-base')};
+  const fl=$('.fl'),word=$('.word'),div=$('.divider'),name=$('.name'),ii=div.querySelectorAll('i'),dm=div.querySelector('b');
+  Object.values(parts).forEach(p=>{p.style.strokeDasharray='1 1'});
+  render=t=>{
+    S.draw(t);
+    const draw=(p,a,b)=>{p.style.strokeDashoffset=1-easeInOut(seg(t,a,b))};
+    draw(parts.arch,.15,1.35);draw(parts.base,.75,1.35);draw(parts.hook,.35,.7);draw(parts.ring,.5,.85);
+    const ig=seg(t,1.25,1.85);
+    const flick=t>1.85?1+.035*Math.sin(t*13)+.02*Math.sin(t*29+1):1;
+    fl.style.opacity=clamp(ig*3);
+    fl.style.transform=`scale(${easeBack(ig)*flick},${easeBack(ig)*(t>1.85?1+.05*Math.sin(t*11):1)})`;
+    const h=easeOut(seg(t,1.4,2.6));
+    H.style.opacity=h*(t>2.6?.92+.08*Math.sin(t*3):1);H.style.transform=`scale(${.4+.6*h})`;
+    B.style.opacity=.9*easeOut(seg(t,1.5,2.8));
+    const w=easeOut(seg(t,1.8,2.6));
+    word.style.opacity=w;word.style.transform=`translateY(${(1-w)*36}px)`;word.style.filter=`blur(${(1-w)*10}px)`;
+    const d=easeOut(seg(t,2.3,2.9));
+    ii.forEach(i=>i.style.transform=(i===ii[1]?'scaleX(-1) ':'')+`scaleX(${d})`);
+    dm.style.transform=`rotate(45deg) scale(${easeBack(seg(t,2.5,2.9))})`;
+    const n=easeOut(seg(t,2.6,3.3));name.style.opacity=n;name.style.transform=`translateY(${(1-n)*20}px)`;
+    const u=easeOut(seg(t,3.2,3.8));D.style.opacity=u;D.style.transform=`translateY(${(1-u)*16}px)`;
+  };
+}
+window.renderAt=t=>render(t);
+document.fonts.ready.then(()=>{
+  if(q.has('t')) render(+q.get('t'));
+  else {const t0=performance.now();const loop=()=>{render(((performance.now()-t0)/1000)%6);requestAnimationFrame(loop)};loop();}
+  window.ready=true;
+});
+</script>
+</body>
+</html>
