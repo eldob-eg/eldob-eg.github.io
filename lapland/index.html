@@ -1611,7 +1611,7 @@ const get = (o, path) => path.split(".").reduce((a, k) => a && a[k], o);
 function render() {
   document.querySelectorAll("[data-k]").forEach(el => el.textContent = get(DATA, el.dataset.k) || "");
   document.title = `Lapland ❄️ ${DATA.her}`;
-  themeInit(); pagesInit(); greet(); seasonTag(); sinceInit(); monthly(); passport(); timeline(); letter(); gallery(); tree(); scratch(); globe(); timo(); diary(); game(); quiz(); arcade(); wrapped(); openWhen(); playlist(); menu(); eggs(); songs(); constellation(); snowman(); painter(); advent(); passportCatchUp(); wish(); newYear(); eleven(); todayInit(); heartHold(); starCatcher(); tiltInit(); setTimeout(() => afterIntro(morning), 700);
+  themeInit(); pagesInit(); greet(); seasonTag(); sinceInit(); monthly(); passport(); timeline(); letter(); gallery(); tree(); scratch(); globe(); timo(); diary(); game(); quiz(); arcade(); wrapped(); openWhen(); playlist(); menu(); eggs(); songs(); constellation(); snowman(); painter(); advent(); passportCatchUp(); wish(); newYear(); eleven(); todayInit(); heartHold(); starCatcher(); tiltInit(); setTimeout(() => afterIntro(() => { if (!welcomeBack(morning)) morning(); }), 700);
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 }
@@ -3062,6 +3062,21 @@ function showYear() {
     if (e.target.checked) { FW.start(1500); const all = done.size === (N.list || []).length;
       modal(`<span class="pill" style="background:#2a3f7a;color:#ffe3a3">✔️ ${done.size} / ${(N.list || []).length}</span><p class="body">${esc(N.list[i])}</p><p class="day" dir="ltr">${all ? "كلهم اتعملوا!! best year ever 🎆" : "One more done 🤍"}</p>` + waBtn(`✔️ علّمت على حاجة من لستة 2027:\n«${N.list[i].replace(/\n/g, " ")}»\n${done.size} / ${(N.list || []).length} done`), "night"); }
   };
+}
+
+/* ---- a one-time "welcome back" the first time she opens the site after a long gap; the morning card waits for it ---- */
+function welcomeBack(next) {
+  const W = DATA.welcomeBack; if (!W || store.get(W.key, false)) return false;
+  const t = now(); if (t < parseLocal(W.from) || t >= parseLocal(W.until)) return false;
+  store.set(W.key, true);
+  const n = Math.round((new Date(t.toDateString()) - new Date(parseLocal(W.since).toDateString())) / 864e5) + 1;
+  const text = W.text.replace("{n}", n);
+  FW.start(3500);
+  modal(`<span class="pill" style="background:#ffe4e8;color:#b5182f">${esc(W.title)}</span><p class="body">${esc(text)}</p><p class="sign">— ${esc(DATA.from || "")} 🤍</p>` + waBtn(W.reply), "paperm");
+  setTimeout(() => { const r = $("#mcard").getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + 40, "love", 50, 1.6); }, 500);
+  // the morning card shows only once this one is closed
+  const iv = setInterval(() => { if (!$("#modal").classList.contains("show")) { clearInterval(iv); if (next) setTimeout(next, 600); } }, 400);
+  return true;
 }
 
 /* ---- 11:11 ---- */
