@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>يقين: صور يوتيوب</title>
+<!-- ?mode=avatar (800×800) أو banner (2560×1440، المنطقة الآمنة 1546×423 في النص) -->
+<style>
+@font-face{font-family:Ruqaa;src:url(fonts/aref-ruqaa-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg1:#0F1B33;--bg2:#060B16;--ac:#E8C26A;--ink:#F2EAD6}
+body{overflow:hidden}
+.c{position:relative;overflow:hidden;background:radial-gradient(90% 80% at 50% 45%,var(--bg1),var(--bg2) 80%)}
+.c::after{content:"";position:absolute;background:radial-gradient(closest-side,rgba(232,194,106,.22),transparent);width:var(--h);height:var(--h);left:calc(50% - var(--h)/2);top:calc(50% - var(--h)/2)}
+.c>*{position:relative;z-index:1}
+svg{overflow:visible;display:block}
+.ln{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--ac);filter:drop-shadow(0 0 6px var(--ac)) drop-shadow(0 0 18px var(--ac))}
+#avatar{width:800px;height:800px;--h:700px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#avatar svg{width:330px;height:330px;margin-top:-40px}
+#avatar .w{font:700 150px Amiri;color:var(--ink);line-height:1;margin-top:26px}
+#banner{width:2560px;height:1440px;--h:1000px;display:flex;align-items:center;justify-content:center;gap:70px}
+#banner svg{width:300px;height:300px}
+#banner .t{display:flex;flex-direction:column;align-items:center}
+#banner .w{font:700 170px Amiri;color:var(--ink);line-height:1.05}
+#banner .n{font:700 64px Ruqaa;color:var(--ac);margin-top:14px}
+#banner .tag{font:400 46px Amiri;color:var(--ink);opacity:.7;margin-top:18px}
+</style></head><body>
+<template id="m"><svg viewBox="0 0 100 100"><path class="ln" stroke-width="2.4" d="M50 4v8"/><circle class="ln" stroke-width="2.4" cx="50" cy="15" r="3"/><path class="ln" stroke-width="2.4" d="M30 92V52Q30 30 50 20Q70 30 70 52V92M24 92h52"/><path class="fl" d="M50 44C57 55 59 61 59 66A9 9 0 0 1 41 66C41 61 43 55 50 44Z"/></svg></template>
+<script>
+const mode=new URLSearchParams(location.search).get('mode')||'avatar';
+const m=()=>document.getElementById('m').content.firstElementChild.cloneNode(true);
+const d=document.createElement('div');d.className='c';d.id=mode;
+if(mode==='avatar'){d.append(m());const w=document.createElement('div');w.className='w';w.textContent='يَقين';d.append(w);}
+else{const t=document.createElement('div');t.className='t';
+  t.innerHTML='<div class="w">يَقين</div><div class="n">إسلام الفرماوي</div><div class="tag">تذكير قصير... يثبّت القلب</div>';d.append(t,m());}
+document.body.append(d);document.fonts.ready.then(()=>window.ready=true);
+</script></body></html>
