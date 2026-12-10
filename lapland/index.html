@@ -3854,8 +3854,15 @@ function exams() {
     const mood = store.get("exMood_" + k, null), ic = k < S.done ? ({ great: "😍", good: "🙂", ok: "😐", hard: "😩" }[mood] || "✓") : k + 1;
     return `<div class="st${k < S.done ? " done" : k === (S.cur >= 0 ? S.cur : S.next) ? " next" : ""}"><i>${ic}</i><small>${short(e.d)}</small></div>`;
   }).join("") + `<div class="st end"><i>🏖️</i><small>Holiday</small></div>`;
-  const left = E.list.length - S.done;
-  $("#exLeft").textContent = left === 0 ? "🏖️ خلصتي كله… أجازة سعيدة!" : left === E.list.length ? `${left} امتحانات… وبعدها أجازة 🏖️` : `فاضلك ${left} ${left === 1 ? "امتحان واحد بس" : "امتحانات بس"}… انتي قربتي 💪`;
+  // the countdown to the very end of the exams: the holiday
+  const holiday = () => {
+    const T = examState(), left = E.list.length - T.done, ms = T.ends[T.ends.length - 1] - T.t;
+    if (left === 0 || ms <= 0) { $("#exLeft").textContent = "🏖️ خلصتي كله… أجازة سعيدة!"; return; }
+    const dd = Math.floor(ms / 864e5), hh = Math.floor(ms % 864e5 / 36e5);
+    const head = left === E.list.length ? `${left} امتحانات` : `فاضلك ${left === 1 ? "امتحان واحد بس" : left + " امتحانات بس"}`;
+    $("#exLeft").textContent = `${head}… والأجازة بعد ${dd} يوم و${hh} ساعة 🏖️`;
+  };
+  holiday(); clearInterval(exams.hv); exams.hv = setInterval(holiday, 30000);
   if (!exams.study) { exams.study = 1; studyTimer(); }
 }
 function studyTimer() {
