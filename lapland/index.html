@@ -723,10 +723,10 @@ footer button{margin-top:10px;font-size:13px;color:rgba(200,220,255,.55);text-de
 .bday .paper{background:repeating-linear-gradient(180deg,transparent 0 37px,rgba(120,150,200,.16) 37px 38px),linear-gradient(170deg,#fffdf6,#f8efdc);color:#3a2a1a;border-radius:18px;padding:22px 20px;text-align:start}
 .bday .paper h3{font-family:var(--script);font-size:26px;text-align:center;margin-bottom:6px;color:#b5182f}
 .bday .paper p{font:19px/38px var(--script);white-space:pre-line;unicode-bidi:plaintext}
-.reason{position:relative;min-height:170px;display:grid;place-items:center;padding:26px 20px;border-radius:20px;background:linear-gradient(150deg,#3a1c5c,#7a2b5e 55%,#c2185b);box-shadow:0 16px 40px rgba(0,0,0,.35)}
-.reason b{position:absolute;top:12px;inset-inline-start:16px;font-size:13px;letter-spacing:.1em;color:#ffd1e3;direction:ltr}
-.reason p{font:22px/1.8 var(--script);white-space:pre-line;unicode-bidi:plaintext}
-.reason.pop{animation:rpop .5s ease}
+.bdr{position:relative;min-height:170px;display:grid;place-items:center;padding:26px 20px;border-radius:20px;background:linear-gradient(150deg,#3a1c5c,#7a2b5e 55%,#c2185b);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.bdr b{position:absolute;top:12px;inset-inline-start:16px;font-size:13px;letter-spacing:.1em;color:#ffd1e3;direction:ltr}
+.bdr p{font:22px/1.8 var(--script);white-space:pre-line;unicode-bidi:plaintext}
+.bdr.pop{animation:rpop .5s ease}
 @keyframes rpop{0%{transform:rotateY(80deg) scale(.9);opacity:0}100%{transform:none;opacity:1}}
 /* ===== outings map ===== */
 .omap{position:relative;max-width:420px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.4)}
@@ -1115,7 +1115,7 @@ html[dir=rtl] #app > .sec > .h::after{margin-inline-start:0;background:linear-gr
     <div class="after" id="bdayAfter" hidden>
       <div class="paper"><h3 id="bdayLTitle"></h3><p id="bdayLetter"></p><p style="text-align:end;margin-top:6px" id="bdaySign"></p></div>
       <h3 class="h" style="font-size:26px;margin:6px 0 0" id="bdayRTitle"></h3>
-      <div class="reason" id="reason"><b id="rNum"></b><p id="rTxt"></p></div>
+      <div class="bdr" id="bdReason"><b id="rNum"></b><p id="rTxt"></p></div>
       <div class="btns"><button class="btn ghost" id="rNext" type="button">التالي 🤍</button><button class="btn ghost" id="bdayPhotos" type="button" dir="ltr">📸 Our photos</button></div>
       <div class="share" id="bdayShare"></div>
     </div>
@@ -3509,9 +3509,9 @@ function bday() {
   $("#bdayLTitle").textContent = B.letterTitle; $("#bdayLetter").textContent = B.letter; $("#bdaySign").textContent = "— " + (DATA.from || "") + " 🤍";
   const R = B.reasons.slice(0, Math.max(1, Math.min(n, B.reasons.length))); let ri = 0;
   $("#bdayRTitle").textContent = B.reasonsTitle.replace("{age}", R.length);
-  const showR = () => { $("#rNum").textContent = `${ri + 1} / ${R.length}`; $("#rTxt").textContent = R[ri]; const c = $("#reason"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); };
+  const showR = () => { $("#rNum").textContent = `${ri + 1} / ${R.length}`; $("#rTxt").textContent = R[ri]; const c = $("#bdReason"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); };
   showR();
-  $("#rNext").onclick = () => { ri = (ri + 1) % R.length; showR(); if (ri === R.length - 1) { const r = $("#reason").getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, "love", 40, 1.4); } };
+  $("#rNext").onclick = () => { ri = (ri + 1) % R.length; showR(); if (ri === R.length - 1) { const r = $("#bdReason").getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, "love", 40, 1.4); } };
   $("#bdayPhotos").onclick = () => goTo("memories");
   $("#bdayShare").innerHTML = waBtn(B.wa);
 }
