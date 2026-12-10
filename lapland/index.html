@@ -770,6 +770,148 @@ footer button{margin-top:10px;font-size:13px;color:rgba(200,220,255,.55);text-de
 .petBtns button{padding:12px 18px;border-radius:999px;font-weight:800;font-size:15px;background:rgba(255,255,255,.1);border:1px solid var(--line);color:var(--text)}
 .petBtns button:active{transform:scale(.95)}
 .petMeta{margin-top:10px;color:var(--muted);font-size:13.5px}
+
+/* =====================================================================
+   v2 skin — "Aurora Glass": the same site, a new look on top
+   ===================================================================== */
+:root{
+  --g1:rgba(16,26,62,.62);--g2:rgba(9,15,40,.72);
+  --edge:linear-gradient(140deg,rgba(255,255,255,.34),rgba(255,255,255,.05) 38%,rgba(127,216,255,.10) 70%,rgba(197,155,255,.30));
+  --glow-a:rgba(94,255,196,.18);--glow-v:rgba(197,155,255,.16);
+  --ease-spring:cubic-bezier(.2,.9,.25,1.12);--ease-out:cubic-bezier(.2,.8,.2,1);
+}
+html{scroll-behavior:smooth}
+body{background:
+  radial-gradient(60% 40% at 12% 0%,rgba(94,255,196,.10),transparent 70%),
+  radial-gradient(55% 40% at 92% 6%,rgba(197,155,255,.13),transparent 70%),
+  radial-gradient(130% 80% at 50% 0%,#0f2257 0%,#071131 46%,#030713 100%) fixed}
+::selection{background:rgba(94,255,196,.35);color:#fff}
+/* film grain + soft vignette over the sky, under the content */
+body::before{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,8,.55) 100%)}
+
+/* ---------- glass cards with a lit edge ---------- */
+.card{background:linear-gradient(var(--g1),var(--g2)) padding-box,var(--edge) border-box;border:1px solid transparent;border-radius:26px;
+  backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 30px 60px -24px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.25)}
+.tl:hover,.ow:hover{transform:translateY(-2px)}
+.tl,.ow{transition:transform .35s var(--ease-out),box-shadow .35s}
+
+/* ---------- section headings: a lit label, a bold title ---------- */
+.sec{padding:96px 20px}
+.kicker{display:flex;align-items:center;justify-content:center;gap:12px;font:800 11.5px/1 "Cairo",sans-serif;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--aurora);text-shadow:0 0 18px rgba(94,255,196,.55);margin-bottom:12px}
+.kicker::before,.kicker::after{content:"";height:1px;width:42px;background:linear-gradient(90deg,transparent,currentColor)}
+.kicker::after{background:linear-gradient(270deg,transparent,currentColor)}
+.hero .kicker{font:400 30px/1.2 "Great Vibes",cursive;letter-spacing:0;text-transform:none;margin-bottom:0}
+.hero .kicker::before,.hero .kicker::after{display:none}
+.h{font-size:clamp(34px,8vw,52px);line-height:1.3;letter-spacing:-.01em;color:#f4f8ff;
+  text-shadow:0 2px 0 rgba(0,0,0,.25),0 0 30px rgba(127,216,255,.30),0 0 80px rgba(197,155,255,.18)}
+.h::after{content:"";display:block;width:56px;height:3px;margin:14px auto 0;border-radius:3px;background:linear-gradient(90deg,var(--aurora),var(--teal),var(--violet));box-shadow:0 0 14px rgba(94,255,196,.6)}
+.sub{color:#b9c8e8;font-size:16px}
+
+/* ---------- reveal: rise out of a soft blur ---------- */
+.reveal{opacity:0;transform:translateY(36px) scale(.985);filter:blur(6px);transition:opacity 1s var(--ease-out),transform 1s var(--ease-out),filter 1s var(--ease-out)}
+.reveal.in{opacity:1;transform:none;filter:none}
+body.lite .reveal{filter:none}
+#app > section[data-page]:not(.nopage){animation:pageIn .7s var(--ease-out) both}
+@keyframes pageIn{from{transform:translateY(18px)}to{transform:none}}
+
+/* ---------- buttons ---------- */
+.btn{position:relative;overflow:hidden;padding:15px 30px;letter-spacing:.01em;
+  background:linear-gradient(135deg,#fff0c4 0%,#ffd27a 45%,#f39a5a 100%);
+  box-shadow:0 14px 34px -8px rgba(255,170,90,.55),0 0 0 1px rgba(255,255,255,.25) inset,inset 0 -3px 8px rgba(180,90,30,.25)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{0%,70%{left:-60%}100%{left:130%}}
+.btn.ghost{background:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.03)) padding-box,var(--edge) border-box;border:1px solid transparent;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.btn.ghost::after{opacity:.35}
+.btn.wa{background:linear-gradient(135deg,#6ff7a8,#22c968 60%,#14a85a);color:#062a15;box-shadow:0 14px 34px -8px rgba(40,210,110,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* ---------- lock screen ---------- */
+.lock-card{background:linear-gradient(rgba(14,24,60,.66),rgba(8,14,38,.78)) padding-box,var(--edge) border-box;border:1px solid transparent;border-radius:34px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 90px -30px rgba(0,0,0,.8),0 0 120px -40px rgba(94,255,196,.35)}
+.flake-ring{position:relative;background:radial-gradient(circle,rgba(127,216,255,.18),rgba(10,20,50,.6) 70%)}
+.flake-ring::before{content:"";position:absolute;inset:-3px;border-radius:50%;padding:3px;
+  background:conic-gradient(from 0deg,#5effc4,#7fd8ff,#c59bff,#ff9ec2,#5effc4);animation:spin 6s linear infinite;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.lock-card h1{background:linear-gradient(180deg,#ffffff,#bfe6ff 60%,#c9b6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ice input{background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.02)) padding-box,var(--edge) border-box;border:1.5px solid transparent;
+  box-shadow:inset 0 2px 12px rgba(255,255,255,.06),0 10px 24px -12px rgba(0,0,0,.7);transition:box-shadow .25s,transform .25s}
+.ice input:focus{transform:translateY(-2px);box-shadow:0 0 0 4px rgba(94,255,196,.18),0 0 30px rgba(94,255,196,.35),inset 0 2px 12px rgba(255,255,255,.08)}
+
+/* ---------- hero ---------- */
+.hero{position:relative}
+.hero::before{content:"";position:absolute;left:50%;top:42%;width:min(560px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(94,255,196,.16),rgba(127,216,255,.08) 35%,rgba(197,155,255,.06) 55%,transparent 70%);filter:blur(10px);animation:halo 8s ease-in-out infinite alternate}
+@keyframes halo{to{transform:translate(-50%,-50%) scale(1.12);opacity:.75}}
+.coords{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:10.5px}
+.season-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:linear-gradient(rgba(255,255,255,.06),rgba(255,255,255,.02)) padding-box,var(--edge) border-box;border:1px solid transparent}
+.name{filter:drop-shadow(0 0 30px rgba(94,255,196,.40)) drop-shadow(0 0 70px rgba(197,155,255,.25))}
+.cue{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#dbe6ff;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* ---------- today, tiles, timeline ---------- */
+.today{padding:18px 16px 14px}
+.t-head b{background:linear-gradient(90deg,#fff,#bfe6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-row{border-top:1px solid rgba(255,255,255,.07);border-radius:14px;transition:background .25s}
+.t-row:hover{background:rgba(255,255,255,.04)}
+.t-row .ic{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.t-row .go{box-shadow:0 6px 16px -6px rgba(255,170,90,.6)}
+.tile b{background:linear-gradient(180deg,#fff 20%,#9fdcff 70%,#c59bff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.timeline::before{width:3px;box-shadow:0 0 14px rgba(94,255,196,.6)}
+
+/* ---------- modal: lifts in on a spring ---------- */
+.modal{background:radial-gradient(120% 90% at 50% 30%,rgba(10,18,48,.55),rgba(2,4,12,.85));backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%)}
+.mcard{border-radius:28px;box-shadow:0 40px 90px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.5) inset;transform:translateY(26px) scale(.95);transition:transform .6s var(--ease-spring)!important}
+.mcard .x{background:rgba(0,0,0,.05)}
+
+/* ---------- floating controls ---------- */
+#music,#songBtn,#menuBtn{background:linear-gradient(rgba(20,32,74,.72),rgba(10,16,44,.82)) padding-box,var(--edge) border-box!important;border:1px solid transparent!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 30px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+#toast{background:linear-gradient(rgba(16,26,62,.92),rgba(9,15,40,.95)) padding-box,var(--edge) border-box;border:1px solid transparent;box-shadow:0 20px 40px -12px rgba(0,0,0,.7)}
+#occBar{box-shadow:0 8px 24px -8px rgba(0,0,0,.5)}
+
+/* ---------- tab bar: a floating glass dock with a sliding light ---------- */
+#tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:26px;
+  background:linear-gradient(rgba(16,26,64,.70),rgba(8,14,38,.82)) padding-box,var(--edge) border-box;border:1px solid transparent;
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:0 24px 50px -14px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.12)}
+#tabs .ind{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:20px;pointer-events:none;z-index:0;
+  background:linear-gradient(135deg,rgba(94,255,196,.22),rgba(127,216,255,.16) 50%,rgba(197,155,255,.24));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 24px rgba(94,255,196,.25);transition:transform .55s var(--ease-spring),width .55s var(--ease-spring)}
+#tabs button{z-index:1;transition:transform .35s var(--ease-spring),color .25s}
+#tabs button.on{background:none;transform:translateY(-2px)}
+#tabs button.on span{color:#fff;text-shadow:0 0 12px rgba(94,255,196,.7)}
+#music{bottom:calc(96px + env(safe-area-inset-bottom))}
+#songBtn{bottom:calc(154px + env(safe-area-inset-bottom))}
+#toast{bottom:calc(160px + env(safe-area-inset-bottom))}
+#app{padding-bottom:40px}
+
+/* ---------- top bar that appears while scrolling ---------- */
+#topbar{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:39;height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 16px;border-radius:18px;background:linear-gradient(rgba(16,26,64,.66),rgba(8,14,38,.80)) padding-box,var(--edge) border-box;border:1px solid transparent;
+  backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);box-shadow:0 16px 36px -14px rgba(0,0,0,.8);
+  transform:translateY(-140%);opacity:0;transition:transform .5s var(--ease-spring),opacity .3s;pointer-events:none}
+#topbar.show{transform:none;opacity:1;pointer-events:auto}
+body.has-bar #topbar{top:calc(42px + env(safe-area-inset-top))}
+#topbar .tt{font:400 22px/1 "Great Vibes",cursive;direction:ltr;color:#fff;text-shadow:0 0 14px rgba(94,255,196,.5)}
+#topbar .dd{font:800 12px "Cairo",sans-serif;direction:ltr;color:#cfe0ff;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07)}
+#topbar .up{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);font-size:14px}
+
+/* ---------- small things ---------- */
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:linear-gradient(var(--aurora),var(--violet));border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+.polaroid{box-shadow:0 22px 40px -16px rgba(0,0,0,.75),0 2px 0 rgba(255,255,255,.6) inset}
+.chips button{background:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.02)) padding-box,var(--edge) border-box;border:1px solid transparent}
+.omap,.petSay{box-shadow:0 30px 60px -24px rgba(0,0,0,.75)}
+
+/* phones that struggle: keep the look, drop the expensive blur */
+body.lite #tabs,body.lite #topbar,body.lite .cue,body.lite .btn.ghost,body.lite .modal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.lite #tabs,body.lite #topbar{background:linear-gradient(rgba(12,20,52,.96),rgba(8,14,38,.98)) padding-box,var(--edge) border-box}
+body.lite::before,body.lite .hero::before{display:none}
+@media (prefers-reduced-motion:reduce){.btn::after,.hero::before,.flake-ring::before{animation:none}}
 </style>
 </head>
 <body>
@@ -808,6 +950,7 @@ footer button{margin-top:10px;font-size:13px;color:rgba(200,220,255,.55);text-de
   </form>
 </section>
 
+<div id="topbar" aria-hidden="true"><span class="tt" id="tbTitle">Lapland</span><span class="dd" id="tbDay"></span><button class="up" type="button" id="tbUp" aria-label="Back to top">↑</button></div>
 <main id="app" hidden>
   <section class="hero">
     <div class="fanoos-row" id="fanoosRow" hidden><span class="fanoos"><svg viewBox="0 0 30 70"><line x1="15" y1="0" x2="15" y2="14" stroke="#c9a24a" stroke-width="1.2"/><polygon points="8,20 22,20 15,13" fill="#c9993b"/><rect x="6" y="20" width="18" height="30" rx="4" fill="#7a1630" stroke="#f6d58e" stroke-width="1.5"/><rect class="glow" x="9" y="23" width="12" height="24" rx="3" fill="#ffd36e"/><path d="M15,20 V50 M6,35 H24" stroke="#f6d58e" stroke-width="1"/><polygon points="6,50 24,50 15,60" fill="#c9993b"/><circle cx="15" cy="63" r="2.5" fill="#f6d58e"/></svg></span><span class="fanoos"><svg viewBox="0 0 30 70"><line x1="15" y1="0" x2="15" y2="14" stroke="#c9a24a" stroke-width="1.2"/><polygon points="8,20 22,20 15,13" fill="#c9993b"/><rect x="6" y="20" width="18" height="30" rx="4" fill="#7a1630" stroke="#f6d58e" stroke-width="1.5"/><rect class="glow" x="9" y="23" width="12" height="24" rx="3" fill="#ffd36e"/><path d="M15,20 V50 M6,35 H24" stroke="#f6d58e" stroke-width="1"/><polygon points="6,50 24,50 15,60" fill="#c9993b"/><circle cx="15" cy="63" r="2.5" fill="#f6d58e"/></svg></span><span class="fanoos"><svg viewBox="0 0 30 70"><line x1="15" y1="0" x2="15" y2="14" stroke="#c9a24a" stroke-width="1.2"/><polygon points="8,20 22,20 15,13" fill="#c9993b"/><rect x="6" y="20" width="18" height="30" rx="4" fill="#7a1630" stroke="#f6d58e" stroke-width="1.5"/><rect class="glow" x="9" y="23" width="12" height="24" rx="3" fill="#ffd36e"/><path d="M15,20 V50 M6,35 H24" stroke="#f6d58e" stroke-width="1"/><polygon points="6,50 24,50 15,60" fill="#c9993b"/><circle cx="15" cy="63" r="2.5" fill="#f6d58e"/></svg></span><span class="fanoos"><svg viewBox="0 0 30 70"><line x1="15" y1="0" x2="15" y2="14" stroke="#c9a24a" stroke-width="1.2"/><polygon points="8,20 22,20 15,13" fill="#c9993b"/><rect x="6" y="20" width="18" height="30" rx="4" fill="#7a1630" stroke="#f6d58e" stroke-width="1.5"/><rect class="glow" x="9" y="23" width="12" height="24" rx="3" fill="#ffd36e"/><path d="M15,20 V50 M6,35 H24" stroke="#f6d58e" stroke-width="1"/><polygon points="6,50 24,50 15,60" fill="#c9993b"/><circle cx="15" cy="63" r="2.5" fill="#f6d58e"/></svg></span><span class="fanoos"><svg viewBox="0 0 30 70"><line x1="15" y1="0" x2="15" y2="14" stroke="#c9a24a" stroke-width="1.2"/><polygon points="8,20 22,20 15,13" fill="#c9993b"/><rect x="6" y="20" width="18" height="30" rx="4" fill="#7a1630" stroke="#f6d58e" stroke-width="1.5"/><rect class="glow" x="9" y="23" width="12" height="24" rx="3" fill="#ffd36e"/><path d="M15,20 V50 M6,35 H24" stroke="#f6d58e" stroke-width="1"/><polygon points="6,50 24,50 15,60" fill="#c9993b"/><circle cx="15" cy="63" r="2.5" fill="#f6d58e"/></svg></span></div>
@@ -3368,6 +3511,30 @@ function timoPet() {
   stage.onclick = () => act("pet");
   setInterval(() => { const dt = (now().getTime() - st.t) / HOUR; if (dt > .05) { for (const k in RATE) st[k] = Math.max(0, st[k] - RATE[k] * dt); st.t = now().getTime(); save(); draw(); } }, 60000);
 }
+
+/* ---- v2 skin: the sliding light under the active tab, and the top bar while scrolling ---- */
+(function skin() {
+  const tabs = $("#tabs"); if (!tabs) return;
+  const ind = document.createElement("span"); ind.className = "ind"; tabs.prepend(ind);
+  const place = () => {
+    const b = tabs.querySelector("button.on") || tabs.querySelector("button[data-p='" + (window.PAGE || "home") + "']"); if (!b) return;
+    const r = tabs.getBoundingClientRect(), q = b.getBoundingClientRect();
+    ind.style.width = q.width + "px"; ind.style.transform = "translateX(" + (q.left - r.left) + "px)";
+  };
+  new MutationObserver(place).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  addEventListener("resize", place); setTimeout(place, 300); setTimeout(place, 1500);
+  const TITLES = { home: "Lapland ❄️", surprises: "Surprises 🎁", games: "Games 🎮", timo: "Timo 🦁" };
+  const bar = $("#topbar");
+  const upd = () => {
+    if (!DATA || $("#app").hidden) return;
+    const p = document.body.dataset.page || "home";
+    $("#tbTitle").textContent = TITLES[p] || "Lapland";
+    $("#tbDay").textContent = "Day " + (dayIndex() + 1) + " 🤍";
+    bar.classList.toggle("show", scrollY > innerHeight * .55);
+  };
+  addEventListener("scroll", upd, { passive: true }); addEventListener("hashchange", () => setTimeout(() => { upd(); place(); }, 50));
+  $("#tbUp").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+})();
 
 /* ---- 11:11 ---- */
 function eleven() {
