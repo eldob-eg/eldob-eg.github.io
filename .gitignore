@@ -1,3 +1,5 @@
 .lapland-private/
 lapland-for-hoor.zip
 lapland-qr-card.png
+# reference videos are third-party; keep them local only
+reference-videos/*.mp4
