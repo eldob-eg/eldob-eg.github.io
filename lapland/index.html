@@ -704,6 +704,72 @@ footer button{margin-top:10px;font-size:13px;color:rgba(200,220,255,.55);text-de
 @keyframes hpop{45%{transform:scale(1.4)}}
 .hb-msg{text-align:center;font:21px/1.9 var(--script);margin-top:14px;white-space:pre-line;unicode-bidi:plaintext;min-height:1.9em}
 #hbShare{margin-top:12px}
+
+/* ===== birthday ===== */
+.bday{text-align:center}
+.cake{position:relative;width:min(320px,86vw);margin:14px auto 6px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cake svg{width:100%;height:auto;overflow:visible}
+.cake .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+.cake .fl.out{animation:none;opacity:0;transition:opacity .25s}
+.cake .smoke{opacity:0}
+.cake .smoke.go{animation:smoke 1.6s ease-out forwards}
+@keyframes flick{0%{transform:scale(1,1) rotate(-3deg)}100%{transform:scale(.88,1.12) rotate(3deg)}}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-26px) scale(1.8)}}
+.bday .hint{white-space:pre-line;color:var(--muted);margin:6px 0 12px;unicode-bidi:plaintext}
+.bday .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bday .wishline{font:24px/1.8 var(--script);white-space:pre-line;margin:14px 0 4px;color:#ffe3a3;text-shadow:0 0 16px rgba(255,211,110,.5)}
+.bday .after[hidden]{display:none}
+.bday .after{margin-top:14px;display:grid;gap:14px}
+.bday .paper{background:repeating-linear-gradient(180deg,transparent 0 37px,rgba(120,150,200,.16) 37px 38px),linear-gradient(170deg,#fffdf6,#f8efdc);color:#3a2a1a;border-radius:18px;padding:22px 20px;text-align:start}
+.bday .paper h3{font-family:var(--script);font-size:26px;text-align:center;margin-bottom:6px;color:#b5182f}
+.bday .paper p{font:19px/38px var(--script);white-space:pre-line;unicode-bidi:plaintext}
+.reason{position:relative;min-height:170px;display:grid;place-items:center;padding:26px 20px;border-radius:20px;background:linear-gradient(150deg,#3a1c5c,#7a2b5e 55%,#c2185b);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.reason b{position:absolute;top:12px;inset-inline-start:16px;font-size:13px;letter-spacing:.1em;color:#ffd1e3;direction:ltr}
+.reason p{font:22px/1.8 var(--script);white-space:pre-line;unicode-bidi:plaintext}
+.reason.pop{animation:rpop .5s ease}
+@keyframes rpop{0%{transform:rotateY(80deg) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+/* ===== outings map ===== */
+.omap{position:relative;max-width:420px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.omap svg{display:block;width:100%;height:auto;direction:ltr}
+.omap .trail{fill:none;stroke:#e8f4ff;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;opacity:.85}
+.omap .pin{cursor:pointer}
+.omap .pin circle.b{fill:#fff;stroke:#ff6b81;stroke-width:3}
+.omap .pin.last circle.b{stroke:#ffd36e}
+.omap .pin.last circle.r{fill:none;stroke:#ffd36e;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.omap .pin text{font-size:17px;text-anchor:middle;dominant-baseline:central}
+.omap .pin .lbl{font:700 10.5px "Cairo",sans-serif;fill:#fff;paint-order:stroke;stroke:#0a1638;stroke-width:3px;dominant-baseline:auto}
+.omap .ghost circle{fill:rgba(255,255,255,.12);stroke:#fff;stroke-width:2;stroke-dasharray:4 4}
+.omap .ghost text{fill:#fff}
+.mapPic{width:100%;max-height:52vh;object-fit:cover;border-radius:14px;margin:10px 0 4px;background:#dfe6f2}
+/* ===== Timo's palace ===== */
+.pet{text-align:center}
+.petStage{position:relative;width:min(300px,80vw);margin:6px auto 0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.petStage svg{width:100%;height:auto;overflow:visible}
+.petStage .body{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3s ease-in-out infinite}
+.petStage.jump .body{animation:pjump .6s ease}
+@keyframes breathe{50%{transform:scaleY(1.025)}}
+@keyframes pjump{40%{transform:translateY(-34px) scaleY(1.05)}}
+.petStage .eyes-closed,.petStage .eyes-happy,.petStage .zz{display:none}
+.petStage.sleep .eyes-open,.petStage.happy .eyes-open{display:none}
+.petStage.sleep .eyes-closed{display:inline}
+.petStage.happy .eyes-happy{display:inline}
+.petStage.sleep .zz{display:inline;animation:zz 2.4s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}50%{opacity:1}100%{opacity:0;transform:translate(14px,-22px)}}
+.petStage .fish{position:absolute;font-size:34px;pointer-events:none;transition:transform .7s cubic-bezier(.3,.7,.4,1),opacity .3s .55s}
+.petStage .yarn{position:absolute;font-size:34px;pointer-events:none}
+.petSay{min-height:58px;margin:8px auto 4px;max-width:320px;padding:10px 16px;border-radius:18px;background:#fff;color:#2e2216;font:800 16px/1.6 "Cairo",sans-serif;white-space:pre-line;unicode-bidi:plaintext;position:relative;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.petSay::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.stats{display:grid;gap:8px;max-width:330px;margin:14px auto 10px}
+.stat{display:grid;grid-template-columns:28px 1fr 40px;gap:8px;align-items:center;font-weight:800;font-size:13px}
+.stat .bar{height:12px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
+.stat .bar i{display:block;height:100%;border-radius:8px;transition:width .6s ease}
+.stat.low .bar i{animation:lowb 1s ease-in-out infinite alternate}
+@keyframes lowb{to{opacity:.45}}
+.petBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.petBtns button{padding:12px 18px;border-radius:999px;font-weight:800;font-size:15px;background:rgba(255,255,255,.1);border:1px solid var(--line);color:var(--text)}
+.petBtns button:active{transform:scale(.95)}
+.petMeta{margin-top:10px;color:var(--muted);font-size:13.5px}
 </style>
 </head>
 <body>
@@ -783,6 +849,29 @@ footer button{margin-top:10px;font-size:13px;color:rgba(200,220,255,.55);text-de
       <circle class="ring" cx="100" cy="100" r="92"/><circle class="prog" id="hbProg" cx="100" cy="100" r="92"/>
       <path class="ht" d="M100 160 C 40 118, 22 86, 44 60 C 64 37, 92 46, 100 68 C 108 46, 136 37, 156 60 C 178 86, 160 118, 100 160 Z"/></svg><span class="hl">HOLD</span></div>
     <p class="hb-msg" id="hbMsg"></p><div class="share" id="hbShare"></div>
+  </section>
+
+  <section class="sec bday" id="bdaySec" hidden>
+    <p class="kicker">Happy Birthday</p>
+    <h2 class="h" id="bdayTitle"></h2>
+    <p class="hint" id="bdayHint"></p>
+    <div class="cake" id="cake" role="button" aria-label="Birthday cake"></div>
+    <div class="btns"><button class="btn" id="blowBtn" type="button">🎤 انفخي في الشمع</button></div>
+    <p class="wishline" id="bdayWish" hidden></p>
+    <div class="after" id="bdayAfter" hidden>
+      <div class="paper"><h3 id="bdayLTitle"></h3><p id="bdayLetter"></p><p style="text-align:end;margin-top:6px" id="bdaySign"></p></div>
+      <h3 class="h" style="font-size:26px;margin:6px 0 0" id="bdayRTitle"></h3>
+      <div class="reason" id="reason"><b id="rNum"></b><p id="rTxt"></p></div>
+      <div class="btns"><button class="btn ghost" id="rNext" type="button">التالي 🤍</button><button class="btn ghost" id="bdayPhotos" type="button" dir="ltr">📸 Our photos</button></div>
+      <div class="share" id="bdayShare"></div>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="mapSec">
+    <p class="kicker">Our map</p>
+    <h2 class="h" data-k="outingMap.title"></h2>
+    <p class="sub" data-k="outingMap.sub"></p>
+    <div class="omap" id="omap"></div>
   </section>
 
   <section class="sec reveal" id="story">
@@ -885,6 +974,18 @@ footer button{margin-top:10px;font-size:13px;color:rgba(200,220,255,.55);text-de
     <div class="paint" id="paint"><canvas id="paintCv"></canvas><div class="hill"></div></div>
     <div class="pal" id="pal"></div>
     <div class="share" id="paintShare"></div>
+  </section>
+
+  <section class="sec reveal pet" id="timoPet">
+    <p class="kicker">Timo's palace</p>
+    <h2 class="h" data-k="timoPet.title"></h2>
+    <p class="sub" data-k="timoPet.sub"></p>
+    <div class="petSay" id="petSay"></div>
+    <div class="petStage" id="petStage"></div>
+    <div class="stats" id="petStats"></div>
+    <div class="petBtns"><button type="button" data-a="feed">🐟 أكّليه</button><button type="button" data-a="play">🧶 العبي معاه</button><button type="button" data-a="pet">🤚 دلّعيه</button></div>
+    <p class="petMeta" id="petMeta"></p>
+    <div class="share" id="petShare" style="margin-top:10px"></div>
   </section>
 
   <section class="sec reveal" id="timo">
@@ -1438,6 +1539,8 @@ const Music = (() => {
       mel: q("G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2 -:2 G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2 -:2 D5:1.5 E5:.5 F5:1 D5:1 E5:1.5 F5:.5 G5:1 D5:1 E5:.5 F#5:.5 G5:1 A5:.5 B5:.5 C6:1 B5:1 A5:1 G5:2 -:2 G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 A5:.5 A5:.5 A5:.5 A5:.5 G5:1.5 F5:.5 E5:1 D5:1 C5:2 -:4") },
     { name: "Silent Night 🌙", beat: .5,
       mel: q("G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:6 -:3") },
+    { name: "Happy Birthday 🎂", beat: .42,
+      mel: q("G4:.75 G4:.25 A4:1 G4:1 C5:1 B4:2 G4:.75 G4:.25 A4:1 G4:1 D5:1 C5:2 G4:.75 G4:.25 G5:1 E5:1 C5:1 B4:1 A4:2 F5:.75 F5:.25 E5:1 C5:1 D5:1 C5:3 -:3") },
     { name: "Ramadan Nights 🏮", beat: .38,
       mel: q("D5:1 D#5:.5 F#5:.5 G5:1 A5:1 A#5:.5 A5:.5 G5:.5 F#5:.5 G5:2 A5:1 A#5:.5 C6:.5 D6:1 C6:.5 A#5:.5 A5:1 G5:1 F#5:1 -:1 G5:.5 A5:.5 A#5:1 A5:.5 G5:.5 F#5:1 D#5:.5 F#5:.5 G5:1 F#5:.5 D#5:.5 D5:1 D5:.5 D#5:.5 F#5:.5 G5:.5 A5:1 G5:1 F#5:1 D#5:.5 F#5:.5 D5:2 -:2") },
     { name: "Eid Joy 🎉", beat: .34,
@@ -1611,7 +1714,7 @@ const get = (o, path) => path.split(".").reduce((a, k) => a && a[k], o);
 function render() {
   document.querySelectorAll("[data-k]").forEach(el => el.textContent = get(DATA, el.dataset.k) || "");
   document.title = `Lapland ❄️ ${DATA.her}`;
-  themeInit(); pagesInit(); greet(); seasonTag(); sinceInit(); monthly(); passport(); timeline(); letter(); gallery(); tree(); scratch(); globe(); timo(); diary(); game(); quiz(); arcade(); wrapped(); openWhen(); playlist(); menu(); eggs(); songs(); constellation(); snowman(); painter(); advent(); passportCatchUp(); wish(); newYear(); eleven(); todayInit(); heartHold(); starCatcher(); tiltInit(); setTimeout(() => afterIntro(() => { if (!welcomeBack(morning)) morning(); }), 700);
+  themeInit(); pagesInit(); greet(); seasonTag(); sinceInit(); monthly(); passport(); timeline(); letter(); gallery(); tree(); scratch(); globe(); timo(); diary(); game(); quiz(); arcade(); wrapped(); openWhen(); playlist(); menu(); eggs(); songs(); constellation(); snowman(); painter(); advent(); passportCatchUp(); wish(); newYear(); eleven(); todayInit(); heartHold(); starCatcher(); tiltInit(); bday(); outingMap(); timoPet(); setTimeout(() => afterIntro(() => { if (!bdayPopup(morning) && !welcomeBack(morning)) morning(); }), 700);
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 }
@@ -2344,16 +2447,17 @@ function diary() {
 
 /* ---- carol picker ---- */
 const TUNE_KEY = THEME === "normal" ? SEASON : THEME === "xmas2026" ? "winter" : THEME;
-const TUNE_DEF = { winter: 0, ramadan: 4, eidFitr: 5, eidAdha: 5, spring: 6, summer: 7, autumn: 8 };
+const TUNE_DEF = { winter: 0, birthday: 4, ramadan: 5, eidFitr: 6, eidAdha: 6, spring: 7, summer: 8, autumn: 9 };
 function songs() {
-  Music.setSong(store.get("song_" + TUNE_KEY, TUNE_DEF[TUNE_KEY] || 0));
+  const TK = isBday() ? "birthday" : TUNE_KEY;
+  Music.setSong(store.get("song_" + TK, TUNE_DEF[TK] || 0));
   $("#songBtn").hidden = false;
   $("#songBtn").onclick = () => {
     const names = Music.songs();
     modal(`<span class="pill" style="background:#1f3a7a;color:#c9f5ff">🎶 Music box</span><div class="songs-pick">${names.map((n, i) => `<button type="button" data-s="${i}" class="${i === Music.song ? "on" : ""}">${n}</button>`).join("")}</div>`, "night");
     $("#mbody .songs-pick").onclick = e => {
       const b = e.target.closest("button"); if (!b) return;
-      const i = +b.dataset.s; Music.setSong(i); store.set("song_" + TUNE_KEY, i); wakeAudio(true);
+      const i = +b.dataset.s; Music.setSong(i); store.set("song_" + TK, i); wakeAudio(true);
       if (!Music.on) { Music.start(); store.set("music", true); setMusicBtn(); }
       $("#mbody .songs-pick").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
     };
@@ -2555,10 +2659,10 @@ function todayInit() {
 
 /* ---- pages: Home, Surprises, Games, Timo ---- */
 const PAGES = {
-  home: ["hero", "today", "eidCard", "since", "heartSec", "story", "letter", "memories", "newyear", "y2027"],
+  home: ["hero", "today", "bdaySec", "eidCard", "since", "heartSec", "mapSec", "story", "letter", "memories", "newyear", "y2027"],
   surprises: ["pgSurprises", "ramHead", "prayers", "rdoorsSec", "khatma", "iftarDua", "advent", "scratchSec", "openwhen", "treeSec", "wish", "wrapped", "playlist"],
   games: ["pgGames", "passport", "lanternSec", "ramQuizSec", "arcade", "quiz", "starsSec", "snowSec", "paintSec", "globe"],
-  timo: ["timo"]
+  timo: ["timoPet", "timo"]
 };
 let PAGE = "home";
 function pagesInit() {
@@ -2627,7 +2731,7 @@ const OCC = {
   ramadan: ["🌙", "رمضان", 30], eidFitr: ["🎉", "عيد الفطر", 10], arafah: ["🤲", "يوم عرفة", 5], eidAdha: ["🐑", "عيد الأضحى", 10],
   hijriNew: ["🌙", "رأس السنة الهجرية", 7], mawlid: ["🍬", "المولد النبوي", 7], mothers: ["🌷", "عيد الأم", 7], shamNessim: ["🌸", "شم النسيم", 7],
   valentine: ["🤍", "Valentine's", 7], egyptLove: ["🇪🇬", "عيد الحب المصري", 5], catDay: ["🐾", "يوم القطط العالمي (يوم الملك)", 7],
-  christmas: ["🎄", "الكريسماس", 14], newYear: ["🎆", "رأس السنة", 10]
+  christmas: ["🎄", "الكريسماس", 14], newYear: ["🎆", "رأس السنة", 10], birthday: ["🎂", "عيد ميلادك", 10]
 };
 const dOnly = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -2650,6 +2754,7 @@ function startsOn(d) {
   if (M === 3 && D === 21) out.push(["mothers", 1]);
   if (+shamNessim(Y) === +d) out.push(["shamNessim", 1]);
   if (M === 8 && D === 8) out.push(["catDay", 1]);
+  if (M === 1 && D === 10) out.push(["birthday", 1]);
   if (M === 11 && D === 4) out.push(["egyptLove", 1]);
   if (M === 12 && D === 25 && Y >= 2027) out.push(["christmas", 1]);
   if (M === 1 && D === 1 && Y >= 2028) out.push(["newYear", 1]);
@@ -2687,7 +2792,7 @@ function occasionBar() {
   for (const o of cur) {
     const key = "occ_" + o.k + "_" + o.start.getFullYear() + "_" + o.start.getMonth();
     if (store.get(key, false) || !DATA.occasions || !DATA.occasions[o.k]) continue;
-    if (o.k === "eidFitr" || o.k === "eidAdha") continue;   // the Eid card on Home does this
+    if (o.k === "eidFitr" || o.k === "eidAdha" || o.k === "birthday") continue;   // the Eid card and the birthday section do this
     store.set(key, true);
     const msg = DATA.occasions[o.k].replace("{year}", now().getFullYear());
     setTimeout(() => { FW.start(4000); modal(`<span class="pill" dir="ltr" style="background:#2a3f7a;color:#ffe3a3">${OCC[o.k][0]} ${esc(OCC[o.k][1])}</span><p class="body">${esc(msg)}</p><p class="sign">— ${esc(DATA.from || "")} 🤍</p>` + ytBtn(o.k) + waBtn(OCC[o.k][0] + " " + firstLine(msg)), "night"); }, 1800);
@@ -3077,6 +3182,191 @@ function welcomeBack(next) {
   // the morning card shows only once this one is closed
   const iv = setInterval(() => { if (!$("#modal").classList.contains("show")) { clearInterval(iv); if (next) setTimeout(next, 600); } }, 400);
   return true;
+}
+
+/* ================= her birthday: a cake to blow out, a letter, and a reason for every year ================= */
+function bdayInfo() {
+  const B = DATA.birthday; if (!B) return null;
+  const b = parseLocal(B.date + "T00:00:00"), t = now(), y = t.getFullYear();
+  const day = new Date(y, b.getMonth(), b.getDate()), diff = Math.round((new Date(t.toDateString()) - day) / 864e5);
+  return { B, age: y - b.getFullYear(), diff, y };
+}
+const isBday = () => { const i = DATA && bdayInfo(); return !!i && i.diff === 0; };
+function bdayPopup(next) {
+  const i = bdayInfo(); if (!i || i.diff !== 0 || store.get("bdayPop_" + i.y, false)) return false;
+  store.set("bdayPop_" + i.y, true);
+  FW.start(6000);
+  modal(`<span class="pill" style="background:#ffe4e8;color:#b5182f">🎂 Happy Birthday</span><p class="body">${esc(i.B.popup.replace("{age}", i.age))}</p><p class="sign">— ${esc(DATA.from || "")} 🤍</p>
+    <button class="btn" type="button" id="toCake" style="margin-top:12px">🕯️ يلا نطفي الشمع</button>`, "paperm");
+  setTimeout(() => { const r = $("#mcard").getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + 40, "eid", 70, 1.8); }, 400);
+  $("#toCake").onclick = () => { closeModal(); goTo("bdaySec"); };
+  const iv = setInterval(() => { if (!$("#modal").classList.contains("show")) { clearInterval(iv); if (next) setTimeout(next, 700); } }, 400);
+  return true;
+}
+function bday() {
+  const i = bdayInfo(), sec = $("#bdaySec"); if (!i || i.diff < 0 || i.diff > 2) { sec.hidden = true; return; }
+  const B = i.B, n = i.age; sec.hidden = false;
+  if (i.diff === 0) { document.querySelector(".hero .kicker").textContent = "Happy Birthday"; document.querySelector(".hero .hi").textContent = "كل سنة وانتي طيبة يا"; }
+  $("#bdayTitle").textContent = `كل سنة وانتي طيبة يا ${DATA.her} 🎂`;
+  $("#bdayHint").textContent = B.cakeHint;
+  // the cake: n candles in two rows on a three-layer cake
+  const W = 320, cs = [], rows = [Math.ceil(n / 2), Math.floor(n / 2)];
+  rows.forEach((cnt, r) => { for (let k = 0; k < cnt; k++) cs.push({ x: 60 + (cnt === 1 ? 100 : k * (200 / (cnt - 1))), y: r ? 122 : 108 }); });
+  const cols = ["#ff8fb1", "#7fd8ff", "#ffd36e", "#c59bff", "#5effc4"];
+  $("#cake").innerHTML = `<svg viewBox="0 0 ${W} 300"><defs><linearGradient id="ck1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff5f8"/><stop offset="1" stop-color="#ffd1e3"/></linearGradient>
+    <linearGradient id="ck2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff9ec2"/><stop offset="1" stop-color="#e0527e"/></linearGradient>
+    <radialGradient id="flm" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff7c2"/><stop offset=".5" stop-color="#ffc04d"/><stop offset="1" stop-color="#ff6b3d" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="160" cy="286" rx="150" ry="12" fill="rgba(0,0,0,.3)"/>
+    <rect x="22" y="200" width="276" height="84" rx="14" fill="url(#ck2)"/><path d="M22 214 q23 22 46 0 t46 0 t46 0 t46 0 t46 0 t46 0" fill="#fff5f8"/>
+    <rect x="44" y="150" width="232" height="60" rx="12" fill="url(#ck1)"/><path d="M44 162 q19 18 38.6 0 t38.6 0 t38.6 0 t38.6 0 t38.6 0 t38.6 0" fill="#ff9ec2"/>
+    <rect x="48" y="128" width="224" height="28" rx="10" fill="#fff"/>
+    ${[60, 100, 140, 180, 220, 260].map((x, k) => `<circle cx="${x}" cy="${240 + (k % 2) * 14}" r="5" fill="${cols[k % 5]}"/>`).join("")}
+    <text x="160" y="256" text-anchor="middle" font-family="Aref Ruqaa,serif" font-size="30" font-weight="700" fill="#fff">${esc(DATA.her)} ${n}</text>
+    ${cs.map((c, k) => `<g class="cd" data-i="${k}"><rect x="${c.x - 3.5}" y="${c.y - 30}" width="7" height="30" rx="2" fill="${cols[k % 5]}"/><rect x="${c.x - 3.5}" y="${c.y - 30}" width="7" height="30" rx="2" fill="url(#ck1)" opacity=".35"/>
+      <path class="fl" d="M${c.x} ${c.y - 50} q7 10 0 17 q-7 -7 0 -17z" fill="url(#flm)"/><circle class="smoke" cx="${c.x}" cy="${c.y - 40}" r="4" fill="#ddd"/></g>`).join("")}</svg>`;
+  const flames = [...$("#cake").querySelectorAll(".cd")];
+  let left = flames.length, done = false, mic = null;
+  const out = el => { if (el.dataset.out) return; el.dataset.out = 1; el.querySelector(".fl").classList.add("out"); el.querySelector(".smoke").classList.add("go"); left--; if (!left) finish(); };
+  const blowSome = k => { const lit = flames.filter(f => !f.dataset.out); for (let j = 0; j < k && lit.length; j++) out(lit.splice(Math.random() * lit.length | 0, 1)[0]); };
+  $("#cake").onclick = e => { if (done) return; const c = e.target.closest(".cd"); if (c) out(c); else blowSome(3); };
+  function finish() {
+    done = true; if (mic) { try { mic.getTracks().forEach(t => t.stop()); } catch {} }
+    $("#blowBtn").hidden = true; $("#bdayHint").hidden = true;
+    const r = $("#cake").getBoundingClientRect();
+    setTimeout(() => { FW.start(7000); FX.burst(r.left + r.width / 2, r.top + r.height / 3, "eid", 90, 2); }, 500);
+    $("#bdayWish").textContent = B.wish; $("#bdayWish").hidden = false;
+    setTimeout(() => { $("#bdayAfter").hidden = false; }, 2200);
+    store.set("bdayBlown_" + i.y, true);
+  }
+  if (store.get("bdayBlown_" + i.y, false)) { flames.forEach(f => { f.dataset.out = 1; f.querySelector(".fl").classList.add("out"); }); left = 0; done = true; $("#blowBtn").hidden = true; $("#bdayHint").hidden = true; $("#bdayWish").textContent = B.wish; $("#bdayWish").hidden = false; $("#bdayAfter").hidden = false; }
+  $("#blowBtn").onclick = async () => {
+    try {
+      mic = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const ac = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(); an.fftSize = 512;
+      ac.createMediaStreamSource(mic).connect(an); const buf = new Uint8Array(an.fftSize);
+      $("#blowBtn").textContent = "🌬️ انفخي دلوقتي…";
+      let loud = 0;
+      const tick = () => { if (done) { ac.close(); return; } an.getByteTimeDomainData(buf); let sum = 0; for (const v of buf) sum += (v - 128) * (v - 128);
+        const rms = Math.sqrt(sum / buf.length); loud = rms > 22 ? loud + 1 : 0; if (loud > 3) { blowSome(2); loud = 0; } requestAnimationFrame(tick); };
+      tick();
+    } catch { toast("المايك مش متاح… دوسي على الشمع بصباعك 👆"); }
+  };
+  // letter and reasons
+  $("#bdayLTitle").textContent = B.letterTitle; $("#bdayLetter").textContent = B.letter; $("#bdaySign").textContent = "— " + (DATA.from || "") + " 🤍";
+  const R = B.reasons.slice(0, Math.max(1, Math.min(n, B.reasons.length))); let ri = 0;
+  $("#bdayRTitle").textContent = B.reasonsTitle.replace("{age}", R.length);
+  const showR = () => { $("#rNum").textContent = `${ri + 1} / ${R.length}`; $("#rTxt").textContent = R[ri]; const c = $("#reason"); c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); };
+  showR();
+  $("#rNext").onclick = () => { ri = (ri + 1) % R.length; showR(); if (ri === R.length - 1) { const r = $("#reason").getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, "love", 40, 1.4); } };
+  $("#bdayPhotos").onclick = () => goTo("memories");
+  $("#bdayShare").innerHTML = waBtn(B.wa);
+}
+
+/* ================= the map of our outings: one pin per day, on a trail that ends in the real Lapland ================= */
+function outingMap() {
+  const M = DATA.outingMap, box = $("#omap"); if (!M || !box) return;
+  const today = new Date(now().toDateString());
+  const stops = (DATA.timeline || []).map(t => { const m = /(\d+)\s*·\s*(\d+)\s*·\s*(\d{4})/.exec(t.date); return m ? { t, d: new Date(+m[3], +m[2] - 1, +m[1]) } : null; })
+    .filter(x => x && x.d <= today);
+  const N = stops.length, H = 150 + (N + 1) * 92, W = 360;
+  // a winding trail from the bottom (first day) up to the cabin at the top
+  const pts = []; for (let k = 0; k <= N + 1; k++) pts.push([k % 2 ? 268 : 92, H - 60 - k * ((H - 150) / (N + 1))]);
+  let d = `M${pts[0][0]} ${pts[0][1]}`; for (let k = 1; k < pts.length; k++) { const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], my = (y0 + y1) / 2; d += ` C${x0} ${my}, ${x1} ${my}, ${x1} ${y1}`; }
+  const emo = s => (s.match(/\p{Extended_Pictographic}/u) || ["❄️"])[0];
+  const trees = [...Array(14)].map((_, k) => { const x = (k * 97) % 340 + 10, y = 120 + (k * 173) % (H - 180); return `<path d="M${x} ${y} l10 22 h-20z M${x} ${y + 10} l13 24 h-26z" fill="#1f4d4a" opacity=".85"/><rect x="${x - 2}" y="${y + 34}" width="4" height="6" fill="#3b2a1e"/>`; }).join("");
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="msky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0a1438"/><stop offset=".35" stop-color="#12306a"/><stop offset="1" stop-color="#dbe9f7"/></linearGradient>
+    <linearGradient id="maur" x1="0" x2="1"><stop offset="0" stop-color="#5effc4" stop-opacity="0"/><stop offset=".5" stop-color="#5effc4" stop-opacity=".6"/><stop offset="1" stop-color="#c59bff" stop-opacity="0"/></linearGradient></defs>
+    <rect width="${W}" height="${H}" fill="url(#msky)"/>
+    <path d="M-20 60 C80 10, 180 90, 380 30 L380 70 C200 120, 90 50, -20 100Z" fill="url(#maur)" opacity=".8"/>
+    ${[...Array(30)].map((_, k) => `<circle cx="${(k * 53) % W}" cy="${(k * 37) % 140 + 8}" r="${k % 3 ? 1 : 1.6}" fill="#fff" opacity=".8"/>`).join("")}
+    <path d="M0 150 L60 100 L110 140 L170 85 L240 135 L300 95 L360 140 L360 ${H} L0 ${H}Z" fill="#eaf3fb" opacity=".95"/>
+    <path d="M60 100 L75 113 L45 113Z M170 85 L188 100 L152 100Z M300 95 L316 110 L284 110Z" fill="#fff"/>
+    ${trees}
+    <g transform="translate(180 108)"><rect x="-26" y="-10" width="52" height="34" fill="#7a4a2a"/><path d="M-34 -8 L0 -36 L34 -8Z" fill="#fff"/><rect x="-7" y="6" width="14" height="18" fill="#ffd36e"/><rect x="12" y="-2" width="9" height="9" fill="#ffd36e"/></g>
+    <path class="trail" d="${d}"/>
+    ${stops.map((s, k) => { const [x, y] = pts[k], last = k === N - 1, lx = x < 180 ? x + 26 : x - 26, anchor = x < 180 ? "start" : "end";
+      return `<g class="pin${last ? " last" : ""}" data-k="${k}" transform="translate(${x} ${y})">${last ? '<circle class="r" r="17"/>' : ""}<circle class="b" r="17"/><text>${emo(s.t.title)}</text>
+      <text class="lbl" x="${lx - x}" y="5" style="text-anchor:${anchor}">${esc(s.t.date.split("·").slice(0, 2).join("·").trim())}</text></g>`; }).join("")}
+    <g class="pin ghost" data-k="next" transform="translate(${pts[N][0]} ${pts[N][1]})"><circle r="17"/><text>❓</text></g>
+    <g class="pin" data-k="end" transform="translate(${pts[N + 1][0]} ${pts[N + 1][1]})"><circle class="b" r="19" style="stroke:#5effc4"/><text>🇫🇮</text></g>
+  </svg>`;
+  box.onclick = async e => {
+    const g = e.target.closest(".pin"); if (!g) return;
+    const k = g.dataset.k;
+    if (k === "next" || k === "end") { modal(`<span class="pill" style="background:#1f3a7a;color:#c9f5ff">${k === "next" ? "❓ Next stop" : "❄️ Lapland"}</span><p class="body">${esc(k === "next" ? M.next : M.end)}</p>`, "night"); return; }
+    const s = stops[+k], t = s.t, p = t.pic && (DATA.photos || []).find(x => (x.name || "").includes(t.pic));
+    modal(`<span class="pill coupon">${esc(t.date)}</span><h3 style="margin:8px 0 2px;font-family:var(--script);font-size:26px">${esc(t.title)}</h3>${p ? '<div id="mapPicBox"></div>' : ""}<p class="body">${esc(t.text)}</p>`, "paperm");
+    if (p) { try { p.url = p.url || await media(p); const el = document.createElement(p.type.startsWith("video") ? "video" : "img"); el.className = "mapPic"; el.src = p.url; if (el.tagName === "VIDEO") { el.muted = true; el.loop = true; el.autoplay = true; el.playsInline = true; } const b = $("#mapPicBox"); if (b) b.appendChild(el); } catch {} }
+  };
+}
+
+/* ================= Timo's palace: a little Timo to feed, pet and play with every day ================= */
+function timoPet() {
+  const P = DATA.timoPet, stage = $("#petStage"); if (!P || !stage) return;
+  const L = P.lines, pick = a => a[Math.random() * a.length | 0];
+  stage.innerHTML = `<svg viewBox="0 0 240 240"><g class="body">
+    <ellipse cx="120" cy="222" rx="70" ry="10" fill="rgba(0,0,0,.25)"/>
+    <ellipse cx="120" cy="180" rx="62" ry="44" fill="#fbf7f0"/>
+    <path d="M176 196 q40 -6 34 -48 q-4 -16 -14 -8 q8 28 -26 40z" fill="#fbf7f0" stroke="#e9e0d2" stroke-width="2"/>
+    ${[...Array(16)].map((_, k) => { const a = k / 16 * Math.PI * 2; return `<ellipse cx="${120 + Math.cos(a) * 52}" cy="${104 + Math.sin(a) * 48}" rx="20" ry="14" transform="rotate(${a * 57.3} ${120 + Math.cos(a) * 52} ${104 + Math.sin(a) * 48})" fill="${k % 2 ? "#f3e2c3" : "#ead3a8"}"/>`; }).join("")}
+    <path d="M78 74 L70 36 L102 60Z M162 74 L170 36 L138 60Z" fill="#fbf7f0" stroke="#e9e0d2" stroke-width="2"/><path d="M80 66 L75 44 L94 60Z M160 66 L165 44 L146 60Z" fill="#ffc9d6"/>
+    <circle cx="120" cy="104" r="46" fill="#fffdf8"/>
+    <g class="eyes-open"><ellipse cx="102" cy="100" rx="8" ry="10" fill="#6cc4e8"/><ellipse cx="138" cy="100" rx="8" ry="10" fill="#e8c46c"/><ellipse cx="102" cy="101" rx="3" ry="7" fill="#1a1a1a"/><ellipse cx="138" cy="101" rx="3" ry="7" fill="#1a1a1a"/><circle cx="104" cy="96" r="2" fill="#fff"/><circle cx="140" cy="96" r="2" fill="#fff"/></g>
+    <g class="eyes-closed" stroke="#555" stroke-width="3" stroke-linecap="round" fill="none"><path d="M94 102 q8 6 16 0"/><path d="M130 102 q8 6 16 0"/></g>
+    <g class="eyes-happy" stroke="#555" stroke-width="3" stroke-linecap="round" fill="none"><path d="M94 104 q8 -9 16 0"/><path d="M130 104 q8 -9 16 0"/></g>
+    <path d="M114 116 h12 l-6 7z" fill="#ff8fa8"/><path d="M120 123 q-6 8 -12 3 M120 123 q6 8 12 3" stroke="#555" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <g stroke="#bbb" stroke-width="1.5"><path d="M98 118 L66 112 M98 122 L66 124 M142 118 L174 112 M142 122 L174 124"/></g>
+    <ellipse cx="92" cy="118" rx="7" ry="4" fill="#ffc9d6" opacity=".6"/><ellipse cx="148" cy="118" rx="7" ry="4" fill="#ffc9d6" opacity=".6"/>
+    <path d="M96 60 L102 40 L112 54 L120 36 L128 54 L138 40 L144 60Z" fill="#ffd36e" stroke="#c9993b" stroke-width="2"/><circle cx="120" cy="44" r="3" fill="#ff6b81"/>
+    <ellipse cx="96" cy="216" rx="14" ry="8" fill="#fbf7f0" stroke="#e9e0d2"/><ellipse cx="144" cy="216" rx="14" ry="8" fill="#fbf7f0" stroke="#e9e0d2"/>
+    </g><g class="zz" font-family="Cairo" font-weight="800" fill="#c9f5ff"><text x="168" y="70" font-size="18">Z</text><text x="182" y="52" font-size="13">z</text></g></svg>`;
+  const HOUR = 36e5, RATE = { food: 4, love: 3, fun: 3.5 };
+  let st = store.get("pet", null); const t0 = now().getTime();
+  if (!st) st = { food: 60, love: 70, fun: 55, t: t0, streak: 0, lastDay: -1, careDay: -1 };
+  const away = (t0 - st.t) / HOUR;
+  for (const k in RATE) st[k] = Math.max(0, st[k] - RATE[k] * away);
+  st.t = t0;
+  const save = () => store.set("pet", st);
+  const asleep = () => { const h = now().getHours(); return h >= 1 && h < 8; };
+  const say = txt => { $("#petSay").textContent = txt; };
+  const draw = () => {
+    const rows = [["🐟", "food", "#ffb36b"], ["🤍", "love", "#ff8fb1"], ["🧶", "fun", "#7fd8ff"]];
+    $("#petStats").innerHTML = rows.map(([ic, k, c]) => `<div class="stat${st[k] < 25 ? " low" : ""}"><span>${ic}</span><div class="bar"><i style="width:${Math.round(st[k])}%;background:${c}"></i></div><span>${Math.round(st[k])}%</span></div>`).join("");
+    stage.classList.toggle("sleep", asleep());
+    stage.classList.toggle("happy", !asleep() && st.food > 60 && st.love > 60 && st.fun > 60);
+    const di = dayIndex();
+    if (st.food >= 60 && st.love >= 60 && st.fun >= 60 && st.careDay !== di) { st.streak = st.careDay === di - 1 ? st.streak + 1 : 1; st.careDay = di; save(); if (st.streak > 1) say(L.streak[0].replace("{n}", st.streak)); }
+    $("#petMeta").textContent = st.streak ? `👑 ${st.streak} يوم ملكي ورا بعض` : "خلّي التلات شرط فوق 60% علشان تبدأي يوم ملكي 👑";
+  };
+  const mood = () => asleep() ? pick(L.sleep) : away > 30 ? pick(L.back) : st.food < 30 ? pick(L.hungry) : st.love < 30 ? pick(L.sad) : st.fun < 30 ? pick(L.bored) : st.food > 60 && st.love > 60 && st.fun > 60 ? pick(L.happy) : pick(L.hello);
+  say(mood()); draw(); save();
+  const jump = () => { stage.classList.remove("jump"); void stage.offsetWidth; stage.classList.add("jump"); };
+  const rect = () => stage.getBoundingClientRect();
+  const act = a => {
+    if (asleep() && a !== "pet") { say(pick(L.sleep)); return; }
+    if (a === "feed") {
+      if (st.food > 92) { say(pick(L.full)); return; }
+      const f = document.createElement("span"); f.className = "fish"; f.textContent = "🐟"; f.style.left = "-10%"; f.style.top = "70%"; stage.appendChild(f);
+      requestAnimationFrame(() => { f.style.transform = `translate(${rect().width * .55}px,-${rect().height * .28}px) rotate(-20deg) scale(.6)`; f.style.opacity = 0; });
+      setTimeout(() => f.remove(), 1100);
+      st.food = Math.min(100, st.food + 28); setTimeout(() => { say(pick(L.fed)); jump(); }, 650);
+    } else if (a === "play") {
+      const y = document.createElement("span"); y.className = "yarn"; y.textContent = "🧶"; stage.appendChild(y);
+      y.animate([{ left: "100%", top: "75%" }, { left: "60%", top: "20%" }, { left: "35%", top: "70%" }, { left: "48%", top: "60%", opacity: 0 }], { duration: 1100, easing: "ease-out" }).onfinish = () => y.remove();
+      setTimeout(jump, 500); st.fun = Math.min(100, st.fun + 25); st.food = Math.max(0, st.food - 3); setTimeout(() => say(pick(L.play)), 900);
+    } else {
+      st.love = Math.min(100, st.love + (asleep() ? 4 : 9)); if (!asleep()) say(pick(L.pet));
+      const r = rect(); FX.burst(r.left + r.width / 2, r.top + r.height * .4, "love", 14, .9);
+      try { navigator.vibrate && navigator.vibrate(20); } catch {}
+    }
+    st.t = now().getTime(); save(); draw();
+    if (st.food > 60 && st.love > 60 && st.fun > 60) $("#petShare").innerHTML = waBtn(P.wa);
+  };
+  $("#timoPet .petBtns").onclick = e => { const b = e.target.closest("button"); if (b) act(b.dataset.a); };
+  // stroking Timo with a finger also counts as petting
+  let last = 0; stage.onpointermove = e => { if (e.buttons || e.pointerType === "touch") { const t = performance.now(); if (t - last > 350) { last = t; act("pet"); } } };
+  stage.onclick = () => act("pet");
+  setInterval(() => { const dt = (now().getTime() - st.t) / HOUR; if (dt > .05) { for (const k in RATE) st[k] = Math.max(0, st[k] - RATE[k] * dt); st.t = now().getTime(); save(); draw(); } }, 60000);
 }
 
 /* ---- 11:11 ---- */
