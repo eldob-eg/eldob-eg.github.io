@@ -2,15 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#050a1c">
+<meta name="theme-color" content="#060a17">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lapland">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Lapland ❄️</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>❄️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -649,7 +649,7 @@ footer button{margin-top:10px;font-size:13px;color:rgba(200,220,255,.55);text-de
 #lightbox figcaption{white-space:pre-line;unicode-bidi:plaintext;margin-top:12px;font-family:var(--script);font-size:22px}
 #lightbox .nav{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:rgba(255,255,255,.1);font-size:22px}
 #lightbox .prev{right:12px}#lightbox .next{left:12px}
-#lightbox .x{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);font-size:20px}
+#lightbox .x{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);font-size:20px}
 
 #toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;
   padding:12px 20px;border-radius:999px;background:rgba(12,22,54,.92);border:1px solid var(--line);font-size:15px;white-space:nowrap;transition:.35s}
@@ -1019,6 +1019,11 @@ html[dir=rtl] #app > .sec > .h::after{margin-inline-start:0;background:linear-gr
 
 .ribbon{position:relative!important;bottom:auto!important;margin:-74px -22px 56px;padding:14px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .cover .mast{letter-spacing:.42em;font-size:11px}
+
+/* full screen on phones: the sky runs under the status bar and the notch */
+html{background:#060a17;min-height:100%}
+#lock,#gate{padding-top:calc(24px + env(safe-area-inset-top))}
+#music{left:calc(14px + env(safe-area-inset-left))}
 </style>
 </head>
 <body>
