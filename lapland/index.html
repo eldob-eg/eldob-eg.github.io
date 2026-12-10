@@ -1060,6 +1060,41 @@ html{background:#060a17;min-height:100%}
 .pomo .md{font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;direction:ltr}
 .study .say{min-height:28px;margin:6px 0 10px;font-weight:700;color:#dfe9ff;unicode-bidi:plaintext}
 .study .meta{margin-top:10px;color:var(--muted);font-size:13px}
+
+/* ===== words I keep: her message frozen in ice ===== */
+.keep .kp{position:relative;max-width:420px;margin:0 auto 26px}
+.iceblock{position:relative;border-radius:10px;padding:28px 22px;min-height:190px;display:grid;place-items:center;cursor:pointer;overflow:hidden;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  background:linear-gradient(160deg,rgba(220,240,255,.55),rgba(160,200,240,.28) 40%,rgba(210,235,255,.45)),
+    repeating-linear-gradient(115deg,rgba(255,255,255,.18) 0 2px,transparent 2px 26px);
+  border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 0 40px rgba(255,255,255,.35),inset 0 -10px 30px rgba(120,170,230,.35),0 24px 50px -20px rgba(0,0,0,.7);
+  transition:transform .3s}
+.iceblock::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 55%) -200% 0/200% 100% no-repeat;animation:iceshine 5s ease-in-out infinite}
+@keyframes iceshine{0%,60%{background-position:-200% 0}100%{background-position:200% 0}}
+.iceblock .frozen{position:relative;z-index:1;font:800 19px/1.9 "Cairo",sans-serif;color:#082440;filter:blur(3.2px);opacity:.9;text-shadow:0 0 1px rgba(255,255,255,.4);padding-bottom:18px;text-align:center;unicode-bidi:plaintext;transition:filter .2s,opacity .2s}
+.iceblock .crack{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.iceblock .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-weight:800;font-size:13.5px;color:#0d2a4a;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.iceblock.hold{transform:scale(.985)}
+.iceblock .drip{position:absolute;top:100%;width:7px;height:11px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:rgba(190,225,255,.9);animation:drip 1s ease-in forwards}
+@keyframes drip{to{transform:translateY(60px);opacity:0}}
+.iceblock.gone{animation:shatter .7s ease forwards}
+@keyframes shatter{60%{transform:scale(1.04);opacity:.6;filter:blur(2px)}100%{transform:scale(1.15);opacity:0;filter:blur(8px)}}
+.kp .revealed[hidden]{display:none}
+.kp .revealed{display:grid;gap:16px}
+.wa-bubble{position:relative;justify-self:start;max-width:92%;padding:10px 14px 22px;border-radius:4px 14px 14px 14px;background:#fff;color:#111b21;box-shadow:0 10px 26px -10px rgba(0,0,0,.6);animation:bub .6s var(--ease-spring) both}
+html[dir=rtl] .wa-bubble{justify-self:end;border-radius:14px 4px 14px 14px}
+.wa-bubble .who{font-weight:800;font-size:13px;color:#c2185b;margin-bottom:2px;direction:ltr;text-align:end}
+.wa-bubble p{font:500 17px/1.75 "Cairo",sans-serif;white-space:pre-line;unicode-bidi:plaintext}
+.wa-bubble .tm{position:absolute;bottom:5px;inset-inline-start:12px;font-size:11px;color:#667781;direction:ltr}
+@keyframes bub{from{transform:translateY(16px) scale(.96);opacity:0}}
+.kp .glowline{text-align:center;font:700 clamp(28px,8vw,40px)/1.5 "Aref Ruqaa",serif;color:#fff;text-shadow:0 0 18px rgba(159,245,214,.8),0 0 50px rgba(197,155,255,.6);opacity:0;transform:scale(.9);transition:opacity 1.2s,transform 1.2s var(--ease-spring);unicode-bidi:plaintext}
+.kp .glowline.on{opacity:1;transform:none}
+.kp .note{text-align:center;font:italic 600 15px var(--serif);color:var(--mint);direction:ltr}
+.kp .reply{padding:22px 20px;border-radius:6px;background:repeating-linear-gradient(180deg,transparent 0 37px,rgba(120,150,200,.16) 37px 38px),linear-gradient(170deg,#fffdf6,#f8efdc);color:#3a2a1a}
+.kp .reply p{font:21px/38px var(--script);white-space:pre-line;unicode-bidi:plaintext;min-height:38px}
+.kp .reply .sig{text-align:end;margin-top:6px;font:22px var(--script);color:#7a4a2a}
+.kp .again{justify-self:center}
 </style>
 </head>
 <body>
@@ -1176,6 +1211,13 @@ html{background:#060a17;min-height:100%}
       <div class="btns"><button class="btn ghost" id="rNext" type="button">التالي 🤍</button><button class="btn ghost" id="bdayPhotos" type="button" dir="ltr">📸 Our photos</button></div>
       <div class="share" id="bdayShare"></div>
     </div>
+  </section>
+
+  <section class="sec reveal keep" id="keepSec">
+    <p class="kicker">Words I keep</p>
+    <h2 class="h" data-k="keep.title"></h2>
+    <p class="sub" data-k="keep.sub"></p>
+    <div id="keepList"></div>
   </section>
 
   <section class="sec reveal" id="mapSec">
@@ -2025,7 +2067,7 @@ const get = (o, path) => path.split(".").reduce((a, k) => a && a[k], o);
 function render() {
   document.querySelectorAll("[data-k]").forEach(el => el.textContent = get(DATA, el.dataset.k) || "");
   document.title = `Lapland ❄️ ${DATA.her}`;
-  themeInit(); pagesInit(); greet(); seasonTag(); sinceInit(); monthly(); passport(); timeline(); letter(); gallery(); tree(); scratch(); globe(); timo(); diary(); game(); quiz(); arcade(); wrapped(); openWhen(); playlist(); menu(); eggs(); songs(); constellation(); snowman(); painter(); advent(); passportCatchUp(); wish(); newYear(); eleven(); todayInit(); heartHold(); starCatcher(); tiltInit(); bday(); outingMap(); timoPet(); exams(); setTimeout(() => afterIntro(() => { if (!bdayPopup(morning) && !examPopup(morning) && !welcomeBack(morning)) morning(); }), 700);
+  themeInit(); pagesInit(); greet(); seasonTag(); sinceInit(); monthly(); passport(); timeline(); letter(); gallery(); tree(); scratch(); globe(); timo(); diary(); game(); quiz(); arcade(); wrapped(); openWhen(); playlist(); menu(); eggs(); songs(); constellation(); snowman(); painter(); advent(); passportCatchUp(); wish(); newYear(); eleven(); todayInit(); heartHold(); starCatcher(); tiltInit(); bday(); outingMap(); timoPet(); exams(); keepWords(); setTimeout(() => afterIntro(() => { if (!bdayPopup(morning) && !examPopup(morning) && !keepPopup(morning) && !welcomeBack(morning)) morning(); }), 700);
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 }
@@ -2970,7 +3012,7 @@ function todayInit() {
 
 /* ---- pages: Home, Surprises, Games, Timo ---- */
 const PAGES = {
-  home: ["hero", "today", "examSec", "bdaySec", "eidCard", "since", "heartSec", "mapSec", "story", "letter", "memories", "newyear", "y2027"],
+  home: ["hero", "today", "examSec", "bdaySec", "eidCard", "since", "heartSec", "keepSec", "mapSec", "story", "letter", "memories", "newyear", "y2027"],
   surprises: ["pgSurprises", "ramHead", "prayers", "rdoorsSec", "khatma", "iftarDua", "advent", "scratchSec", "openwhen", "treeSec", "wish", "wrapped", "playlist"],
   games: ["pgGames", "passport", "lanternSec", "ramQuizSec", "arcade", "quiz", "starsSec", "snowSec", "paintSec", "globe"],
   timo: ["timoPet", "timo"]
@@ -3846,6 +3888,72 @@ function studyTimer() {
   $("#duaBtn").onclick = () => modal(`<span class="pill challenge">🤲 أدعية</span>${E.duas.map(([t, x]) => `<p class="day" style="margin-top:12px">${esc(t)}</p><p class="body" style="font-size:19px">${esc(x)}</p>`).join("")}`, "paperm");
   draw();
   setInterval(() => { if (st.run && rem() <= 0) done(); else if (st.run) draw(); }, 1000);
+}
+
+/* ================= words I keep: her messages frozen in ice; a finger melts the ice and his reply writes itself ================= */
+function keepPopup(next) {
+  const K = DATA.keep; if (!K || store.get("keepPop_" + K.items.length, false)) return false;
+  store.set("keepPop_" + K.items.length, true);
+  modal(`<span class="pill" style="background:#e3f3ff;color:#1b4f80">🧊 Words I keep</span><p class="body">${esc(K.popup)}</p>
+    <button class="btn" type="button" id="toKeep" style="margin-top:12px">🧊 وريني</button>`, "paperm");
+  $("#toKeep").onclick = () => { closeModal(); goTo("keepSec"); };
+  const iv = setInterval(() => { if (!$("#modal").classList.contains("show")) { clearInterval(iv); if (next) setTimeout(next, 600); } }, 400);
+  return true;
+}
+function keepWords() {
+  const K = DATA.keep, box = $("#keepList"); if (!K || !box) return;
+  const fmtT = s => { const d = parseLocal(s), h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0"); return `${d.getDate()} ${d.toLocaleDateString("en-GB", { month: "short" })} · ${(h % 12) || 12}:${m} ${h < 12 ? "AM" : "PM"}`; };
+  box.innerHTML = K.items.map((it, k) => `<div class="kp" data-k="${k}">
+      <div class="iceblock" role="button" aria-label="Melt the ice"><svg class="crack" viewBox="0 0 300 190" preserveAspectRatio="none"><path d="M20 30 L70 60 L60 95 L110 120 M200 20 L180 70 L230 90 L215 140 M120 170 L150 130 L140 100" stroke="#fff" stroke-width="1.2" fill="none"/></svg>
+        <p class="frozen">${esc(it.text)}</p><span class="hint">${esc(K.hint)}</span></div>
+      <div class="revealed" hidden>
+        <p class="note">${esc(it.note || "")}</p>
+        <div class="wa-bubble"><div class="who">${esc(it.from || "")}</div><p>${esc(it.text)}</p><span class="tm">${fmtT(it.at)} ✓✓</span></div>
+        <p class="glowline">${esc(it.glow || "")}</p>
+        <div class="reply"><p class="rtxt"></p><p class="sig">— ${esc(DATA.from || "")} 🤍</p></div>
+        <div class="share">${waBtn(K.wa)}</div>
+        <button class="btn ghost again" type="button">🧊 جمّديه تاني</button>
+      </div></div>`).join("");
+  box.querySelectorAll(".kp").forEach(el => {
+    const k = +el.dataset.k, it = K.items[k], ice = el.querySelector(".iceblock"), fr = el.querySelector(".frozen"), rv = el.querySelector(".revealed");
+    const graphemes = t => (window.Intl && Intl.Segmenter) ? [...new Intl.Segmenter("ar", { granularity: "grapheme" }).segment(t)].map(x => x.segment) : [...t];
+    const type = (instant) => {
+      const out = el.querySelector(".rtxt"), g = graphemes(it.reply); clearInterval(el._ty);
+      if (instant) { out.textContent = it.reply; return; }
+      let i = 0; out.textContent = ""; el._ty = setInterval(() => { i += 2; out.textContent = g.slice(0, i).join(""); if (i >= g.length) clearInterval(el._ty); }, 45);
+    };
+    const reveal = instant => {
+      ice.hidden = true; rv.hidden = false;
+      const gl = el.querySelector(".glowline");
+      if (instant) { gl.classList.add("on"); type(true); return; }
+      setTimeout(() => gl.classList.add("on"), 900);
+      setTimeout(() => type(false), 2200);
+    };
+    if (store.get("keep_" + k, false)) reveal(true);
+    let p = 0, raf = 0, t0 = 0, lastDrip = 0;
+    const DUR = 2600;
+    const step = ms => {
+      p = Math.min(1, p + (ms - (t0 || ms)) / DUR); t0 = ms;
+      fr.style.filter = `blur(${(3.2 * (1 - p)).toFixed(2)}px)`; fr.style.opacity = (.9 + .1 * p).toFixed(2);
+      ice.style.background = `linear-gradient(160deg,rgba(220,240,255,${(.55 * (1 - p) + .08).toFixed(2)}),rgba(160,200,240,${(.28 * (1 - p) + .05).toFixed(2)}) 40%,rgba(210,235,255,${(.45 * (1 - p) + .08).toFixed(2)}))`;
+      if (ms - lastDrip > 180) { lastDrip = ms; const dr = document.createElement("i"); dr.className = "drip"; dr.style.left = (10 + Math.random() * 80) + "%"; dr.style.top = (60 + Math.random() * 40) + "%"; ice.appendChild(dr); setTimeout(() => dr.remove(), 1000); }
+      if (p >= 1) return melted();
+      raf = requestAnimationFrame(step);
+    };
+    const melted = () => {
+      cancelAnimationFrame(raf); ice.classList.remove("hold"); ice.classList.add("gone"); store.set("keep_" + k, true);
+      const r = ice.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, "winter", 60, 1.6);
+      try { navigator.vibrate && navigator.vibrate([30, 60, 30]); } catch {}
+      setTimeout(() => { ice.classList.remove("gone"); reveal(false); setTimeout(() => { const r2 = el.querySelector(".glowline").getBoundingClientRect(); FX.burst(r2.left + r2.width / 2, r2.top + r2.height / 2, "love", 40, 1.3); }, 1000); }, 650);
+    };
+    ice.addEventListener("pointerdown", e => { e.preventDefault(); ice.classList.add("hold"); t0 = 0; raf = requestAnimationFrame(step); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => ice.addEventListener(ev, () => { cancelAnimationFrame(raf); ice.classList.remove("hold"); }));
+    ice.addEventListener("contextmenu", e => e.preventDefault());
+    el.querySelector(".again").onclick = () => {
+      store.del("keep_" + k); p = 0; rv.hidden = true; ice.hidden = false; ice.style.background = ""; fr.style.filter = ""; fr.style.opacity = "";
+      el.querySelector(".glowline").classList.remove("on"); clearInterval(el._ty);
+    };
+  });
 }
 
 /* ---- 11:11 ---- */
