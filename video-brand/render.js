@@ -4,7 +4,7 @@ const {chromium} = require('playwright');
 const {spawn} = require('child_process');
 const fs = require('fs'), path = require('path');
 
-const THEMES = ['navy', 'teal', 'olive'];
+const THEMES = (process.env.THEMES || 'navy,teal,olive,plum').split(',');
 const OUT = path.join(__dirname, 'export');
 const PAGE = 'file://' + path.join(__dirname, 'brand.html');
 const FPS = 30, SECONDS = 5;
