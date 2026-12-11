@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>يقين 05: ساعة الإجابة</title>
+<!-- فيديو 5: ساعة الإجابة يوم الجمعة (14 ثانية، أكتر من صوت).
+     خليط: رسم مسطّح لجامع وقت العصر والشمس بتنزل + ساعة بخطوط دهبية من ٣ لـ ٥.
+     ?t=ثانية بيرسم فريم واحد. -->
+<style>
+@font-face{font-family:Ruqaa;src:url(../../video-brand/fonts/aref-ruqaa-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(../../video-brand/fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(../../video-brand/fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#000}
+.frame{width:1080px;height:1920px;position:relative;overflow:hidden}
+svg.stage{position:absolute;inset:0}
+#topfade{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(8,10,22,.85),rgba(8,10,22,.4) 65%,transparent)}
+.wm{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:13px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.6))}
+.wm svg{width:65px;height:65px;overflow:visible}
+.wm .w{font:700 44px Amiri;color:#F2EAD6;line-height:1}
+.wm .s{width:1px;height:42px;background:#F2EAD6;opacity:.35}
+.wm .n{font:700 34px Ruqaa;color:#E8C26A;line-height:1}
+.cap{position:absolute;top:280px;left:60px;right:60px;text-align:center;font:700 92px/1.4 Amiri;color:#FFF7E6;text-shadow:0 3px 16px rgba(0,0,0,.75)}
+.cap span{display:inline-block;margin:0 10px}
+.cap .a{color:#FFD36B;text-shadow:0 0 24px rgba(255,200,90,.55),0 3px 12px rgba(0,0,0,.7)}
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="frame">
+<svg class="stage" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0"/><stop id="s2" offset=".6"/><stop id="s3" offset="1"/></linearGradient>
+    <radialGradient id="sunG"><stop offset="0" stop-color="#FFF4C8" stop-opacity=".95"/><stop offset=".25" stop-color="#FFD873" stop-opacity=".5"/><stop offset="1" stop-color="#FFB84D" stop-opacity="0"/></radialGradient>
+    <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="kufiP" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#CFC8BA"/></pattern>
+  </defs>
+
+  <g id="world">
+    <rect width="1080" height="1920" fill="url(#skyG)"/>
+    <circle id="sunGlow" r="300" fill="url(#sunG)"/>
+    <circle id="sun" r="62" fill="#FFF1C2"/>
+    <g id="birds" fill="none" stroke="#3B2A40" stroke-width="3" stroke-linecap="round"></g>
+
+    <!-- الجامع (رسم مسطّح) -->
+    <g id="mosque">
+      <rect x="120" y="820" width="56" height="560" fill="#E3C99E"/>
+      <rect x="112" y="880" width="72" height="18" fill="#CDB084"/>
+      <rect x="112" y="1060" width="72" height="18" fill="#CDB084"/>
+      <path d="M120 820L148 740L176 820Z" fill="#CDB084"/>
+      <path d="M148 740V700" stroke="#C9A24E" stroke-width="5"/>
+      <path d="M160 700A12 12 0 1 1 160 690A9 9 0 1 0 160 700Z" fill="#C9A24E"/>
+      <rect x="230" y="1080" width="700" height="300" fill="#EBD4AC"/>
+      <rect x="230" y="1080" width="700" height="22" fill="#D8BC90"/>
+      <path d="M380 1080C380 900 700 900 700 1080Z" fill="#DDBF8F"/>
+      <path d="M540 930C470 940 420 1000 410 1080" fill="none" stroke="#C9AA7A" stroke-width="6"/>
+      <path d="M540 910V860" stroke="#C9A24E" stroke-width="6"/>
+      <path d="M552 860A13 13 0 1 1 552 848A10 10 0 1 0 552 860Z" fill="#C9A24E"/>
+      <path d="M770 1080C770 1010 890 1010 890 1080Z" fill="#DDBF8F"/>
+      <path d="M270 1080C270 1010 390 1010 390 1080Z" fill="#DDBF8F"/>
+      <path d="M470 1380V1230Q470 1170 540 1160Q610 1170 610 1230V1380Z" fill="#2F6F6A"/>
+      <path d="M470 1380V1230Q470 1170 540 1160Q610 1170 610 1230V1380" fill="none" stroke="#B89060" stroke-width="10"/>
+      <g fill="#6B4A33"><rect x="290" y="1180" width="70" height="110" rx="35"/><rect x="720" y="1180" width="70" height="110" rx="35"/>
+        <rect x="840" y="1180" width="56" height="90" rx="28"/><rect x="250" y="1180" width="28" height="90" rx="14" opacity="0"/></g>
+      <g stroke="#3E2A1F" stroke-width="3"><path d="M325 1180V1290M290 1235H360M755 1180V1290M720 1235H790"/></g>
+      <rect x="0" y="1370" width="1080" height="30" fill="#CDB084"/>
+    </g>
+
+    <!-- الساحة -->
+    <rect y="1395" width="1080" height="525" fill="#E8D7B7"/>
+    <g opacity=".35" fill="#CDB892">
+      <ellipse cx="120" cy="1500" rx="70" ry="18"/><ellipse cx="300" cy="1560" rx="90" ry="20"/><ellipse cx="820" cy="1520" rx="80" ry="18"/>
+      <ellipse cx="960" cy="1640" rx="90" ry="22"/><ellipse cx="180" cy="1760" rx="100" ry="24"/><ellipse cx="760" cy="1820" rx="110" ry="26"/>
+    </g>
+    <polygon id="beam" points="470,0 610,0 760,1700 320,1700" fill="url(#beamG)" opacity="0"/>
+
+    <!-- السجادة والراجل -->
+    <g id="manG" transform="translate(0 210)">
+      <polygon points="330,1450 750,1450 930,1690 150,1690" fill="#7A2331"/>
+      <polygon points="352,1466 728,1466 892,1672 188,1672" fill="none" stroke="#C9A24E" stroke-width="5"/>
+      <ellipse cx="540" cy="1640" rx="210" ry="30" fill="#000" opacity=".2"/>
+      <ellipse cx="540" cy="1608" rx="196" ry="50" fill="#D6CFBF"/>
+      <path d="M432 1620C426 1500 456 1420 494 1392L586 1392C624 1420 654 1500 648 1620Z" fill="#F1ECE0"/>
+      <path d="M586 1392C624 1420 654 1500 648 1620L600 1620C610 1520 600 1440 586 1392Z" fill="#000" opacity=".07"/>
+      <path id="armL" class="ln" stroke="#F1ECE0" stroke-width="40"/>
+      <path id="armR" class="ln" stroke="#F1ECE0" stroke-width="40"/>
+      <circle id="handL" r="18" fill="#C99A78"/><circle id="handR" r="18" fill="#C99A78"/>
+      <g id="head">
+        <rect x="524" y="1356" width="32" height="40" fill="#B98A6A"/>
+        <circle cx="540" cy="1320" r="54" fill="#C99A78"/>
+        <path d="M486 1318Q486 1392 540 1402Q594 1392 594 1318Q568 1346 540 1346Q512 1346 486 1318Z" fill="#2A211E"/>
+        <path d="M516 1346Q540 1334 564 1346" stroke="#2A211E" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M484 1306Q488 1256 540 1252Q592 1256 596 1306Z" fill="#F7F4EE"/>
+        <path d="M484 1306Q488 1256 540 1252Q592 1256 596 1306Z" fill="url(#kufiP)" opacity=".6"/>
+        <ellipse id="eyeL" cx="522" cy="1318" rx="4.5" ry="5" fill="#1C1513"/>
+        <ellipse id="eyeR" cx="558" cy="1318" rx="4.5" ry="5" fill="#1C1513"/>
+      </g>
+    </g>
+    <g id="rise"></g>
+    <rect id="dusk" width="1080" height="1920" fill="#2A1C48" opacity="0"/>
+  </g>
+
+  <!-- ===== طبقة الخطوط الدهبية ===== -->
+  <g id="clock">
+    <circle r="232" fill="#0C1328" fill-opacity=".78" stroke="#E8C26A" stroke-width="4"/>
+    <circle r="214" fill="none" stroke="#E8C26A" stroke-width="1.5" stroke-dasharray="4 8" opacity=".6"/>
+    <path id="arc" class="ln" stroke="#FFD36B" stroke-width="22" opacity=".9" filter="url(#glow)"/>
+    <g id="ticks"></g>
+    <g id="nums" font-family="Amiri" font-weight="700" font-size="44" text-anchor="middle" fill="#F2EAD6"></g>
+    <line id="hourHand" class="ln" x1="0" y1="0" stroke="#F2EAD6" stroke-width="12"/>
+    <line id="minHand" class="ln" x1="0" y1="0" stroke="#E8C26A" stroke-width="6"/>
+    <circle r="14" fill="#E8C26A"/>
+    <g id="jumua">
+      <rect x="-120" y="-330" width="240" height="78" rx="16" fill="#E8C26A"/>
+      <text x="0" y="-275" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="52" fill="#0C1328">الجمعة</text>
+    </g>
+  </g>
+
+  <g id="glass">
+    <circle r="120" fill="#0C1328" fill-opacity=".78" stroke="#E8C26A" stroke-width="3"/>
+    <path class="ln" d="M-40 -70H40M-40 70H40M-32 -70C-32 -14 32 -14 32 0C32 14 -32 14 -32 70M32 -70C32 -14 -32 -14 -32 0C-32 14 32 14 32 70" stroke="#F2EAD6" stroke-width="5"/>
+    <path id="sandTop" fill="#E8C26A"/><path id="sandBot" fill="#E8C26A"/>
+    <line id="sandFlow" x1="0" y1="0" x2="0" y2="66" stroke="#E8C26A" stroke-width="3"/>
+    <path id="xmark" d="M60 -60L100 -100M100 -60L60 -100" stroke="#E0675E" stroke-width="10" stroke-linecap="round" opacity="0"/>
+  </g>
+
+  <g id="book">
+    <rect x="-210" y="-130" width="420" height="260" rx="24" fill="#0C1328" fill-opacity=".82" stroke="#E8C26A" stroke-width="3"/>
+    <path class="ln" d="M0 -60C-30 -78 -80 -78 -110 -64V70C-80 56 -30 56 0 74C30 56 80 56 110 70V-64C80 -78 30 -78 0 -60ZM0 -60V74" stroke="#E8C26A" stroke-width="5" filter="url(#glow)"/>
+    <text x="0" y="118" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="34" fill="#F2EAD6">رجّحوا</text>
+  </g>
+</svg>
+<div id="topfade"></div>
+<div class="wm">
+  <svg viewBox="0 0 100 100">
+    <path d="M50 4v8" fill="none" stroke="#F2EAD6" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="50" cy="15" r="3" fill="none" stroke="#F2EAD6" stroke-width="2.2"/>
+    <path d="M30 92V52Q30 30 50 20Q70 30 70 52V92M24 92h52" fill="none" stroke="#F2EAD6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50 44C57 55 59 61 59 66A9 9 0 0 1 41 66C41 61 43 55 50 44Z" fill="#E8C26A" style="filter:drop-shadow(0 0 3px #E8C26A) drop-shadow(0 0 9px #E8C26A)"/>
+  </svg>
+  <div class="w">يَقين</div><div class="s"></div><div class="n">إسلام الفرماوي</div>
+</div>
+<div class="cap" id="cap"></div>
+</div>
+
+<script>
+const CAPS=[
+ [0.00,0.95,'من ٣ لـ ٥',['٣','٥']],
+ [1.00,1.45,'يوم الجمعة',['الجمعة']],
+ [1.50,2.45,'مش وقت عادي',['عادي']],
+ [2.50,2.95,'ده وقت فيه',[]],
+ [3.00,3.65,'ساعة إجابة',['إجابة']],
+ [3.75,4.65,'لا يُرَدّ فيها',['يُرَدّ']],
+ [4.75,5.15,'الدعاء',['الدعاء']],
+ [5.25,5.65,'والوقت ده',[]],
+ [5.75,6.45,'لو فاتك',['فاتك']],
+ [6.50,6.95,'مش هتعرف',[]],
+ [7.00,7.65,'تعوّضه تاني',['تاني']],
+ [7.75,8.95,'والبخاري وغيره',['البخاري']],
+ [9.00,9.20,'رجّحوا',['رجّحوا']],
+ [9.25,10.20,'أنّ ساعة',['ساعة']],
+ [10.25,11.95,'الإجابة للدعاء',['الإجابة']],
+ [12.00,13.45,'يوم الجمعة',['الجمعة']],
+ [13.50,14.30,'بعد العصر',['العصر']],
+];
+const DUR=14.45;
+
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const easeOut=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.8;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,m)=>a+(b-a)*m;
+function kf(t,k){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++){if(t<=k[i][0]){const[a,va]=k[i-1],[b,vb]=k[i];return va+(vb-va)*ease((t-a)/(b-a))}}return k[k.length-1][1]}
+let seed=41;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const mk=(p,tag,a={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;p.appendChild(e);return e};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mixHex=(a,b,m)=>'#'+hex(a).map((v,i)=>Math.round(lerp(v,hex(b)[i],m)).toString(16).padStart(2,'0')).join('');
+const mix3=(cs,m)=>m<.5?mixHex(cs[0],cs[1],m*2):mixHex(cs[1],cs[2],(m-.5)*2);
+
+/* الساعة */
+const AR=['١٢','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١'];
+const NUMS=AR.map((n,i)=>{const a=i*Math.PI/6-Math.PI/2;return mk($('nums'),'text',{x:Math.cos(a)*168,y:Math.sin(a)*168+16},n)});
+for(let i=0;i<60;i++){const a=i*Math.PI/30;mk($('ticks'),'line',{x1:Math.cos(a)*(i%5?200:190),y1:Math.sin(a)*(i%5?200:190),x2:Math.cos(a)*208,y2:Math.sin(a)*208,stroke:'#E8C26A','stroke-width':i%5?1.5:4})}
+const arcPath=(h0,h1,r)=>{const a0=h0*Math.PI/6-Math.PI/2,a1=h1*Math.PI/6-Math.PI/2;
+  return`M${Math.cos(a0)*r} ${Math.sin(a0)*r}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${Math.cos(a1)*r} ${Math.sin(a1)*r}`};
+
+/* طيور ودعاء طالع */
+const BIRDS=[...Array(5)].map(()=>({p:mk($('birds'),'path',{}),x:rnd()*1080,y:500+rnd()*300,s:.6+rnd()*.6,sp:40+rnd()*40}));
+const RISE=[...Array(24)].map(()=>({c:mk($('rise'),'circle',{fill:'#FFE7A3'}),x:380+rnd()*320,r:1.5+rnd()*3,sp:.25+rnd()*.2,ph:rnd()}));
+
+/* الراجل */
+const P={rest:{L:[[492,1400],[452,1490],[452,1568]],R:[[588,1400],[628,1490],[628,1568]]},
+  dua:{L:[[492,1400],[462,1490],[506,1430]],R:[[588,1400],[618,1490],[574,1430]]}};
+function drawMan(m){const f=(A,B)=>A.map((p,i)=>[lerp(p[0],B[i][0],m),lerp(p[1],B[i][1],m)]);
+  const L=f(P.rest.L,P.dua.L),R=f(P.rest.R,P.dua.R),d=q=>`M${q[0]}L${q[1]}L${q[2]}`;
+  $('armL').setAttribute('d',d(L));$('armR').setAttribute('d',d(R));
+  $('handL').setAttribute('cx',L[2][0]);$('handL').setAttribute('cy',L[2][1]);$('handR').setAttribute('cx',R[2][0]);$('handR').setAttribute('cy',R[2][1]);
+  const ry=lerp(5,1.2,m);$('eyeL').setAttribute('ry',ry);$('eyeR').setAttribute('ry',ry);}
+
+/* الكلام */
+const capEl=$('cap');let lastCap=-1,capWords=[];
+function drawCaption(t){
+  const i=CAPS.findIndex(c=>t>=c[0]-.04&&t<c[1]+.12);
+  if(i!==lastCap){lastCap=i;capEl.innerHTML='';capWords=[];
+    if(i>=0){CAPS[i][2].split(' ').forEach(w=>{const s=document.createElement('span');s.textContent=w;if(CAPS[i][3].includes(w))s.className='a';capEl.appendChild(s);capWords.push(s)})}}
+  if(i<0)return;const[st,end]=CAPS[i],out=1-seg(t,end,end+.12);
+  capWords.forEach((s,k)=>{const p=easeOut(seg(t,st-.04+k*.05,st+.14+k*.05));
+    s.style.opacity=p*out;s.style.transform=`translateY(${(1-p)*14}px) scale(${.9+.1*p})`;s.style.filter=`blur(${(1-p)*5}px)`});
+}
+
+function render(t){
+  drawCaption(t);
+  /* الوقت في المشهد: من ٣ العصر لقرب المغرب */
+  const day=seg(t,0,14.4);
+  $('s1').setAttribute('stop-color',mix3(['#7FB3E0','#E89A6A','#3E2E64'],day));
+  $('s2').setAttribute('stop-color',mix3(['#F6D9A0','#F3B072','#C76B5A'],day));
+  $('s3').setAttribute('stop-color',mix3(['#FBEBCB','#F7C98A','#E79A62'],day));
+  const sx=lerp(860,700,day),sy=lerp(520,1060,ease(day));
+  $('sun').setAttribute('cx',sx);$('sun').setAttribute('cy',sy);$('sunGlow').setAttribute('cx',sx);$('sunGlow').setAttribute('cy',sy);
+  $('sun').setAttribute('fill',mixHex('#FFF1C2','#FFB36B',day));
+  $('dusk').setAttribute('opacity',kf(t,[[0,0],[9,.05],[13,.22],[14.4,.4]]));
+  BIRDS.forEach(b=>{const x=(b.x+t*b.sp)%1200-60,w=Math.sin(t*8+b.x)*6;
+    b.p.setAttribute('d',`M${x-14*b.s} ${b.y-w}Q${x-6*b.s} ${b.y-10*b.s} ${x} ${b.y}Q${x+6*b.s} ${b.y-10*b.s} ${x+14*b.s} ${b.y-w}`)});
+
+  /* الكاميرا: دخول قريب على الساعة، وبعدين بتبعد تكشف الجامع */
+  const reveal=ease(seg(t,1.4,2.5));
+  const z=lerp(1.25,1.0,reveal)+.04*seg(t,2.5,14.4);
+  $('world').setAttribute('transform',`translate(540 1150) scale(${z}) translate(-540 -1150)`);
+
+  /* الساعة */
+  const cS=lerp(1.25,.62,reveal),cX=540,cY=lerp(900,720,reveal);
+  const cO=kf(t,[[0,0],[.12,1],[5.1,1],[5.4,0],[9.2,0],[9.5,1],[14.4,1]]);
+  const big=t>9?.75:cS;
+  $('clock').setAttribute('transform',`translate(${cX} ${t>9?820:cY}) scale(${big*(t<.4?back(seg(t,0,.4)):1)})`);
+  $('clock').setAttribute('opacity',cO);
+  // العقرب من ٣ لـ ٥
+  const h=t<1?lerp(3,5,ease(seg(t,.1,.9))):t<9.3?5:lerp(3,5,ease(seg(t,9.3,11.8)));
+  const ha=h*Math.PI/6-Math.PI/2,ma=(h%1)*2*Math.PI-Math.PI/2;
+  $('hourHand').setAttribute('x2',Math.cos(ha)*110);$('hourHand').setAttribute('y2',Math.sin(ha)*110);
+  $('minHand').setAttribute('x2',Math.cos(ma)*165);$('minHand').setAttribute('y2',Math.sin(ma)*165);
+  $('arc').setAttribute('d',h>3.02?arcPath(3,h,190):'M0 0');
+  NUMS.forEach((n,i)=>{const on=(i===3||i===5)&&(t<1.2||t>9.3);n.setAttribute('fill',on?'#FFD36B':'#F2EAD6');n.setAttribute('font-size',on?56:44);n.setAttribute('filter',on?'url(#glow)':'')});
+  const jm=Math.max(seg(t,.95,1.15)*(1-seg(t,2.4,2.7)),seg(t,11.95,12.15));
+  $('jumua').setAttribute('opacity',jm);$('jumua').setAttribute('transform',`scale(${back(Math.max(seg(t,.95,1.25),seg(t,11.95,12.25)*(t>11?1:0))||0)})`);
+
+  /* "ساعة إجابة... لا يرد فيها الدعاء": نور على الراجل، ودعاء طالع */
+  const duaM=Math.max(kf(t,[[0,0],[2.9,0],[3.4,1],[5.2,1],[5.6,0]]),kf(t,[[0,0],[9.4,0],[9.9,1]]));
+  drawMan(duaM);
+  $('beam').setAttribute('opacity',Math.max(kf(t,[[0,0],[2.9,0],[3.5,1],[5.2,1],[5.7,0]]),kf(t,[[0,0],[10.2,0],[10.8,.8]])));
+  const ro=Math.max(kf(t,[[0,0],[3.7,0],[4.2,1],[5.3,1],[5.8,0]]),kf(t,[[0,0],[10.3,0],[10.9,1]]));
+  RISE.forEach(o=>{const k=((t*o.sp)+o.ph)%1;o.c.setAttribute('cx',o.x+Math.sin(k*8+o.ph*5)*16);o.c.setAttribute('cy',1560-k*900);
+    o.c.setAttribute('r',o.r);o.c.setAttribute('opacity',ro*Math.sin(k*Math.PI))});
+
+  /* "لو فاتك مش هتعرف تعوضه": ساعة رملية بتخلص */
+  const go=kf(t,[[0,0],[5.3,0],[5.6,1],[7.6,1],[7.9,0]]);
+  $('glass').setAttribute('opacity',go);
+  $('glass').setAttribute('transform',`translate(540 760) scale(${1.4*back(seg(t,5.3,5.65))}) rotate(${Math.sin(t*4)*3})`);
+  const gt=seg(t,5.5,7.0);
+  $('sandTop').setAttribute('d',`M${-24*(1-gt)} ${-58+58*gt}L${24*(1-gt)} ${-58+58*gt}L0 -6Z`);
+  $('sandBot').setAttribute('d',`M-28 66L28 66L${16*gt} ${66-40*gt}L${-16*gt} ${66-40*gt}Z`);
+  $('sandFlow').setAttribute('opacity',gt>0&&gt<1?1:0);
+  $('xmark').setAttribute('opacity',seg(t,7.0,7.2));
+
+  /* "والبخاري وغيره رجّحوا" */
+  const bo=kf(t,[[0,0],[7.7,0],[8.0,1],[9.1,1],[9.35,0]]);
+  $('book').setAttribute('opacity',bo);$('book').setAttribute('transform',`translate(540 780) scale(${back(seg(t,7.7,8.05))})`);
+}
+
+window.renderAt=render;
+document.fonts.ready.then(()=>{
+  const q=new URLSearchParams(location.search);
+  if(q.has('t'))render(+q.get('t'));
+  else{const t0=performance.now();const loop=()=>{render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)};loop()}
+  window.ready=true;
+});
+</script>
+</body>
+</html>
