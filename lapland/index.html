@@ -1095,6 +1095,41 @@ html[dir=rtl] .wa-bubble{justify-self:end;border-radius:14px 4px 14px 14px}
 .kp .reply p{font:21px/38px var(--script);white-space:pre-line;unicode-bidi:plaintext;min-height:38px}
 .kp .reply .sig{text-align:end;margin-top:6px;font:22px var(--script);color:#7a4a2a}
 .kp .again{justify-self:center}
+
+/* ===== closed until we make up ===== */
+#sulh{position:fixed;inset:0;z-index:97;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(30px + env(safe-area-inset-top)) 22px calc(150px + env(safe-area-inset-bottom));
+  background:radial-gradient(120% 80% at 50% 30%,rgba(12,20,52,.78),rgba(3,5,14,.96));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity 1s ease;overflow:hidden}
+#sulh.out{opacity:0;pointer-events:none}
+#sulh .frame{position:absolute;inset:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));pointer-events:none}
+#sulh .frame i{position:absolute;width:24px;height:24px;border:0 solid rgba(214,230,255,.45)}
+#sulh .frame i:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px}#sulh .frame i:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px}
+#sulh .frame i:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}#sulh .frame i:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+#sulh .lockic{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:36px;margin-bottom:18px;background:radial-gradient(circle,rgba(255,159,178,.18),rgba(10,20,50,.6) 70%)}
+#sulh .lockic::before{content:"";position:absolute;inset:-3px;border-radius:50%;padding:2px;background:conic-gradient(from 0deg,#ff9fb2,#c59bff,#7fd8ff,#ff9fb2);animation:spin 7s linear infinite;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#sulh .k{font:600 10.5px "Cairo",sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#ff9fb2;direction:ltr}
+#sulh h1{font:700 clamp(34px,9.5vw,50px)/1.2 "Aref Ruqaa",serif;color:#fff;text-align:center;margin:10px 0 8px;text-shadow:0 0 30px rgba(255,159,178,.35)}
+#sulh .line{width:64px;height:1px;background:linear-gradient(90deg,transparent,#ff9fb2,transparent);margin:6px auto 14px}
+#sulh .sub{color:#d6e0f5;text-align:center;line-height:1.9;font-size:16px;white-space:pre-line;margin-bottom:18px}
+#sulh textarea{width:min(380px,100%);min-height:110px;resize:none;padding:14px 16px;border-radius:6px;font:600 16px/1.8 "Cairo",sans-serif;color:#fff;
+  background:rgba(255,255,255,.05);border:1px solid rgba(214,230,255,.22);outline:none;unicode-bidi:plaintext;transition:border-color .25s,box-shadow .25s}
+#sulh textarea:focus{border-color:#ff9fb2;box-shadow:0 0 0 4px rgba(255,159,178,.12)}
+#sulh .btn{margin-top:14px;width:min(380px,100%)}
+#sulh .msg{min-height:24px;margin-top:10px;color:#ffd1dc;font-weight:700;text-align:center;white-space:pre-line}
+#sulh .thanks{display:none;text-align:center;font:600 20px/1.9 var(--serif);color:#fff;white-space:pre-line}
+#sulh.done .form{display:none!important}#sulh.done .thanks{display:block;animation:bub .7s var(--ease-spring) both}
+/* Timo plays across the floor of the screen */
+#sulh .floor{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));height:130px;pointer-events:none}
+#sulh .floor::after{content:"";position:absolute;left:8%;right:8%;bottom:8px;height:1px;background:linear-gradient(90deg,transparent,rgba(214,230,255,.3),transparent)}
+#sulh .yarn{position:absolute;bottom:10px;left:0;font-size:30px;animation:yarnRoll 7s ease-in-out infinite}
+#sulh .yarn span{display:inline-block;animation:yarnSpin 7s ease-in-out infinite}
+@keyframes yarnRoll{0%{transform:translateX(12vw)}45%{transform:translateX(78vw)}55%{transform:translateX(78vw)}100%{transform:translateX(12vw)}}
+@keyframes yarnSpin{0%{transform:rotate(0)}45%{transform:rotate(900deg)}55%{transform:rotate(900deg)}100%{transform:rotate(0)}}
+#sulh .cat{position:absolute;bottom:8px;left:0;width:96px;animation:catRun 7s ease-in-out infinite}
+#sulh .cat svg{width:100%;height:auto;animation:catHop .45s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes catRun{0%{transform:translateX(-4vw) scaleX(1)}8%{transform:translateX(-4vw) scaleX(1)}48%{transform:translateX(56vw) scaleX(1)}52%{transform:translateX(56vw) scaleX(-1)}92%{transform:translateX(-4vw) scaleX(-1)}100%{transform:translateX(-4vw) scaleX(1)}}
+@keyframes catHop{to{transform:translateY(-10px) rotate(-3deg)}}
+#sulh .say{position:absolute;bottom:118px;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:12px;background:#fff;color:#2e2216;font:800 12.5px "Cairo",sans-serif;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:opacity .4s}
 </style>
 </head>
 <body>
@@ -2001,10 +2036,12 @@ function enter(r, withFlash) {
     $("#lock").classList.add("gone");
     setTimeout(() => $("#lock").hidden = true, 800);
     $("#app").hidden = false; $("#music").hidden = false; scrollTo(0, 0);
-    const di = dayIndex(), play = !NOINTRO && !REDUCE && (withFlash || store.get("introDay", -1) !== di);
+    const di = dayIndex(), gated = sulhOn(), play = !gated && !NOINTRO && !REDUCE && (withFlash || store.get("introDay", -1) !== di);
     if (play) { store.set("introDay", di); INTRO_ON = true; }
+    if (gated) INTRO_ON = true;
     render(); setMusicBtn();
     if (play) intro();
+    if (gated) sulhGate(() => { INTRO_ON = false; introQ.splice(0).forEach(f => { try { f(); } catch {} }); });
   }, withFlash ? 600 : 0);
 }
 
@@ -3961,6 +3998,32 @@ function keepWords() {
       el.querySelector(".glowline").classList.remove("on"); clearInterval(el._ty);
     };
   });
+}
+
+/* ================= closed until we make up: the site waits until she tells him why she is upset ================= */
+const sulhOn = () => { const S = DATA && DATA.sulh; return !!(S && S.on && !store.get("sulh_" + S.id, false)); };
+function sulhGate(onOpen) {
+  const S = DATA.sulh, pick = a => a[Math.random() * a.length | 0];
+  const el = document.createElement("div"); el.id = "sulh";
+  el.innerHTML = `<div class="frame"><i></i><i></i><i></i><i></i></div>
+    <div class="lockic">🔒</div><p class="k">${esc(S.kicker)}</p><h1>${esc(S.title)}</h1><div class="line"></div>
+    <div class="form" style="display:flex;flex-direction:column;align-items:center;width:100%"><p class="sub">${esc(S.sub)}</p>
+      <textarea id="sulhIn" dir="auto" placeholder="${esc(S.placeholder)}"></textarea>
+      <button class="btn" type="button" id="sulhGo">${esc(S.btn)}</button><p class="msg" id="sulhMsg"></p></div>
+    <p class="thanks">${esc(S.thanks)}</p>
+    <div class="floor"><span class="say" id="sulhSay"></span><span class="yarn"><span>🧶</span></span><span class="cat"><svg viewBox="0 0 240 240"><ellipse cx="120" cy="180" rx="62" ry="44" fill="#fbf7f0"/><path d="M176 196 q40 -6 34 -48 q-4 -16 -14 -8 q8 28 -26 40z" fill="#fbf7f0" stroke="#e9e0d2" stroke-width="2"/>${[...Array(16)].map((_, k) => { const a = k / 16 * Math.PI * 2; return `<ellipse cx="${120 + Math.cos(a) * 52}" cy="${104 + Math.sin(a) * 48}" rx="20" ry="14" transform="rotate(${a * 57.3} ${120 + Math.cos(a) * 52} ${104 + Math.sin(a) * 48})" fill="${k % 2 ? "#f3e2c3" : "#ead3a8"}"/>`; }).join("")}<path d="M78 74 L70 36 L102 60Z M162 74 L170 36 L138 60Z" fill="#fbf7f0" stroke="#e9e0d2" stroke-width="2"/><circle cx="120" cy="104" r="46" fill="#fffdf8"/><g stroke="#555" stroke-width="3" stroke-linecap="round" fill="none"><path d="M94 104 q8 -9 16 0"/><path d="M130 104 q8 -9 16 0"/></g><path d="M114 116 h12 l-6 7z" fill="#ff8fa8"/><path d="M120 123 q-6 8 -12 3 M120 123 q6 8 12 3" stroke="#555" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="92" cy="118" rx="7" ry="4" fill="#ffc9d6" opacity=".6"/><ellipse cx="148" cy="118" rx="7" ry="4" fill="#ffc9d6" opacity=".6"/><path d="M96 60 L102 40 L112 54 L120 36 L128 54 L138 40 L144 60Z" fill="#ffd36e" stroke="#c9993b" stroke-width="2"/><ellipse cx="96" cy="216" rx="14" ry="8" fill="#fbf7f0" stroke="#e9e0d2"/><ellipse cx="144" cy="216" rx="14" ry="8" fill="#fbf7f0" stroke="#e9e0d2"/></svg></span></div>`;
+  document.body.appendChild(el);
+  const say = () => { const b = el.querySelector("#sulhSay"); b.style.opacity = 0; setTimeout(() => { b.textContent = pick(S.timo); b.style.opacity = 1; }, 400); };
+  say(); const sv = setInterval(say, 6000);
+  el.querySelector("#sulhGo").onclick = () => {
+    const t = el.querySelector("#sulhIn").value.trim();
+    if (t.length < 2) { el.querySelector("#sulhMsg").textContent = S.empty; const f = el.querySelector("textarea"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); return; }
+    open(waLink(S.wa.replace("{text}", t)), "_blank", "noopener");
+    store.set("sulh_" + S.id, true);
+    el.classList.add("done");
+    setTimeout(() => { const r = el.querySelector(".thanks").getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, "love", 50, 1.5); }, 400);
+    setTimeout(() => { el.classList.add("out"); clearInterval(sv); setTimeout(() => { el.remove(); onOpen && onOpen(); }, 1000); }, 4200);
+  };
 }
 
 /* ---- 11:11 ---- */
