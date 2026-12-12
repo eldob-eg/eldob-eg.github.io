@@ -2105,7 +2105,7 @@ function render() {
   document.querySelectorAll("[data-k]").forEach(el => el.textContent = get(DATA, el.dataset.k) || "");
   document.title = `Lapland ❄️ ${DATA.her}`;
   themeInit(); pagesInit(); greet(); seasonTag(); sinceInit(); monthly(); passport(); timeline(); letter(); gallery(); tree(); scratch(); globe(); timo(); diary(); game(); quiz(); arcade(); wrapped(); openWhen(); playlist(); menu(); eggs(); songs(); constellation(); snowman(); painter(); advent(); passportCatchUp(); wish(); newYear(); eleven(); todayInit(); heartHold(); starCatcher(); tiltInit(); bday(); outingMap(); timoPet(); exams(); keepWords(); setTimeout(() => afterIntro(() => { if (!bdayPopup(morning) && !examPopup(morning) && !keepPopup(morning) && !welcomeBack(morning)) morning(); }), 700);
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && (e.intersectionRatio >= .12 || e.intersectionRect.height >= innerHeight * .2)) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: [0, .05, .12, .25] });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 }
 
@@ -4006,9 +4006,9 @@ function sulhGate(onOpen) {
   const S = DATA.sulh, pick = a => a[Math.random() * a.length | 0];
   const el = document.createElement("div"); el.id = "sulh";
   el.innerHTML = `<div class="frame"><i></i><i></i><i></i><i></i></div>
-    <div class="lockic">🔒</div><p class="k">${esc(S.kicker)}</p><h1>${esc(S.title)}</h1><div class="line"></div>
+    <div class="lockic">${S.open ? "🔓" : "🔒"}</div><p class="k">${esc(S.kicker)}</p><h1>${esc(S.title)}</h1><div class="line"></div>
     <div class="form" style="display:flex;flex-direction:column;align-items:center;width:100%"><p class="sub">${esc(S.sub)}</p>
-      <textarea id="sulhIn" dir="auto" placeholder="${esc(S.placeholder)}"></textarea>
+      ${S.open ? "" : `<textarea id="sulhIn" dir="auto" placeholder="${esc(S.placeholder || "")}"></textarea>`}
       <button class="btn" type="button" id="sulhGo">${esc(S.btn)}</button><p class="msg" id="sulhMsg"></p></div>
     <p class="thanks">${esc(S.thanks)}</p>
     <div class="floor"><span class="say" id="sulhSay"></span><span class="yarn"><span>🧶</span></span><span class="cat"><svg viewBox="0 0 240 240"><ellipse cx="120" cy="180" rx="62" ry="44" fill="#fbf7f0"/><path d="M176 196 q40 -6 34 -48 q-4 -16 -14 -8 q8 28 -26 40z" fill="#fbf7f0" stroke="#e9e0d2" stroke-width="2"/>${[...Array(16)].map((_, k) => { const a = k / 16 * Math.PI * 2; return `<ellipse cx="${120 + Math.cos(a) * 52}" cy="${104 + Math.sin(a) * 48}" rx="20" ry="14" transform="rotate(${a * 57.3} ${120 + Math.cos(a) * 52} ${104 + Math.sin(a) * 48})" fill="${k % 2 ? "#f3e2c3" : "#ead3a8"}"/>`; }).join("")}<path d="M78 74 L70 36 L102 60Z M162 74 L170 36 L138 60Z" fill="#fbf7f0" stroke="#e9e0d2" stroke-width="2"/><circle cx="120" cy="104" r="46" fill="#fffdf8"/><g stroke="#555" stroke-width="3" stroke-linecap="round" fill="none"><path d="M94 104 q8 -9 16 0"/><path d="M130 104 q8 -9 16 0"/></g><path d="M114 116 h12 l-6 7z" fill="#ff8fa8"/><path d="M120 123 q-6 8 -12 3 M120 123 q6 8 12 3" stroke="#555" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="92" cy="118" rx="7" ry="4" fill="#ffc9d6" opacity=".6"/><ellipse cx="148" cy="118" rx="7" ry="4" fill="#ffc9d6" opacity=".6"/><path d="M96 60 L102 40 L112 54 L120 36 L128 54 L138 40 L144 60Z" fill="#ffd36e" stroke="#c9993b" stroke-width="2"/><ellipse cx="96" cy="216" rx="14" ry="8" fill="#fbf7f0" stroke="#e9e0d2"/><ellipse cx="144" cy="216" rx="14" ry="8" fill="#fbf7f0" stroke="#e9e0d2"/></svg></span></div>`;
@@ -4016,6 +4016,11 @@ function sulhGate(onOpen) {
   const say = () => { const b = el.querySelector("#sulhSay"); b.style.opacity = 0; setTimeout(() => { b.textContent = pick(S.timo); b.style.opacity = 1; }, 400); };
   say(); const sv = setInterval(say, 6000);
   el.querySelector("#sulhGo").onclick = () => {
+    if (S.open) {
+      store.set("sulh_" + S.id, true); clearInterval(sv);
+      const r = el.querySelector("#sulhGo").getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top, "love", 60, 1.6);
+      el.classList.add("out"); setTimeout(() => { el.remove(); onOpen && onOpen(); }, 1000); return;
+    }
     const t = el.querySelector("#sulhIn").value.trim();
     if (t.length < 2) { el.querySelector("#sulhMsg").textContent = S.empty; const f = el.querySelector("textarea"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); return; }
     open(waLink(S.wa.replace("{text}", t)), "_blank", "noopener");
