@@ -1130,6 +1130,17 @@ html[dir=rtl] .wa-bubble{justify-self:end;border-radius:14px 4px 14px 14px}
 @keyframes catRun{0%{transform:translateX(-4vw) scaleX(1)}8%{transform:translateX(-4vw) scaleX(1)}48%{transform:translateX(56vw) scaleX(1)}52%{transform:translateX(56vw) scaleX(-1)}92%{transform:translateX(-4vw) scaleX(-1)}100%{transform:translateX(-4vw) scaleX(1)}}
 @keyframes catHop{to{transform:translateY(-10px) rotate(-3deg)}}
 #sulh .say{position:absolute;bottom:118px;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:12px;background:#fff;color:#2e2216;font:800 12.5px "Cairo",sans-serif;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:opacity .4s}
+
+/* ===== Monday & Thursday fast ===== */
+.fast .fcard{padding:20px 18px;text-align:center}
+.fast .fk{font:600 11px "Cairo",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#ffe3a3;direction:ltr}
+.fast .fmoon{font-size:40px;margin:4px 0}
+.fast .ft{font:700 22px/1.7 var(--serif);white-space:pre-line;unicode-bidi:plaintext;color:#fff}
+.fast .fh{margin-top:10px;font:600 16px/1.9 "Aref Ruqaa",serif;color:#e8dcc0}
+.fast .fs{font-size:12px;color:var(--muted)}
+.fast .fsub{margin-top:10px;color:#c8d6f2;white-space:pre-line;line-height:1.8;font-size:14.5px}
+.fast .fcd{font:700 38px/1.1 var(--serif);direction:ltr;margin:10px 0 2px;color:#ffe3a3;text-shadow:0 0 18px rgba(255,211,110,.35)}
+.fast .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 </style>
 </head>
 <body>
@@ -1214,6 +1225,10 @@ html[dir=rtl] .wa-bubble{justify-self:end;border-radius:14px 4px 14px 14px}
       <circle class="ring" cx="100" cy="100" r="92"/><circle class="prog" id="hbProg" cx="100" cy="100" r="92"/>
       <path class="ht" d="M100 160 C 40 118, 22 86, 44 60 C 64 37, 92 46, 100 68 C 108 46, 136 37, 156 60 C 178 86, 160 118, 100 160 Z"/></svg><span class="hl">HOLD</span></div>
     <p class="hb-msg" id="hbMsg"></p><div class="share" id="hbShare"></div>
+  </section>
+
+  <section class="sec fast" id="fastSec" hidden>
+    <div class="card fcard" id="fastBox"></div>
   </section>
 
   <section class="sec exam reveal" id="examSec" hidden>
@@ -2104,7 +2119,7 @@ const get = (o, path) => path.split(".").reduce((a, k) => a && a[k], o);
 function render() {
   document.querySelectorAll("[data-k]").forEach(el => el.textContent = get(DATA, el.dataset.k) || "");
   document.title = `Lapland ❄️ ${DATA.her}`;
-  themeInit(); pagesInit(); greet(); seasonTag(); sinceInit(); monthly(); passport(); timeline(); letter(); gallery(); tree(); scratch(); globe(); timo(); diary(); game(); quiz(); arcade(); wrapped(); openWhen(); playlist(); menu(); eggs(); songs(); constellation(); snowman(); painter(); advent(); passportCatchUp(); wish(); newYear(); eleven(); todayInit(); heartHold(); starCatcher(); tiltInit(); bday(); outingMap(); timoPet(); exams(); keepWords(); setTimeout(() => afterIntro(() => { if (!bdayPopup(morning) && !examPopup(morning) && !keepPopup(morning) && !welcomeBack(morning)) morning(); }), 700);
+  themeInit(); pagesInit(); greet(); seasonTag(); sinceInit(); monthly(); passport(); timeline(); letter(); gallery(); tree(); scratch(); globe(); timo(); diary(); game(); quiz(); arcade(); wrapped(); openWhen(); playlist(); menu(); eggs(); songs(); constellation(); snowman(); painter(); advent(); passportCatchUp(); wish(); newYear(); eleven(); todayInit(); heartHold(); starCatcher(); tiltInit(); bday(); outingMap(); timoPet(); exams(); keepWords(); sunnahFast(); setTimeout(() => afterIntro(() => { if (!bdayPopup(morning) && !examPopup(morning) && !keepPopup(morning) && !welcomeBack(morning)) morning(); }), 700);
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && (e.intersectionRatio >= .12 || e.intersectionRect.height >= innerHeight * .2)) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: [0, .05, .12, .25] });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 }
@@ -3049,7 +3064,7 @@ function todayInit() {
 
 /* ---- pages: Home, Surprises, Games, Timo ---- */
 const PAGES = {
-  home: ["hero", "today", "examSec", "bdaySec", "eidCard", "since", "heartSec", "keepSec", "mapSec", "story", "letter", "memories", "newyear", "y2027"],
+  home: ["hero", "today", "fastSec", "examSec", "bdaySec", "eidCard", "since", "heartSec", "keepSec", "mapSec", "story", "letter", "memories", "newyear", "y2027"],
   surprises: ["pgSurprises", "ramHead", "prayers", "rdoorsSec", "khatma", "iftarDua", "advent", "scratchSec", "openwhen", "treeSec", "wish", "wrapped", "playlist"],
   games: ["pgGames", "passport", "lanternSec", "ramQuizSec", "arcade", "quiz", "starsSec", "snowSec", "paintSec", "globe"],
   timo: ["timoPet", "timo"]
@@ -4029,6 +4044,49 @@ function sulhGate(onOpen) {
     setTimeout(() => { const r = el.querySelector(".thanks").getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, "love", 50, 1.5); }, 400);
     setTimeout(() => { el.classList.add("out"); clearInterval(sv); setTimeout(() => { el.remove(); onOpen && onOpen(); }, 1000); }, 4200);
   };
+}
+
+/* ================= Monday & Thursday fasting: a nudge the evening before, and on the day a countdown to iftar ================= */
+function sunnahFast() {
+  const F = DATA.sunnahFast, sec = $("#fastSec"), box = $("#fastBox"); if (!F || !sec) return;
+  const DAYS = { 1: "الاتنين", 4: "الخميس" };
+  const city = () => { const i = store.get("city", 2); return CITIES[i] || CITIES[2]; };   // Alexandria unless she picked a city
+  const forbidden = dt => { const h = hijri(dt); return !!h && (h.m === 9 || (h.m === 10 && h.d === 1) || (h.m === 12 && h.d >= 10 && h.d <= 13)); };
+  const key = dt => "fast_" + dt.toDateString();
+  const draw = () => {
+    const t = now(), wd = t.getDay(), tom = addD(dOnly(t), 1);
+    const c = city(), today = prayTimes(t, c[1], c[2]);
+    let html = "";
+    if (DAYS[wd] && !forbidden(dOnly(t))) {
+      const st = store.get(key(t), null), day = DAYS[wd];
+      if (st === "no") html = `<p class="fk">Sunnah fast</p><div class="fmoon">🤍</div><p class="ft">${esc(F.noTxt)}</p>`;
+      else if (st === "yes" && t >= today.maghrib) html = `<p class="fk">Iftar</p><div class="fmoon">🍽️</div><p class="ft">${esc(F.iftarDone)}</p><p class="fh">${esc(F.dua)}</p>
+        <div class="fbtns">${waBtn(F.waIftar.replace("{day}", day))}</div>`;
+      else if (st === "yes") html = `<p class="fk">Fasting today</p><div class="fmoon">🌙</div><p class="ft">${esc(F.yesTxt)}</p>
+        <p class="fsub">${esc(F.iftarLbl)}</p><p class="fcd" id="fastCd">${hms(today.maghrib - t)}</p><p class="fs">المغرب ${fmtT(today.maghrib)} · ${esc(c[0])}</p>`;
+      else if (t < today.maghrib) html = `<p class="fk">Sunnah fast</p><div class="fmoon">🌙</div><p class="ft">${esc(F.ask.replace("{day}", day))}</p>
+        <p class="fh">${esc(F.hadith.text)}</p><p class="fs">${esc(F.hadith.src)}</p>
+        <div class="fbtns"><button class="btn" type="button" data-f="yes">${esc(F.yes)}</button><button class="btn ghost" type="button" data-f="no">${esc(F.no)}</button></div>`;
+    } else if (DAYS[tom.getDay()] && t.getHours() >= 17 && !forbidden(tom)) {
+      const day = DAYS[tom.getDay()], tt = prayTimes(tom, c[1], c[2]), meant = store.get(key(tom), null) === "yes";
+      html = `<p class="fk">Tomorrow · Sunnah fast</p><div class="fmoon">🌙</div><p class="ft">${esc(F.eve[tom.getDate() % F.eve.length].replace("{day}", day))}</p>
+        <p class="fh">${esc(F.hadith.text)}</p><p class="fs">${esc(F.hadith.src)}</p>
+        <p class="fsub">${esc(F.suhoor.replace("{fajr}", fmtT(tt.fajr)))}</p>
+        <div class="fbtns">${meant ? waBtn(F.waIntend) : `<button class="btn" type="button" data-f="intend">${esc(F.intend)}</button>`}</div>`;
+    }
+    sec.hidden = !html;
+    if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
+  };
+  box.onclick = e => {
+    const b = e.target.closest("[data-f]"); if (!b) return;
+    const t = now(), a = b.dataset.f;
+    if (a === "intend") { store.set(key(addD(dOnly(t), 1)), "yes"); toast("ربنا يتقبل 🤍 متنسيش السحور"); }
+    else store.set(key(t), a);
+    if (a !== "no") { const r = b.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top, "gold", 30, 1.2); }
+    draw();
+  };
+  draw(); clearInterval(sunnahFast.iv);
+  sunnahFast.iv = setInterval(() => { const el = $("#fastCd"); if (el) { const c = city(), m = prayTimes(now(), c[1], c[2]).maghrib; if (now() >= m) draw(); else el.textContent = hms(m - now()); } else draw(); }, 1000);
 }
 
 /* ---- 11:11 ---- */
