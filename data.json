@@ -91,9 +91,9 @@
     }
   ],
   "crowd": {
-    "level": "medium",
-    "wait": 20,
-    "updatedAt": "2026-12-13T21:02:11.781Z"
+    "level": "free",
+    "wait": 0,
+    "updatedAt": "2026-12-13T21:02:31.604Z"
   },
   "reviews": [
     {
