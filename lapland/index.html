@@ -4074,7 +4074,21 @@ function sunnahFast() {
         <p class="fsub">${esc(F.suhoor.replace("{fajr}", fmtT(tt.fajr)))}</p>
         <div class="fbtns">${meant ? waBtn(F.waIntend) : `<button class="btn" type="button" data-f="intend">${esc(F.intend)}</button>`}</div>`;
     }
-    sec.hidden = !html;
+    if (!html) {
+      // the rest of the week: the card stays, pointing at the next fast
+      const h = hijri(dOnly(t));
+      if (h && h.m === 9) html = `<p class="fk">Ramadan</p><div class="fmoon">🌙</div><p class="ft">رمضان كريم يا حور 🌙\nالصيام كل يوم دلوقتي… ربنا يتقبل منك 🤍</p>`;
+      else if (forbidden(dOnly(t))) html = `<p class="fk">Eid</p><div class="fmoon">🎉</div><p class="ft">كل سنة وانتي طيبة 🎉\nأيام العيد مفيش فيها صيام… استمتعي 🤍</p>`;
+      else {
+        let n = 1, nd = addD(dOnly(t), 1); while (n < 30 && (!DAYS[nd.getDay()] || forbidden(nd))) { n++; nd = addD(dOnly(t), n); }
+        const when = nd.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" });
+        const left = n === 1 ? "بكرة" : n === 2 ? "بعد يومين" : `بعد ${n} أيام`;
+        html = `<p class="fk">Next sunnah fast</p><div class="fmoon">🌙</div><p class="ft">صيام ${DAYS[nd.getDay()]} الجاي 🤍</p>
+          <p class="fsub">${esc(when)} · ${left}</p><p class="fh">${esc(F.hadith.text)}</p><p class="fs">${esc(F.hadith.src)}</p>
+          <p class="fsub">هفكرك الليلة اللي قبلها إن شاء الله 🌙</p>`;
+      }
+    }
+    sec.hidden = false;
     if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
   };
   box.onclick = e => {
