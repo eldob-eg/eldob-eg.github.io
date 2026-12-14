@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d0c12">
+<title>اطلب واحجز</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0c12;--panel:#17151f;--panel2:#1f1c29;--line:#2b2737;--ink:#f4f1ea;--muted:#9a94a8;--gold:#f5b82e;--gold-ink:#1a1405;--green:#2fbf71;--red:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(700px 400px at 50% -10%,#2a2010,transparent),var(--bg);color:var(--ink);font:15px/1.55 "Cairo",system-ui,sans-serif;min-height:100vh;padding-bottom:110px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+input,select,textarea{width:100%;background:#121119;border:1px solid var(--line);border-radius:12px;padding:11px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px}
+header{text-align:center;padding:10px 0 6px}
+header img{width:58px;height:58px;border-radius:16px}
+header h1{margin:8px 0 0;font-size:20px}
+header p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.tabs{display:flex;background:#121119;border:1px solid var(--line);border-radius:14px;padding:4px;margin:14px 0}
+.tabs button{flex:1;padding:9px;border-radius:10px;font-weight:700;color:var(--muted)}
+.tabs button.on{background:var(--panel2);color:var(--gold)}
+.cat{margin:18px 0 8px;font-weight:800;color:var(--muted);font-size:13.5px}
+.item{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.item b{display:block}
+.item span{color:var(--gold);font-weight:700;font-size:14px}
+.item.out{opacity:.45}
+.q{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.q button{width:34px;height:34px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-weight:800;font-size:18px}
+.q b{min-width:18px;text-align:center}
+.bar{position:fixed;bottom:0;left:0;right:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(13,12,18,.95);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.bar .in{max-width:560px;margin:0 auto}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:14px;background:var(--gold);color:var(--gold-ink);font-weight:800;font-size:16px}
+.btn[disabled]{opacity:.4}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:13px;color:var(--muted);margin-bottom:5px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.msg{text-align:center;padding:36px 12px}
+.msg .ic{font-size:54px}
+.msg h2{margin:8px 0 4px}
+.muted{color:var(--muted)}
+.ltr{direction:ltr;text-align:left}
+.hp{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="icons/icon-192.png" alt=""><h1 id="name">…</h1><p id="sub"></p></header>
+  <div class="tabs hide" id="tabs"><button data-t="order" class="on">🥤 اطلب</button><button data-t="book">📅 احجز</button></div>
+  <main id="main"><div class="msg"><div class="ic">⏳</div><p class="muted">بيحمّل…</p></div></main>
+</div>
+<div class="bar hide" id="bar"><div class="in"><button class="btn" id="go"></button></div></div>
+<script>
+'use strict';
+const P = new URLSearchParams(location.search);
+const API = P.get('u') || '';
+const DEV = P.get('d') || '';
+let MENU = null, TAB = DEV ? 'order' : 'book', CART = {}, BUSY = false;
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => (Math.round(n * 100) / 100).toLocaleString('en-US');
+const toEn = v => String(v ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const TYPES = { ps5: 'PS5', ps4: 'PS4', xbox: 'Xbox', pc: 'PC', vr: 'VR', billiard: 'بلياردو', pingpong: 'بينج بونج', other: 'تاني' };
+const ERR = { off: 'الخدمة مش شغالة دلوقتي', closed: 'الخدمة دي مقفولة دلوقتي', device: 'الكود ده قديم، اطلب من الكاشير', empty: 'اختار حاجة الأول', wait: 'استنى دقيقة وجرب تاني', busy: 'فيه ضغط، جرب كمان شوية', missing: 'اكتب اسمك ورقمك صح', date: 'اختار معاد صح (خلال أسبوعين)' };
+
+function msg(ic, title, text) { $('#main').innerHTML = `<div class="msg"><div class="ic">${ic}</div><h2>${title}</h2><p class="muted">${text || ''}</p></div>`; $('#bar').classList.add('hide'); }
+
+async function load() {
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(API)) return msg('⚠️', 'الكود ده ناقص', 'اطلب من الكاشير كود جديد');
+  try {
+    const r = await (await fetch(API + (API.includes('?') ? '&' : '?') + 'menu=1', { cache: 'no-store' })).json();
+    if (!r.ok) throw new Error(r.error);
+    MENU = r.menu;
+  } catch (e) { return msg('📡', 'مفيش اتصال', 'اتأكد من النت وجرب تاني'); }
+  $('#name').textContent = MENU.name || '';
+  document.title = (MENU.name || '') + ' — اطلب واحجز';
+  const dev = MENU.devices.find(d => d.id === DEV);
+  $('#sub').textContent = dev ? 'انت على ' + dev.name : 'احجز جهازك قبل ما تيجي';
+  if (DEV && MENU.booking) $('#tabs').classList.remove('hide');
+  draw();
+}
+
+function draw() {
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === TAB));
+  if (TAB === 'order') return drawOrder();
+  drawBook();
+}
+
+function drawOrder() {
+  if (!MENU.orders) return msg('🔒', 'الطلب مقفول دلوقتي', 'اطلب من الكاشير');
+  if (!MENU.devices.some(d => d.id === DEV)) return msg('⚠️', 'الكود ده قديم', 'اطلب من الكاشير');
+  const cats = {};
+  MENU.items.forEach(i => (cats[i.cat || 'المنيو'] = cats[i.cat || 'المنيو'] || []).push(i));
+  $('#main').innerHTML = Object.entries(cats).map(([c, list]) => `<div class="cat">${esc(c)}</div>` + list.map(i => `<div class="item ${i.out ? 'out' : ''}"><div><b>${esc(i.name)}</b><span>${i.out ? 'خلص' : fmt(i.price) + ' ج.م'}</span></div>
+      ${i.out ? '' : `<div class="q"><button data-dec="${i.id}">−</button><b>${CART[i.id] || 0}</b><button data-inc="${i.id}">+</button></div>`}</div>`).join('')).join('')
+    + `<label class="field" style="margin-top:14px"><span>ملاحظة (اختياري)</span><input id="note" placeholder="مثلاً: الشاي سكر خفيف"></label><input class="hp" id="hp" tabindex="-1" autocomplete="off">`;
+  bar();
+}
+function bar() {
+  const n = Object.values(CART).reduce((a, b) => a + b, 0);
+  const total = MENU.items.reduce((a, i) => a + (CART[i.id] || 0) * i.price, 0);
+  $('#bar').classList.remove('hide');
+  const b = $('#go');
+  if (TAB === 'order') { b.textContent = n ? `اطلب (${n}) — ${fmt(total)} ج.م` : 'اختار من المنيو'; b.disabled = !n || BUSY; }
+  else { b.textContent = 'ابعت طلب الحجز'; b.disabled = BUSY; }
+}
+
+function drawBook() {
+  if (!MENU.booking) return msg('🔒', 'الحجز مقفول دلوقتي', '');
+  const types = [...new Set(MENU.devices.map(d => d.type))];
+  const d = new Date(Date.now() + 3600000);
+  const day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  $('#main').innerHTML = `<div class="card">
+    <div class="two"><label class="field"><span>اسمك</span><input id="b-name" autocomplete="name"></label><label class="field"><span>موبايلك</span><input id="b-phone" class="ltr" inputmode="tel" autocomplete="tel"></label></div>
+    <div class="two"><label class="field"><span>اليوم</span><input id="b-day" type="date" value="${day}"></label><label class="field"><span>الساعة</span><input id="b-time" type="time" value="${String(d.getHours()).padStart(2, '0')}:00"></label></div>
+    <div class="two"><label class="field"><span>الجهاز</span><select id="b-type">${types.map(t => `<option value="${t}">${TYPES[t] || t}</option>`).join('')}</select></label>
+    <label class="field"><span>هتلعب قد إيه؟</span><select id="b-mins"><option value="60">ساعة</option><option value="90">ساعة ونص</option><option value="120">ساعتين</option><option value="180">3 ساعات</option><option value="240">4 ساعات</option></select></label></div>
+    <div class="two"><label class="field"><span>عددكم</span><select id="b-people">${[1, 2, 3, 4, 5, 6].map(n => `<option>${n}</option>`).join('')}</select></label><label class="field"><span>ملاحظة</span><input id="b-note"></label></div>
+    <input class="hp" id="hp" tabindex="-1" autocomplete="off">
+    <p class="muted" style="font-size:13px;margin:0">الحجز بيتأكد لما المحل يكلمك على الواتساب.</p></div>`;
+  bar();
+}
+
+async function post(body) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  return r.json();
+}
+
+async function send() {
+  if (BUSY) return;
+  BUSY = true; bar();
+  try {
+    if (TAB === 'order') {
+      const items = Object.entries(CART).filter(([, q]) => q > 0).map(([id, q]) => ({ id, q }));
+      const r = await post({ kind: 'order', dev: DEV, items, note: $('#note')?.value || '', hp: $('#hp')?.value || '' });
+      if (!r.ok) throw new Error(r.error);
+      CART = {};
+      msg('✅', 'طلبك وصل للكاشير', 'هيوصلك على الجهاز. ممكن تقفل الصفحة.');
+      watch(r.id);
+    } else {
+      const name = $('#b-name').value.trim(), phone = toEn($('#b-phone').value).replace(/\D/g, '');
+      const day = $('#b-day').value, time = $('#b-time').value;
+      if (!name || phone.length < 10 || !day || !time) throw new Error('missing');
+      const [y, m, dd] = day.split('-').map(Number), [hh, mm] = time.split(':').map(Number);
+      const r = await post({ kind: 'book', name, phone, at: new Date(y, m - 1, dd, hh, mm).getTime(), type: $('#b-type').value, mins: Number($('#b-mins').value),
+        people: Number($('#b-people').value), note: $('#b-note').value, hp: $('#hp').value });
+      if (!r.ok) throw new Error(r.error);
+      msg('📅', 'طلب الحجز وصل', 'هنكلمك على الواتساب نأكد المعاد. شكراً!');
+    }
+  } catch (e) {
+    alert(ERR[e.message] || 'حصلت مشكلة، جرب تاني');
+  }
+  BUSY = false;
+  if (!$('.msg')) bar();
+}
+
+async function watch(id) {
+  if (!id) return;
+  for (let i = 0; i < 60; i++) {
+    await new Promise(r => setTimeout(r, 5000));
+    try {
+      const r = await (await fetch(API + (API.includes('?') ? '&' : '?') + 'order=' + encodeURIComponent(id), { cache: 'no-store' })).json();
+      if (r.st === 'ok') return msg('🙌', 'طلبك اتقبل', 'جاي لك حالاً');
+      if (r.st === 'no') return msg('😕', 'الطلب ما اتقبلش', 'كلّم الكاشير');
+    } catch (e) { /* نجرب تاني */ }
+  }
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-t]');
+  if (t) { TAB = t.dataset.t; return draw(); }
+  const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
+  if (inc) CART[inc.dataset.inc] = Math.min(20, (CART[inc.dataset.inc] || 0) + 1);
+  if (dec) CART[dec.dataset.dec] = Math.max(0, (CART[dec.dataset.dec] || 0) - 1);
+  if (inc || dec) { const b = (inc || dec).parentElement.querySelector('b'); b.textContent = CART[(inc || dec).dataset.inc || (inc || dec).dataset.dec]; bar(); }
+});
+$('#go').addEventListener('click', send);
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FADA — Crafted For You · 925 Sterling Silver with Smart NFC</title>
+<meta name="description" content="FADA: handcrafted 925 sterling silver from Egypt, personalized with your place, your words and your memories. Smart NFC memory gift box inside. Free shipping over 2,000 EGP · 14-day returns.">
+<meta name="theme-color" content="#f6f5f2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FADA — Crafted For You">
+<meta property="og:description" content="925 sterling silver, made to tell your story. Smart NFC memory gift box inside.">
+<meta property="og:image" content="img/poster-location.jpg">
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement,l=localStorage.getItem('fada_lang')||'en',t=localStorage.getItem('fada_theme')||'light';d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f6f5f2':'#0a0a0b';})();</script>
+<link rel="stylesheet" href="assets/fada.css">
+</head>
+<body>
+<main id="top">
+<!-- ═════ PRODUCT STAGE ═════ -->
+<section class="stage" id="stage">
+  <div class="s-info">
+    <div class="eyebrow"><i></i><span id="sEyebrow"></span></div>
+    <h1 class="display s-title"><span id="sName"></span><span class="shape" id="sShape"></span></h1>
+    <div class="price"><b id="sPrice"></b><s id="sCompare"></s><em id="sOff"></em></div>
+    <div class="stars"><span>★★★★★</span> <span id="sRating" style="letter-spacing:0;color:inherit"></span></div>
+    <p class="s-lead"><span class="serif" data-i="s_lead_t"></span><span data-i="s_lead"></span></p>
+    <div class="s-tags"><span class="tag" data-i="tag_925"></span><span class="tag" data-i="tag_nfc"></span><span class="tag" data-i="tag_made"></span></div>
+  </div>
+  <div class="s-stage" id="sStage"><div class="s-num" id="sNum">01</div><div class="halo"></div></div>
+  <div class="s-buy">
+    <div id="sOpts"></div>
+    <a class="btn block" id="sGo"></a>
+    <ul class="s-perks"><li data-i="perk1"></li><li data-i="perk2"></li><li data-i="perk3"></li></ul>
+  </div>
+  <div class="s-bar">
+    <div class="thumbs" id="thumbs"></div>
+    <div class="progress"><i id="prog"></i></div>
+    <div class="counter"><b id="cNow">01</b> / <span id="cAll">03</span></div>
+    <div class="arrows">
+      <button class="arrow" id="prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="arrow" id="next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="trust"><div class="wrap">
+  <div><b data-i="t1"></b><span data-i="t1s"></span></div>
+  <div><b data-i="t2"></b><span data-i="t2s"></span></div>
+  <div><b data-i="t3"></b><span data-i="t3s"></span></div>
+  <div><b data-i="t4"></b><span data-i="t4s"></span></div>
+</div></section>
+
+<!-- ═════ CATEGORIES + BEST SELLERS ═════ -->
+<section class="sec" id="shop">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow" data-i="cats_e"></div><h2 class="display" data-i="cats_t"></h2></div>
+      <a class="btn ghost" href="shop.html" data-i="view_all"></a>
+    </div>
+    <div class="cats reveal" id="cats"></div>
+    <div class="sec-head reveal" style="margin-top:clamp(60px,8vw,110px)">
+      <div><div class="eyebrow" data-i="best_e"></div><h2 class="display" data-i="best_t"></h2></div>
+    </div>
+    <div class="rail reveal" id="best"></div>
+  </div>
+</section>
+
+<!-- ═════ BUILD THE LOOK ═════ -->
+<section class="sec look" id="look">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow" data-i="l_eyebrow"></div><h2 class="display" data-i="l_title"></h2></div>
+      <p data-i="l_sub"></p>
+    </div>
+    <div class="look-box reveal" id="lookBox">
+      <div class="look-cap"><h3 class="display" data-i="l_cap"></h3><p data-i="l_cap_s"></p></div>
+      <div class="lineup" id="lineup"></div>
+      <div class="focus">
+        <div class="f-stage">
+          <button class="f-back" id="fBack"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg><span data-i="l_back"></span></button>
+          <img id="fImg" alt="">
+          <div class="f-name"><div class="eyebrow" id="fKind"></div><div class="display" id="lkName"></div></div>
+        </div>
+        <div class="f-list" id="fList"></div>
+      </div>
+      <div class="look-foot"><span data-i="l_your"></span> <span class="sel" id="lookSel"></span><a class="btn" id="lookAdd"></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ NFC ═════ -->
+<section class="sec nfc" id="nfc">
+  <div class="wrap">
+    <div class="nfc-grid">
+      <div class="nfc-media reveal"><img src="img/nfc-box.jpg" alt="" loading="lazy"><i class="pulse"></i><span class="cap" data-i="n_cap"></span></div>
+      <div class="reveal">
+        <div class="eyebrow" data-i="n_eyebrow"></div>
+        <h2 class="display" data-i="n_title"></h2>
+        <div class="steps">
+          <div class="step"><i>01</i><div><b data-i="n1"></b><span data-i="n1s"></span></div></div>
+          <div class="step"><i>02</i><div><b data-i="n2"></b><span data-i="n2s"></span></div></div>
+          <div class="step"><i>03</i><div><b data-i="n3"></b><span data-i="n3s"></span></div></div>
+        </div>
+        <a class="btn ghost" id="demoLink" target="_blank" rel="noopener" data-i="n_demo"></a>
+      </div>
+    </div>
+    <div class="demo reveal">
+      <div class="phone"><div class="screen">
+        <div class="top"><div><small data-i="ph_small"></small><h5 data-i="ph_title"></h5></div></div>
+        <div class="body">
+          <div class="lbl"><span data-i="ph_lbl"></span> <span class="heart-beat">♥</span></div>
+          <div class="love">
+            <div><b id="lvY">0</b><span data-i="u_y"></span></div><div><b id="lvD">0</b><span data-i="u_d"></span></div>
+            <div><b id="lvH">0</b><span data-i="u_h"></span></div><div><b id="lvM">0</b><span data-i="u_m"></span></div>
+          </div>
+          <div class="lbl" id="lvTotal"></div>
+          <div class="chips"><div data-i="ph_photos"></div><div data-i="ph_msgs"></div><div data-i="ph_loc"></div><div data-i="ph_vid"></div></div>
+        </div>
+      </div></div>
+      <div>
+        <div class="eyebrow" data-i="d_eyebrow"></div>
+        <h3 class="display" data-i="d_title"></h3>
+        <p data-i="d_sub"></p>
+        <div class="field"><label for="loveDate" data-i="d_label"></label><input type="date" id="loveDate"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ COLLECTIONS ═════ -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap"><div class="cols">
+    <a class="col reveal" href="shop.html"><img src="img/womens.jpg" alt="" loading="lazy"><div><div class="eyebrow" style="color:#ddd" data-i="w_e"></div><h3 class="display" data-i="w_t"></h3><p data-i="w_p"></p><span class="link-arrow" data-i="w_b"></span></div></a>
+    <a class="col reveal" href="shop.html"><img src="img/mens.jpg" alt="" loading="lazy"><div><div class="eyebrow" style="color:#ddd" data-i="m_e"></div><h3 class="display" data-i="m_t"></h3><p data-i="m_p"></p><span class="link-arrow" data-i="m_b"></span></div></a>
+  </div></div>
+</section>
+
+<!-- ═════ STORY ═════ -->
+<section class="sec story" id="story">
+  <div class="wrap">
+    <div class="story-top reveal">
+      <div><div class="eyebrow" data-i="st_e"></div><h2 class="display" data-i="st_t"></h2></div>
+      <p><span class="serif" data-i="st_lead"></span><span data-i="st_p"></span></p>
+    </div>
+    <div class="chapters reveal">
+      <div class="chap"><small data-i="c2"></small><h4 data-i="c2t"></h4><p data-i="c2p"></p>
+        <div class="pillars"><span data-i="pl1"></span><span data-i="pl2"></span><span data-i="pl3"></span><span data-i="pl4"></span><span data-i="pl5"></span></div></div>
+      <div class="chap"><small data-i="c3"></small><h4 data-i="c3t"></h4><p data-i="c3p"></p></div>
+      <div class="chap"><small data-i="c5"></small><h4 data-i="c5t"></h4><p data-i="c5p"></p></div>
+    </div>
+    <div class="memory reveal">
+      <div><b>⏳</b><h5 data-i="mm1"></h5><p data-i="mm1p"></p></div>
+      <div><b>📍</b><h5 data-i="mm2"></h5><p data-i="mm2p"></p></div>
+      <div><b>🤍</b><h5 data-i="mm3"></h5><p data-i="mm3p"></p></div>
+    </div>
+    <div class="quote reveal"><q data-i="q"></q><cite data-i="q_c"></cite></div>
+  </div>
+</section>
+
+<!-- ═════ REVIEWS ═════ -->
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow" data-i="r_e"></div><h2 class="display" data-i="r_t"></h2></div>
+      <div class="score"><b>4.9</b><span><span style="color:var(--strong);letter-spacing:3px">★★★★★</span><br><span data-i="s_reviews"></span></span></div>
+    </div>
+    <div class="revs">
+      <article class="rev reveal"><div class="st">★★★★★</div><p data-i="rv1"></p><footer>Nour El-Din M.<small data-i="rv1c"></small></footer></article>
+      <article class="rev reveal"><div class="st">★★★★★</div><p data-i="rv2"></p><footer>Yasmine K.<small data-i="rv2c"></small></footer></article>
+      <article class="rev reveal"><div class="st">★★★★★</div><p data-i="rv3"></p><footer>Karim H.<small data-i="rv3c"></small></footer></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ HELP ═════ -->
+<section class="sec" id="help" style="padding-top:0">
+  <div class="wrap help-grid">
+    <div class="reveal">
+      <div class="eyebrow" data-i="h_e"></div>
+      <h2 class="display" style="font-size:clamp(42px,5.5vw,84px);margin:12px 0 18px" data-i="h_t"></h2>
+      <p style="color:var(--soft);max-width:360px;margin-bottom:24px" data-i="h_p"></p>
+      <a class="btn ghost" id="helpMail"></a>
+    </div>
+    <div class="acc reveal">
+      <details open><summary data-i="a1"></summary><div class="in">
+        <table class="ship"><thead><tr><th data-i="sh_r"></th><th data-i="sh_f"></th><th data-i="sh_t"></th></tr></thead><tbody id="shipRows"></tbody></table>
+        <p style="margin-top:14px" data-i="a1p"></p>
+      </div></details>
+      <details><summary data-i="a2"></summary><div class="in"><ul data-i="a2p"></ul></div></details>
+      <details><summary data-i="a3"></summary><div class="in"><p data-i="a3p"></p></div></details>
+      <details><summary data-i="a4"></summary><div class="in"><ul data-i="a4p"></ul></div></details>
+      <details><summary data-i="a5"></summary><div class="in"><p data-i="a5p"></p></div></details>
+    </div>
+  </div>
+</section>
+</main>
+<script src="assets/fada.js"></script>
+<script>
+(() => {
+const F = FADA, { $, $$, esc, t, nm, fmt, pic } = F;
+let P = null, G = null, OTHER = null;          // featured product, its stage option group, the other option group
+const S = { idx: 0, sel: {}, paused: false };
+const L = { focus: null, sel: {} };
+
+FADA.page({
+  t: {
+en:{
+  personalize:'Personalize', cats_e:'Explore collections', cats_t:'Shop by category', best_e:'Most adored pieces', best_t:'Best sellers', view_all:'View all',
+  look_go:'Personalize the look', n_items:'{n} pieces', n_item:'1 piece',
+  mq:['Complimentary shipping on all orders above 2,000 EGP','Invisible Smart NFC inside every gift box · Touch the box with your phone to relive memories','14-day free returns · 1-year craftsmanship warranty','Complimentary royal gift packaging with every piece'],
+  nav_shop:'Shop', nav_look:'Build the Look', nav_nfc:'NFC Tech', nav_story:'Our Story', nav_help:'Help', lang:'العربية',
+  s_eyebrow:'Necklaces · 925 Sterling Silver', p_name:'All Roads Lead to You', s_reviews:'12 verified reviews',
+  s_lead_t:'Your story, pinned in sterling silver.', s_lead:'Each pendant is engraved with a detailed map of your place, a tiny red heart marking the exact point, and its GPS coordinates.',
+  tag_925:'925 Silver', tag_nfc:'📡 Smart NFC box', tag_made:'Made to order',
+  o_pendant:'Pendant shape', o_chain:'Chain', o_hint:'Please choose one shape from each type before adding to cart.', add:'Add to cart',
+  perk1:'Free shipping over 2,000 EGP', perk2:'Luxury Fada gift box with built-in NFC', perk3:'14-day free returns',
+  t1:'Complimentary Shipping', t1s:'On domestic orders over 2,000 EGP', t2:'100% 925 Sterling Silver', t2s:'Officially hallmarked authenticity', t3:'14-Day Free Returns', t3s:'Hassle-free exchange policy', t4:'1-Year Warranty', t4s:'Free polish & repair guarantee',
+  l_eyebrow:'Try the look', l_title:'Build the Look.', l_sub:'Three pendant shapes. Three chains. Pick a piece from the lineup to see it up close, then pair it.',
+  l_cap:'The Lineup', l_cap_s:'Tap any piece to focus on it.', l_back:'The Lineup', l_your:'Your look:', l_add:'Add the look',
+  k_pendant:'Pendant', k_chain:'Chain', pair_chain:'Pair with a chain', pair_pendant:'Pair with a pendant', total:'Total', included:'Included', included_v:'NFC box · polishing cloth · certificate',
+  n_cap:'Tap · Unlock · Relive', n_eyebrow:'Smart NFC memory keepsake', n_title:'Tap the box.<br>Relive the moment.',
+  n1:'We engrave your place', n1s:'A detailed map, a tiny red heart on the exact point, and its GPS coordinates.', n2:'It arrives in the Fada box', n2s:'Smart NFC is invisibly embedded inside the packaging of our luxury gift box.', n3:'One tap opens your page', n3s:'Your photos, videos and messages, plus a live love counter. No app needed.', n_demo:'Live memory demo ↗',
+  ph_small:'Our story', ph_title:'All roads lead to you', ph_lbl:'Together for', u_y:'Years', u_d:'Days', u_h:'Hours', u_m:'Minutes', ph_total:'{n} seconds of us', ph_photos:'📸 Photos', ph_msgs:'💌 Messages', ph_loc:'📍 Our place', ph_vid:'🎬 Videos',
+  d_eyebrow:'Try it', d_title:'A love counter,<br>second by second.', d_sub:'Every Fada box opens a private page made for you. Put in the day your story started and watch the counter that will live inside your box.', d_label:'The day it all started',
+  w_e:'Elegance Redefined', w_t:'Women’s Atelier', w_p:'Intricate lotus flowers, royal cartouches, and delicate filigree designed for the modern Egyptian goddess.', w_b:'Shop women’s',
+  m_e:'Strength & Heritage', m_t:'Men’s Forge', m_p:'Heavy-gauge signet rings, textured warrior cuffs, and bold oxidized chains forged for distinction.', m_b:'Shop men’s',
+  st_e:'About Fada', st_t:'Memories you can wear.', st_lead:'At Fada, we believe the most valuable thing in life is the people we love.', st_p:'That’s why we don’t simply create silver jewelry. We create pieces that become part of a relationship, a memory, or a story worth keeping. Because some connections deserve more than a message, and some memories deserve to live on.',
+  c2:'Chapter II', c2t:'It was harder than we imagined.', c2p:'Finding the right silver. Finding craftsmen who understand your vision. Creating one piece, then another. If this piece is going to live with someone for years, we have to make it like it’s meant to. Nothing should feel accidental.',
+  pl1:'✎ The Design', pl2:'⚒ Craftsmanship', pl3:'✨ Personalization', pl4:'🎁 The Packaging', pl5:'💎 The Arrival',
+  c3:'Chapter III · The Manifesto', c3t:'We believe in one thing.', c3p:'Silver lasts a lifetime. So we put inside it the things you wish could last forever. We don’t see our pieces as just products. We see them as memories you can wear.',
+  c5:'Chapter V', c5t:'We’re just getting started.', c5p:'Our dream has always been bigger than creating another silver brand in Egypt. From Egypt, to the world — so that wherever a piece of Fada goes, it carries our love for silver, and our love for people.',
+  mm1:'Years later', mm1p:'A piece you find years later and remember who gave it to you.', mm2:'A touch of place', mm2p:'A piece you touch and remember a place.', mm3:'A cherished soul', mm3p:'A piece you wear and remember someone.',
+  q:'That’s what Crafted For You means to us. Not simply made for you. Made to tell your story.', q_c:'Fada — turning feelings into something that lasts',
+  r_e:'Real reviews', r_t:'Loved by thousands.',
+  rv1:'“The Nefertiti Crown ring is hands down the most stunning piece of silver jewelry I have ever owned. The oxidation and weight are perfection.”', rv1c:'Cairo · Verified buyer',
+  rv2:'“Packaging is luxurious, shipping arrived within 48 hours to Alexandria, and the Ankh pendant feels like a museum heirloom.”', rv2c:'Alexandria · Verified buyer',
+  rv3:'“As a man looking for authentic silver cuffs that don’t look generic, Fada’s Warrior Cuff and Pharaoh signet ring exceeded every expectation.”', rv3c:'Giza · Verified buyer',
+  h_e:'Help', h_t:'Good to know.', h_p:'Questions about an order, shipping or an exchange? Our customer service team answers on our social pages or by email.',
+  a1:'Shipping & delivery', sh_r:'Region', sh_f:'Fee', sh_t:'Delivery', days:'business days',
+  a1p:'Free shipping on orders above 2,000 EGP. Delivery is attempted up to 3 times; if all attempts fail, the order is automatically canceled. Please make sure your address and phone number are correct.',
+  a2:'Exchange & returns', a2p:'<li>Exchange or return eligible items within 14 days of receiving your order, unused, with all original tags, packaging and the invoice.</li><li>Special or customized orders and earrings can’t be exchanged or returned. Sale items: exchange only.</li><li>Defective or damaged item? Tell us the same day with a photo and Fada covers the shipping.</li><li>Change of mind: the customer pays the shipping.</li><li>Cash on delivery refunds go out via InstaPay within 7 business days; online payments within 14 business days.</li>',
+  a3:'Craftsmanship & material', a3p:'Each Fada piece is hand-crafted from 925 sterling silver using traditional Egyptian silversmithing techniques, finished with a protective anti-tarnish coating and polished by hand before it leaves our workshop.',
+  a4:'Jewelry care', a4p:'<li>Store it in the provided pouch or box when not wearing it.</li><li>Avoid perfume, lotions and chlorinated water.</li><li>Clean gently with a soft, dry cloth after each wear.</li><li>With proper care, your 925 sterling silver piece will last a lifetime.</li>',
+  a5:'Payment', a5p:'Cash on delivery, InstaPay and e-wallets.',
+  f_p:'Handcrafted 925 sterling silver from Egypt. Fada — turning feelings into something that lasts.', pay_cod:'CASH ON DELIVERY', pay_wallet:'E-WALLET', f_shop:'Shop', f_help:'Help', f_follow:'Follow us', f_contact:'Contact us',
+  copy:'© 2026 FADA Sterling Silver Jewelry. Handcrafted in Egypt.',
+  cart:'Your bag', subtotal:'Subtotal', ship_calc:'Shipping is calculated at checkout by governorate.', checkout:'Checkout', empty_t:'Your bag is empty', empty_p:'Pick a pendant and a chain to begin.', shop_now:'Shop the necklace', remove:'Remove',
+  free_left:'You’re {n} EGP away from free shipping', free_ok:'You’ve unlocked free shipping ✦', added:'Added to your bag',
+  co_t:'Checkout', co_s:'We’ll confirm your order and your engraving details with you before we start crafting.', f_name:'Full name', f_phone:'Mobile number', f_gov:'Governorate', f_choose:'Choose…', f_addr:'Address (street, building, floor, apartment)',
+  f_place:'The place to engrave (Google Maps link or exact address)', f_note:'Notes (optional)', f_pay:'Payment', pay1:'Cash on delivery', pay2:'InstaPay / e-wallet',
+  shipping:'Shipping', free:'Free', place:'Send order', err_req:'Please fill in your name, mobile number, governorate, address and the place to engrave.', err_phone:'Please enter a valid Egyptian mobile number.',
+  done_t:'Almost done!', done_p_mail:'Your order is ready in an email to Fada. Just press send in your mail app. If it didn’t open, copy the order and send it to us on Instagram or by email.', done_p_wa:'Your order is ready in WhatsApp. Just press send.',
+  copy_btn:'Copy order', copied:'Order copied', ig_btn:'Send on Instagram', mail_btn:'Open email again', close:'Close',
+  msg_head:'New order — FADA website', msg_items:'Items', msg_pend:'Pendant', msg_chain:'Chain',
+},
+ar:{
+  personalize:'خصّصها', cats_e:'استكشف التشكيلات', cats_t:'تسوق حسب القسم', best_e:'القطع الأكثر حبًا', best_t:'الأكثر طلبًا', view_all:'عرض الكل',
+  look_go:'خصّص القطعة', n_items:'{n} قطعة', n_item:'قطعة واحدة',
+  mq:['توصيل مجاني للطلبات أعلى من 2000 جنيه','تقنية NFC ذكية مدمجة خفية داخل علبة الهدايا · المس العلبة بهاتفك لتفتح موقع ذكرياتكم','استبدال واسترجاع مجاني خلال 14 يوم · ضمان صناعة سنة','تغليف فاخر ملكي مجاني مع كل قطعة'],
+  nav_shop:'المتجر', nav_look:'كوّن قطعتك', nav_nfc:'تقنية NFC', nav_story:'حكايتنا', nav_help:'مساعدة', lang:'English',
+  s_eyebrow:'سلاسل · فضة إسترليني 925', p_name:'كل الطرق تؤدي إليك', s_reviews:'12 تقييم موثّق',
+  s_lead_t:'قصتك، مُثبّتة في قطعة من الفضة الإسترلينية.', s_lead:'كل سلسلة عليها نقش لخريطة دقيقة للمكان اللي اخترته، مع قلب أحمر صغير على النقطة بالظبط، وإحداثيات الـ GPS.',
+  tag_925:'فضة 925', tag_nfc:'📡 علبة NFC ذكية', tag_made:'تصنيع حسب الطلب',
+  o_pendant:'شكل الدلاية', o_chain:'شكل السلسلة', o_hint:'يرجى اختيار شكل من كل نوع قبل الإضافة إلى السلة.', add:'أضف للسلة',
+  perk1:'شحن مجاني للطلبات فوق 2000 جنيه', perk2:'علبة فضة الفاخرة بشريحة NFC مدمجة', perk3:'استرجاع مجاني خلال 14 يوم',
+  t1:'شحن مجاني', t1s:'للطلبات داخل مصر فوق 2000 جنيه', t2:'فضة إسترليني 925 أصلية 100%', t2s:'مدموغة رسمياً', t3:'استرجاع مجاني 14 يوم', t3s:'سياسة استبدال سهلة', t4:'ضمان سنة', t4s:'تلميع وتصليح مجاني',
+  l_eyebrow:'جرّب الإطلالة', l_title:'كوّن قطعتك.', l_sub:'تلات أشكال للدلاية وتلات أنواع سلاسل. اختار قطعة من الصف عشان تشوفها عن قرب، وبعدين اختار اللي يناسبها.',
+  l_cap:'التشكيلة', l_cap_s:'دوس على أي قطعة عشان تشوفها.', l_back:'التشكيلة', l_your:'اختيارك:', l_add:'أضف القطعة',
+  k_pendant:'الدلاية', k_chain:'السلسلة', pair_chain:'اختار السلسلة', pair_pendant:'اختار الدلاية', total:'الإجمالي', included:'مع القطعة', included_v:'علبة NFC · قماشة تلميع · شهادة',
+  n_cap:'المس · افتح · افتكر', n_eyebrow:'هدية ذكرى بتقنية NFC', n_title:'المس العلبة.<br>وافتكر اللحظة.',
+  n1:'بننقش مكانك', n1s:'خريطة دقيقة، وقلب أحمر صغير على النقطة بالظبط، وإحداثيات الـ GPS.', n2:'بتوصلك في علبة فضة', n2s:'تقنية NFC الذكية مدمجة خفية بالكامل داخل تغليف علبة الهدايا الفاخرة.', n3:'لمسة واحدة تفتح صفحتك', n3s:'صورك وفيديوهاتك ورسايلك، وعدّاد حب شغال لحظة بلحظة. من غير أي تطبيق.', n_demo:'شاهد نموذج حي ↗',
+  ph_small:'حكايتنا', ph_title:'كل الطرق تؤدي إليك', ph_lbl:'مع بعض بقالنا', u_y:'سنة', u_d:'يوم', u_h:'ساعة', u_m:'دقيقة', ph_total:'{n} ثانية مع بعض', ph_photos:'📸 صور', ph_msgs:'💌 رسايل', ph_loc:'📍 مكاننا', ph_vid:'🎬 فيديوهات',
+  d_eyebrow:'جرّبها', d_title:'عدّاد حب،<br>ثانية بثانية.', d_sub:'كل علبة من فضة بتفتح صفحة خاصة معمولة ليك. اكتب اليوم اللي بدأت فيه حكايتكم وشوف العدّاد اللي هيعيش جوه علبتك.', d_label:'اليوم اللي بدأ فيه كل حاجة',
+  w_e:'أناقة بمعنى جديد', w_t:'تشكيلة السيدات', w_p:'زهور لوتس دقيقة، وخراطيش ملكية، وتخريم رقيق مصمم للإلهة المصرية العصرية.', w_b:'تسوقي الآن',
+  m_e:'قوة وأصالة', m_t:'تشكيلة الرجال', m_p:'خواتم ختم تقيلة، وأساور محارب منقوشة، وسلاسل جريئة مؤكسدة مصنوعة للتميّز.', m_b:'تسوق الآن',
+  st_e:'عن فضة', st_t:'ذكريات تلبسها.', st_lead:'في فضة، بنؤمن إن أغلى حاجة في الحياة هما الناس اللي بنحبهم.', st_p:'وعشان كده إحنا مش بنعمل مجوهرات فضة وبس. إحنا بنعمل قطع بتبقى جزء من علاقة، أو ذكرى، أو حكاية تستاهل تتحفظ. لأن في علاقات تستاهل أكتر من رسالة، وذكريات تستاهل تعيش.',
+  c2:'الفصل الثاني', c2t:'وكان الموضوع أصعب مما تخيلنا.', c2p:'تختار خامة صح. تدور على صنايعي يفهم فكرتك. تجرب قطعة ورا قطعة. لو القطعة دي هتعيش سنين مع شخص… يبقى لازم نعملها كأنها هتعيش معاه سنين. كل تفصيلة لازم يكون ليها معنى.',
+  pl1:'✎ التصميم', pl2:'⚒ التصنيع', pl3:'✨ التخصيص', pl4:'🎁 التغليف', pl5:'💎 لحظة الاستلام',
+  c3:'الفصل الثالث · الفلسفة', c3t:'إحنا بنؤمن بحاجة واحدة.', c3p:'الفضة عمرها طويل… وإحنا بنحط جواها الحاجات اللي نفسك تعيش للأبد. مش عايزين القطعة تبقى مجرد Product… عايزينها تبقى Memory.',
+  c5:'الفصل الخامس', c5t:'ولسه بنبدأ.', c5p:'حلمنا من البداية إن فضة ما تبقاش مجرد براند فضة من مصر. من مصر… للعالم. عشان كل قطعة فضة في أي مكان تفضل شايلة حبنا للفضة… وحبنا للناس.',
+  mm1:'بعد 10 سنين', mm1p:'قطعة تشوفها بعد 10 سنين فتفتكر مين جابها لك.', mm2:'لمسة مكان', mm2p:'قطعة تلمسها فتفتكر مكان.', mm3:'حضور شخص', mm3p:'قطعة تلبسها وتفتكر شخص.',
+  q:'ومن هنا جه معنى Crafted For You… مش بس «مصنوعة لك»… لكن مصنوعة عشان تحكيك.', q_c:'فضة — بنحوّل المشاعر لحاجة تعيش',
+  r_e:'آراء حقيقية', r_t:'بيحبها الآلاف.',
+  rv1:'«خاتم تاج نفرتيتي أجمل قطعة فضة امتلكتها في حياتي. الأكسدة والوزن مثاليين.»', rv1c:'القاهرة · مشتري موثّق',
+  rv2:'«التغليف فخم، والشحن وصل إسكندرية في 48 ساعة، ودلاية مفتاح الحياة كأنها قطعة من متحف.»', rv2c:'الإسكندرية · مشترية موثّقة',
+  rv3:'«كراجل بدور على أساور فضة أصلية مش شبه أي حاجة، سوار المحارب وخاتم الفرعون من فضة فاقوا كل توقعاتي.»', rv3c:'الجيزة · مشتري موثّق',
+  h_e:'مساعدة', h_t:'حاجات مهم تعرفها.', h_p:'عندك سؤال عن طلب أو الشحن أو الاستبدال؟ خدمة العملاء بترد على صفحاتنا أو على الإيميل.',
+  a1:'الشحن والتوصيل', sh_r:'المنطقة', sh_f:'الشحن', sh_t:'مدة التوصيل', days:'أيام عمل',
+  a1p:'الشحن مجاني للطلبات فوق 2000 جنيه. المندوب بيحاول يوصل الطلب 3 مرات، ولو كلها فشلت الطلب بيتلغي تلقائي. اتأكد إن العنوان ورقم الموبايل صح.',
+  a2:'الاستبدال والاسترجاع', a2p:'<li>تقدر تستبدل أو ترجع القطع المسموح بيها خلال 14 يوم من الاستلام، بحالتها الأصلية بالتاجات والتغليف والفاتورة.</li><li>الطلبات الخاصة والمخصصة والحلقان مش بتستبدل ولا بترجع. قطع العروض: استبدال بس.</li><li>القطعة فيها عيب أو وصلت تالفة؟ بلغنا نفس يوم الاستلام بصورة، وفضة بتتحمل الشحن.</li><li>لو غيرت رأيك: العميل بيتحمل الشحن.</li><li>فلوس طلبات الدفع عند الاستلام بترجع على إنستاباي خلال 7 أيام عمل، والدفع الأونلاين خلال 14 يوم عمل.</li>',
+  a3:'الصناعة والخامة', a3p:'كل قطعة من فضة بتتصاغ يدوياً من الفضة الإسترليني عيار 925 بتقنيات الصياغة المصرية المتوارثة، وبتتغطى بطبقة حماية ضد فقدان اللمعان، وبتتلمع يدوياً قبل ما تخرج من الورشة.',
+  a4:'العناية بالمجوهرات', a4p:'<li>احفظها في العلبة أو الكيس لما متكونش لابسها.</li><li>بعّدها عن البرفان والكريمات والمية اللي فيها كلور.</li><li>امسحها برفق بقماشة ناعمة ونضيفة بعد كل لبسة.</li><li>مع العناية الصح، قطعتك الفضة 925 هتعيش معاك العمر كله.</li>',
+  a5:'طرق الدفع', a5p:'الدفع عند الاستلام، أو إنستاباي، أو المحافظ الإلكترونية.',
+  f_p:'فضة إسترليني 925 مصنوعة يدوياً في مصر. فضة — بنحوّل المشاعر لحاجة تعيش.', pay_cod:'الدفع عند الاستلام', pay_wallet:'محفظة إلكترونية', f_shop:'المتجر', f_help:'مساعدة', f_follow:'تابعنا', f_contact:'تواصل معانا',
+  copy:'© 2026 فضة للمجوهرات الفضية. صناعة يدوية في مصر.',
+  cart:'سلتك', subtotal:'المجموع', ship_calc:'الشحن بيتحسب في الخطوة الجاية حسب المحافظة.', checkout:'إتمام الطلب', empty_t:'السلة فاضية', empty_p:'اختار دلاية وسلسلة عشان تبدأ.', shop_now:'تسوق السلسلة', remove:'إزالة',
+  free_left:'فاضلك {n} جنيه وتاخد الشحن مجاني', free_ok:'الشحن بقى مجاني ✦', added:'اتضافت للسلة',
+  co_t:'إتمام الطلب', co_s:'هنأكد معاك الطلب وتفاصيل النقش قبل ما نبدأ نصنع القطعة.', f_name:'الاسم بالكامل', f_phone:'رقم الموبايل', f_gov:'المحافظة', f_choose:'اختار…', f_addr:'العنوان (الشارع، العمارة، الدور، الشقة)',
+  f_place:'المكان اللي هيتنقش (لينك جوجل ماب أو العنوان بالظبط)', f_note:'ملاحظات (اختياري)', f_pay:'طريقة الدفع', pay1:'الدفع عند الاستلام', pay2:'إنستاباي / محفظة',
+  shipping:'الشحن', free:'مجاني', place:'ابعت الطلب', err_req:'من فضلك اكتب الاسم، ورقم الموبايل، والمحافظة، والعنوان، والمكان اللي هيتنقش.', err_phone:'من فضلك اكتب رقم موبايل مصري صحيح.',
+  done_t:'خلاص تقريباً!', done_p_mail:'طلبك جاهز في إيميل لفضة، دوس إرسال من برنامج الإيميل. لو ما فتحش، انسخ الطلب وابعتهولنا على إنستجرام أو الإيميل.', done_p_wa:'طلبك جاهز على واتساب، دوس إرسال بس.',
+  copy_btn:'انسخ الطلب', copied:'اتنسخ الطلب', ig_btn:'ابعت على إنستجرام', mail_btn:'افتح الإيميل تاني', close:'إغلاق',
+  msg_head:'طلب جديد — موقع فضة', msg_items:'المنتجات', msg_pend:'الدلاية', msg_chain:'السلسلة',
+}},
+  init() {
+    const D = F.D;
+    P = F.product(F.settings().featured) || F.visible()[0];
+    if (!P) { $('#stage').style.display = 'none'; $('#look').style.display = 'none'; return; }
+    G = P.options?.find(o => o.id === P.stageOption) || P.options?.[0];
+    OTHER = P.options?.find(o => o !== G);
+    if (!G || !G.values.some(v => v.img)) { $('#stage').style.display = 'none'; $('#look').style.display = 'none'; G = null; }
+    if (G) {
+      S.sel[G.id] = G.values[0].id;
+      L.sel[G.id] = G.values[0].id; if (OTHER) L.sel[OTHER.id] = OTHER.values[0].id;
+      $('#sStage').insertAdjacentHTML('afterbegin', G.values.map((v, k) => `<div class="orb" data-k="${k}"><div class="float"><img alt=""></div></div>`).join(''));
+      $$('#sStage .orb').forEach((o, k) => o.addEventListener('click', () => { if (!o.classList.contains('p0')) go(k, true); }));
+      $('#prev').onclick = () => go(S.idx - 1, true);
+      $('#next').onclick = () => go(S.idx + 1, true);
+      $('#prog').addEventListener('animationend', () => { if (!S.paused) go(S.idx + 1); });
+      const st = $('#stage');
+      st.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = st.getBoundingClientRect();
+        $('#sStage').style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); $('#sStage').style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+      let sx = null; $('#sStage').addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+      $('#sStage').addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { const fwd = F.lang === 'ar' ? dx > 0 : dx < 0; go(S.idx + (fwd ? 1 : -1), true); } sx = null; });
+      $('#fBack').onclick = () => { $('#lookBox').classList.remove('focused'); L.focus = null; };
+    }
+    const ld = $('#loveDate');
+    ld.value = localStorage.getItem('fada_love') || '2023-02-14'; ld.max = new Date().toISOString().slice(0, 10);
+    ld.onchange = () => { localStorage.setItem('fada_love', ld.value); tickLove(); };
+    setInterval(tickLove, 1000);
+  },
+  render() {
+    const D = F.D, set = F.settings();
+    if (G) { renderStage(); renderLook(); }
+    $('#demoLink').href = set.liveDemo || '#';
+    $('#helpMail').href = 'mailto:' + set.email; $('#helpMail').textContent = set.email;
+    $('#shipRows').innerHTML = D.regions.map(r => `<tr><td>${esc(nm(r))}<small>${r.gov.map(g => F.lang === 'ar' ? g[1] : g[0]).join(' · ')}</small></td><td>${fmt(r.fee)}</td><td>${r.days} ${t('days')}</td></tr>`).join('');
+    const vis = F.visible();
+    $('#cats').innerHTML = D.categories.map(c => { const n = vis.filter(p => p.category === c.id).length;
+      return `<a class="cat" href="shop.html?c=${encodeURIComponent(c.id)}"><img src="${esc(c.image || 'img/necklace-candles.jpg')}" alt="" loading="lazy"><div><b>${esc(nm(c))}</b><small>${esc((n === 1 ? t('n_item') : t('n_items').replace('{n}', F.num(n))))}</small></div></a>`; }).join('');
+    const best = vis.filter(p => (p.badges || []).includes('bestseller'));
+    $('#best').innerHTML = (best.length ? best : vis).slice(0, 8).map(F.cardHTML).join('');
+    F.bindCards($('#best'));
+    tickLove();
+  },
+});
+
+/* stage */
+function renderStage() {
+  const n = G.values.length, v = G.values[S.idx];
+  $$('#sStage .orb').forEach((o, k) => { const pos = (k - S.idx + n) % n; o.className = 'orb p' + Math.min(pos, 2) + (pos > 2 ? ' leave' : ''); $('img', o).src = pic(G.values[k]); });
+  $('#sEyebrow').textContent = `${nm(F.category(P.category))} · ${t('tag_925')}`;
+  $('#sName').textContent = nm(P.name); $('#sShape').textContent = nm(v);
+  $('#sPrice').textContent = fmt(F.unitPrice(P, S.sel));
+  $('#sCompare').textContent = P.compare > P.price ? fmt(P.compare) : '';
+  $('#sOff').textContent = P.compare > P.price ? `-${Math.round((1 - P.price / P.compare) * 100)}%` : ''; $('#sOff').style.display = P.compare > P.price ? '' : 'none';
+  $('#sRating').textContent = P.rating ? `${P.rating} · ${t('s_reviews')}` : '';
+  $('#sNum').textContent = $('#cNow').textContent = String(S.idx + 1).padStart(2, '0'); $('#cAll').textContent = String(n).padStart(2, '0');
+  $('#thumbs').innerHTML = G.values.map((x, i) => `<button class="thumb ${i === S.idx ? 'on' : ''}" aria-label="${esc(x.en)}"><img src="${esc(pic(x))}" alt=""></button>`).join('');
+  $$('.thumb').forEach((b, i) => b.onclick = () => go(i, true));
+  $('#sOpts').innerHTML = (P.options || []).map(g => `<div class="opt-h"><b>${esc(nm(g))}</b><span>${esc(nm(g.values.find(x => x.id === S.sel[g.id])) || '—')}</span></div>
+    <div class="opts">${g.values.map(x => `<button class="opt ${S.sel[g.id] === x.id ? 'on' : ''}" data-g="${esc(g.id)}" data-v="${esc(x.id)}">${x.shape ? ICO[x.shape] || '' : ''}${esc(nm(x))}</button>`).join('')}</div>`).join('');
+  $$('#sOpts .opt').forEach(b => b.onclick = () => { if (b.dataset.g === G.id) go(G.values.findIndex(x => x.id === b.dataset.v), true); else { S.sel[b.dataset.g] = b.dataset.v; renderStage(); } });
+  $('#sGo').href = F.productUrl(P, S.sel);
+  $('#sGo').innerHTML = `${esc(t('personalize'))} · ${fmt(F.unitPrice(P, S.sel))}`;
+  const prog = $('#prog'); prog.classList.remove('run'); void prog.offsetWidth; if (!S.paused) prog.classList.add('run');
+}
+function go(i, user) { const n = G.values.length; S.idx = (i + n) % n; S.sel[G.id] = G.values[S.idx].id; if (user) S.paused = true; renderStage(); }
+const ICO = {
+  drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/></svg>',
+  rect: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="3" width="12" height="18" rx="1.5"/></svg>',
+  circle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/></svg>',
+};
+
+/* build the look */
+function renderLook() {
+  const items = [];
+  const a = G.values, b = OTHER ? OTHER.values.filter(v => v.img) : [];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) items.push({ g: G, v: a[i] }); if (b[i]) items.push({ g: OTHER, v: b[i] }); }
+  $('#lineup').innerHTML = items.map((it, i) => `<button class="fig" data-i="${i}"><div class="im"><img class="${it.v.chain ? 'chain' : 'pendant'}" src="${esc(pic(it.v))}" alt="" loading="lazy"></div><div class="lbl"><b>${String(i + 1).padStart(2, '0')}</b>${esc(nm(it.v))}</div></button>`).join('');
+  $$('#lineup .fig').forEach(btn => btn.onclick = () => { const it = items[+btn.dataset.i]; L.focus = it; L.sel[it.g.id] = it.v.id; renderLook(); $('#lookBox').classList.add('focused'); });
+  $('#lookSel').textContent = (P.options || []).map(g => nm(g.values.find(x => x.id === L.sel[g.id]))).join(' + ');
+  $('#lookAdd').href = F.productUrl(P, L.sel);
+  $('#lookAdd').innerHTML = `${esc(t('look_go'))} · ${fmt(F.unitPrice(P, L.sel))}`;
+  if (L.focus) {
+    const f = L.focus, other = f.g === G ? OTHER : G;
+    const img = $('#fImg'); img.src = pic(f.v); img.className = f.v.chain ? 'chain' : 'pendant';
+    $('#fKind').textContent = nm(f.g); $('#lkName').textContent = nm(f.v);
+    $('#fList').innerHTML = (other ? `<h4>${esc(nm(other))}</h4>` + other.values.map(o => `<button class="f-item ${o.id === L.sel[other.id] ? 'on' : ''}" data-id="${esc(o.id)}"><span class="ph"><img class="${o.chain ? 'chain' : 'pendant'}" src="${esc(pic(o))}" alt=""></span><span><b>${esc(nm(o))}</b><small>${esc(nm(other))}</small></span></button>`).join('') : '') +
+      `<div class="f-sum"><div class="row"><span>${esc(t('included'))}</span><span style="color:var(--mute);text-align:end">${esc(t('included_v'))}</span></div><div class="row"><b>${esc(t('total'))}</b><b>${fmt(F.unitPrice(P, L.sel))}</b></div></div>`;
+    $$('#fList .f-item').forEach(b => b.onclick = () => { L.sel[other.id] = b.dataset.id; renderLook(); });
+  }
+}
+
+/* love counter */
+function tickLove() {
+  const ld = $('#loveDate'); const start = new Date(ld.value + 'T00:00:00'); if (isNaN(start)) return;
+  let s = Math.max(0, Math.floor((Date.now() - start) / 1000)); const total = s;
+  const y = Math.floor(s / 31557600); s -= y * 31557600; const d = Math.floor(s / 86400); s -= d * 86400; const h = Math.floor(s / 3600); s -= h * 3600;
+  $('#lvY').textContent = F.num(y); $('#lvD').textContent = F.num(d); $('#lvH').textContent = F.num(h); $('#lvM').textContent = F.num(Math.floor(s / 60));
+  $('#lvTotal').textContent = t('ph_total').replace('{n}', F.num(total));
+}
+})();
+</script>
+</body>
+</html>

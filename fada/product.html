@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FADA</title>
+<meta name="description" content="FADA: handcrafted 925 sterling silver from Egypt, personalized with your place, your words and your memories. Smart NFC memory gift box inside. Free shipping over 2,000 EGP · 14-day returns.">
+<meta name="theme-color" content="#f6f5f2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FADA — Crafted For You">
+<meta property="og:description" content="925 sterling silver, made to tell your story. Smart NFC memory gift box inside.">
+<meta property="og:image" content="img/poster-location.jpg">
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement,l=localStorage.getItem('fada_lang')||'en',t=localStorage.getItem('fada_theme')||'light';d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f6f5f2':'#0a0a0b';})();</script>
+<link rel="stylesheet" href="assets/fada.css">
+</head>
+<body>
+<main class="wrap" id="main">
+  <div class="page-head" style="padding-bottom:14px"><div class="crumbs" id="crumbs"></div></div>
+  <div class="loading" id="loading"><span class="spin"></span></div>
+  <div class="pd" id="pd" hidden>
+    <div class="pd-stage">
+      <div class="pd-tabs" id="tabs"></div>
+      <div class="pd-view" id="view">
+        <div id="shots"></div>
+        <div class="preview-wrap" id="pv">
+          <div class="pv-hint" id="pvHint"></div>
+          <svg id="pvSvg" viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg" aria-label="Engraving preview"></svg>
+          <div class="pv-tools" id="pvTools"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button></div>
+          <div class="pv-credit" id="pvCredit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
+        </div>
+      </div>
+      <div class="pd-thumbs" id="thumbs"></div>
+    </div>
+    <div class="pd-info">
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 class="display" id="name"></h1>
+      <div class="price"><b id="price"></b><s id="compare"></s><em id="off"></em></div>
+      <div class="stars" id="stars"></div>
+      <p class="short" id="short"></p>
+      <div id="opts"></div>
+      <div class="eng" id="eng" hidden></div>
+      <p class="hint" id="hint" style="color:var(--err);font-size:12.5px;min-height:18px"></p>
+      <div class="qty-row" id="buyRow">
+        <div class="qty"><button id="qMinus" aria-label="-">−</button><output id="qVal">1</output><button id="qPlus" aria-label="+">+</button></div>
+        <button class="btn" id="addBtn"></button>
+      </div>
+      <ul class="s-perks" id="perks"></ul>
+      <div class="acc">
+        <details open><summary data-i="d_desc"></summary><div class="in"><p class="pd-desc" id="desc"></p></div></details>
+        <details><summary data-i="d_craft"></summary><div class="in"><p data-i="d_craft_p"></p></div></details>
+        <details><summary data-i="d_ship"></summary><div class="in"><p id="shipTxt"></p></div></details>
+        <details><summary data-i="d_care"></summary><div class="in"><ul data-i="d_care_p" style="padding-inline-start:18px;display:grid;gap:6px"></ul></div></details>
+      </div>
+    </div>
+  </div>
+  <section id="relSec" hidden style="padding:clamp(40px,6vw,90px) 0">
+    <div class="sec-head"><div><div class="eyebrow" data-i="rel_e"></div><h2 class="display" data-i="rel_t"></h2></div></div>
+    <div class="rail" id="rel"></div>
+  </section>
+</main>
+<div class="sticky-buy" id="sticky"><div><b id="stName"></b><br><small id="stPrice" style="color:var(--mute)"></small></div><button class="btn" id="stBtn"></button></div>
+<script src="assets/fada.js"></script>
+<script>
+(() => {
+const F = FADA, { $, $$, esc, t, nm, fmt, pic } = F;
+const url = new URL(location.href);
+let P = null, G = null, VIEW = 'photos', shot = 0, qty = 1;
+const sel = {};
+/* engraving state */
+const E = { type: null, lat: 30.04442, lng: 31.23571, zoom: 16, label: '', link: '', set: false, text: '', font: 0 };
+const FONTS = [
+  { id: 'Script', css: "'Aref Ruqaa', serif", w: 700 },
+  { id: 'Classic', css: "'Cormorant Garamond', serif", w: 500, italic: true },
+  { id: 'Bold', css: "'Anton', 'Cairo', sans-serif", w: 400 },
+  { id: 'Modern', css: "'Cairo', sans-serif", w: 700 },
+];
+
+FADA.page({
+  t: {
+    en: {
+      tab_photos: 'Photos', tab_preview: 'Your engraving', rel_e: 'You may also like', rel_t: 'More to love', not_found: 'This piece isn’t available anymore.', back_shop: 'Back to the shop',
+      add: 'Add to cart', soldout_btn: 'Sold out', reviews: '{n} verified reviews', made: '✦ Hand-crafted · made to order', nfc_inc: '📡 Smart NFC memory packaging included',
+      perk1: 'Free shipping over {n}', perk2: 'Luxury Fada gift box', perk3: '14-day free returns',
+      d_desc: 'The story', d_craft: 'Craftsmanship & material', d_ship: 'Shipping & delivery', d_care: 'Jewelry care',
+      d_craft_p: 'Each Fada piece is hand-crafted from 925 sterling silver using traditional Egyptian silversmithing techniques, finished with a protective anti-tarnish coating and polished by hand before it leaves our workshop.',
+      d_care_p: '<li>Store it in the provided pouch or box when not wearing it.</li><li>Avoid perfume, lotions and chlorinated water.</li><li>Clean gently with a soft, dry cloth after each wear.</li>',
+      ship_txt: 'We deliver across Egypt: {list}. Free shipping on orders above {n}. Made-to-order pieces are crafted first, then shipped.',
+      choose_hint: 'Please choose {x} before adding to cart.',
+      eng_map_t: 'Your place', eng_map_s: 'Search for the place, paste a Google Maps link, or use your current location. The map, a red heart and the GPS coordinates are engraved on your pendant.',
+      eng_ph: 'Place name or Google Maps link', eng_search: 'Search', eng_here: '📍 Use my location', eng_none: 'No places found. Try another name or paste a Google Maps link.',
+      eng_short: 'Got your link ✓ We’ll engrave this exact place. To see the preview, search the place name too.', eng_geo_err: 'Couldn’t get your location. Allow location access or search instead.',
+      eng_req: 'Please choose your place for the engraving.', eng_drag: 'Drag the map to set the exact spot', eng_set: 'Your place', eng_sample: 'Sample preview: choose your own place',
+      eng_text_t: 'Your words', eng_text_s: 'Type what you want engraved and pick a style. You’ll see it on the piece right away.', eng_text_req: 'Please write the words to engrave.',
+      eng_font: 'Style', see_preview: 'See preview',
+    },
+    ar: {
+      tab_photos: 'الصور', tab_preview: 'شكل النقش', rel_e: 'ممكن يعجبك كمان', rel_t: 'قطع تانية', not_found: 'القطعة دي مش متاحة دلوقتي.', back_shop: 'ارجع للمتجر',
+      add: 'أضف للسلة', soldout_btn: 'خلصت', reviews: '{n} تقييم موثّق', made: '✦ صناعة يدوية · حسب الطلب', nfc_inc: '📡 تشمل علبة الهدية الذكية بتقنية NFC',
+      perk1: 'شحن مجاني فوق {n}', perk2: 'علبة فضة الفاخرة', perk3: 'استرجاع مجاني خلال 14 يوم',
+      d_desc: 'الحكاية', d_craft: 'الصناعة والخامة', d_ship: 'الشحن والتوصيل', d_care: 'العناية بالقطعة',
+      d_craft_p: 'كل قطعة من فضة بتتصاغ يدوياً من الفضة الإسترليني عيار 925 بتقنيات الصياغة المصرية المتوارثة، وبتتغطى بطبقة حماية ضد فقدان اللمعان، وبتتلمع يدوياً قبل ما تخرج من الورشة.',
+      d_care_p: '<li>احفظها في العلبة أو الكيس لما متكونش لابسها.</li><li>بعّدها عن البرفان والكريمات والمية اللي فيها كلور.</li><li>امسحها برفق بقماشة ناعمة ونضيفة بعد كل لبسة.</li>',
+      ship_txt: 'بنوصل لكل مصر: {list}. الشحن مجاني للطلبات فوق {n}. القطع اللي بتتعمل حسب الطلب بتتصنع الأول وبعدين بتتشحن.',
+      choose_hint: 'من فضلك اختار {x} قبل ما تضيف للسلة.',
+      eng_map_t: 'مكانكم', eng_map_s: 'ابحث عن المكان، أو الزق لينك جوجل ماب، أو استخدم مكانك الحالي. الخريطة والقلب الأحمر وإحداثيات الـ GPS هيتنقشوا على الدلاية.',
+      eng_ph: 'اسم المكان أو لينك جوجل ماب', eng_search: 'بحث', eng_here: '📍 استخدم مكاني', eng_none: 'ملقيناش أماكن. جرّب اسم تاني أو الزق لينك جوجل ماب.',
+      eng_short: 'اللينك وصل ✓ هننقش المكان ده بالظبط. عشان تشوف المعاينة، ابحث باسم المكان كمان.', eng_geo_err: 'مقدرناش نجيب مكانك. اسمح بالوصول للموقع أو ابحث بالاسم.',
+      eng_req: 'من فضلك اختار المكان اللي هيتنقش.', eng_drag: 'اسحب الخريطة عشان تظبط النقطة بالظبط', eng_set: 'مكانكم', eng_sample: 'معاينة تجريبية: اختار مكانكم',
+      eng_text_t: 'كلامك', eng_text_s: 'اكتب اللي عايزه يتنقش واختار الشكل، وهتشوفه على القطعة على طول.', eng_text_req: 'من فضلك اكتب الكلام اللي هيتنقش.',
+      eng_font: 'الشكل', see_preview: 'شوف المعاينة',
+    },
+  },
+  init() {
+    P = F.product(url.searchParams.get('id'));
+    $('#loading').hidden = true;
+    if (!P || P.status === 'hidden') {
+      $('#main').innerHTML = `<div class="loading"><div style="text-align:center"><p data-i="not_found"></p><br><a class="btn ghost" href="shop.html" data-i="back_shop"></a></div></div>`; return;
+    }
+    $('#pd').hidden = false;
+    G = P.options?.find(o => o.id === P.stageOption);
+    (P.options || []).forEach(g => { const want = url.searchParams.get(g.id); sel[g.id] = g.values.some(v => v.id === want) ? want : (g === G ? g.values[0].id : null); });
+    if (P.engrave) {
+      E.type = P.engrave.type;
+      const saved = F.STORE.get('fada_engr_' + P.id, null);
+      if (saved) Object.assign(E, saved);
+    }
+    $('#qMinus').onclick = () => { qty = Math.max(1, qty - 1); drawBuy(); };
+    $('#qPlus').onclick = () => { qty = Math.min(9, qty + 1); drawBuy(); };
+    $('#addBtn').onclick = $('#stBtn').onclick = add;
+    $('#zIn').onclick = () => { E.zoom = Math.min(19, E.zoom + 1); drawPreview(); };
+    $('#zOut').onclick = () => { E.zoom = Math.max(12, E.zoom - 1); drawPreview(); };
+    bindDrag();
+    if (E.type) VIEW = 'photos';
+    new IntersectionObserver(es => { const s = $('#sticky'); const off = !es[0].isIntersecting && P.status !== 'soldout'; s.classList.toggle('show', off); document.body.classList.toggle('has-sticky', off); }).observe($('#buyRow'));
+  },
+  render() {
+    if (!P || P.status === 'hidden') return;
+    const set = F.settings();
+    document.title = nm(P.name) + ' — FADA';
+    $('#crumbs').innerHTML = `<a href="index.html">${esc(t('nav_home'))}</a><span>/</span><a href="shop.html">${esc(t('nav_shop'))}</a><span>/</span><a href="shop.html?c=${encodeURIComponent(P.category)}">${esc(nm(F.category(P.category)))}</a>`;
+    $('#eyebrow').textContent = `${nm(F.category(P.category))} · 925 Sterling Silver`;
+    $('#name').textContent = nm(P.name);
+    $('#compare').textContent = P.compare > P.price ? fmt(P.compare) : '';
+    $('#off').textContent = P.compare > P.price ? `-${Math.round((1 - P.price / P.compare) * 100)}%` : ''; $('#off').style.display = P.compare > P.price ? '' : 'none';
+    $('#stars').innerHTML = P.rating ? `<span>★★★★★</span> ${P.rating} · ${esc(t('reviews').replace('{n}', F.num(P.reviews || 0)))}` : '';
+    $('#short').textContent = nm(P.short);
+    $('#desc').textContent = nm(P.desc);
+    $('#perks').innerHTML = [P.madeToOrder ? t('made') : '', P.nfc ? t('nfc_inc') : '', set.freeShippingOver ? t('perk1').replace('{n}', fmt(set.freeShippingOver)) : '', t('perk2'), t('perk3')].filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('');
+    $('#shipTxt').textContent = t('ship_txt').replace('{list}', F.D.regions.map(r => `${nm(r)} ${fmt(r.fee)}`).join(' · ')).replace('{n}', fmt(set.freeShippingOver || 0));
+    $('#stName').textContent = nm(P.name);
+    drawOpts(); drawShots(); drawEng(); drawBuy(); drawPreview();
+    const rel = F.visible().filter(p => p.id !== P.id).sort((a, b) => (b.category === P.category) - (a.category === P.category)).slice(0, 8);
+    $('#relSec').hidden = !rel.length; $('#rel').innerHTML = rel.map(F.cardHTML).join(''); F.bindCards($('#rel'));
+  },
+});
+
+/* options */
+const ICO = {
+  drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/></svg>',
+  rect: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="3" width="12" height="18" rx="1.5"/></svg>',
+  circle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/></svg>',
+};
+function drawOpts() {
+  $('#opts').innerHTML = (P.options || []).map(g => {
+    const cur = g.values.find(v => v.id === sel[g.id]);
+    return `<div class="opt-h"><b>${esc(nm(g))}</b><span>${esc(cur ? nm(cur) : '—')}</span></div>
+    <div class="opts" data-g="${esc(g.id)}">${g.values.map(v => `<button class="opt ${sel[g.id] === v.id ? 'on' : ''}" data-v="${esc(v.id)}" ${v.soldout ? 'disabled' : ''}>${v.shape && ICO[v.shape] ? ICO[v.shape] : (v.img && !v.shape ? `<img class="opt-img" src="${esc(v.img)}" alt="">` : '')}${esc(nm(v))}${v.price ? `<span class="opt-delta">+${F.num(v.price)}</span>` : ''}</button>`).join('')}</div>`;
+  }).join('');
+  $$('#opts .opts').forEach(box => $$('.opt', box).forEach(b => b.onclick = () => {
+    sel[box.dataset.g] = b.dataset.v; $('#hint').textContent = '';
+    const g = P.options.find(o => o.id === box.dataset.g);
+    const v = g.values.find(x => x.id === b.dataset.v);
+    drawOpts(); drawBuy();
+    if (g === G) { shot = 0; drawShots(); drawPreview(); }
+    else if (v.img) { const i = shotList().findIndex(s => s.src === pic(v)); if (i >= 0) { shot = i; if (VIEW !== 'photos') setView('photos'); drawShots(); } }
+    const u = new URL(location.href); u.searchParams.set(g.id, v.id); history.replaceState(null, '', u);
+  }));
+}
+/* photos */
+function shotList() {
+  const L = [];
+  const push = (src, cut, chain) => { if (src && !L.some(x => x.src === src)) L.push({ src, cut, chain }); };
+  if (G) { const v = G.values.find(x => x.id === sel[G.id]) || G.values[0]; if (v.img || v.light) push(pic(v), true, !!v.chain); if (v.photo) push(v.photo, false); }
+  (P.options || []).filter(g => g !== G).forEach(g => { const v = g.values.find(x => x.id === sel[g.id]); if (v && (v.img || v.light)) push(pic(v), true, !!v.chain); });
+  (P.images || []).forEach(im => push(pic(im), !!im.cut, false));
+  return L;
+}
+function drawShots() {
+  const L = shotList(); shot = Math.min(shot, L.length - 1);
+  $('#tabs').innerHTML = E.type ? `<button class="chip ${VIEW === 'photos' ? 'on' : ''}" data-view="photos">${esc(t('tab_photos'))}</button><button class="chip ${VIEW === 'preview' ? 'on' : ''}" data-view="preview">✦ ${esc(t('tab_preview'))}</button>` : '';
+  $$('#tabs .chip').forEach(b => b.onclick = () => setView(b.dataset.view));
+  $('#shots').innerHTML = L.map((s, i) => `<img class="shot ${s.cut ? 'cut' : 'cover'} ${s.chain ? 'chain' : ''} ${i === shot && VIEW === 'photos' ? 'on' : ''}" src="${esc(s.src)}" alt="">`).join('');
+  $('#thumbs').innerHTML = L.map((s, i) => `<button class="${i === shot && VIEW === 'photos' ? 'on' : ''}" data-i="${i}"><img class="${s.cut ? 'cut' : ''}" src="${esc(s.src)}" alt=""></button>`).join('');
+  $$('#thumbs button').forEach(b => b.onclick = () => { shot = +b.dataset.i; setView('photos'); });
+  $('#pv').classList.toggle('on', VIEW === 'preview');
+}
+function setView(v) { VIEW = v; drawShots(); if (v === 'preview') drawPreview(); }
+
+/* engraving form */
+function drawEng() {
+  const box = $('#eng');
+  if (!E.type) { box.hidden = true; return; }
+  box.hidden = false;
+  if (E.type === 'map') {
+    box.innerHTML = `<h3><span>✦ ${esc(t('eng_map_t'))}</span><button class="link-arrow" id="seePv" style="font-size:12px;letter-spacing:0;text-transform:none">${esc(t('see_preview'))}</button></h3>
+      <p class="note">${esc(t('eng_map_s'))}</p>
+      <div class="row"><div class="field"><input id="eq" placeholder="${esc(t('eng_ph'))}" value="${esc(E.link || '')}"></div><button class="mini" id="eGo">${esc(t('eng_search'))}</button></div>
+      <button class="mini" id="eHere" style="margin-top:8px;height:40px">${esc(t('eng_here'))}</button>
+      <div class="results" id="eRes"></div>
+      <div class="picked" id="ePicked"></div>
+      <p class="err-line" id="eErr"></p>`;
+    $('#eGo').onclick = search;
+    $('#eq').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); search(); } });
+    $('#eHere').onclick = here;
+    $('#seePv').onclick = () => setView('preview');
+    drawPicked();
+  } else if (E.type === 'text') {
+    const max = P.engrave.max || 20;
+    box.innerHTML = `<h3><span>✦ ${esc(t('eng_text_t'))}</span><button class="link-arrow" id="seePv" style="font-size:12px;letter-spacing:0;text-transform:none">${esc(t('see_preview'))}</button></h3>
+      <p class="note">${esc(t('eng_text_s'))}</p>
+      <div class="field"><input id="eText" maxlength="${max}" value="${esc(E.text)}" placeholder="${esc(nm(P.engrave.placeholder) || '')}"><div class="counter-txt" id="eCount"></div></div>
+      <div class="fonts">${FONTS.map((f, i) => `<button class="${E.font === i ? 'on' : ''}" data-f="${i}" style="font-family:${f.css};font-weight:${f.w};${f.italic ? 'font-style:italic' : ''}">${esc(f.id)}</button>`).join('')}</div>
+      <p class="err-line" id="eErr"></p>`;
+    const upd = () => { E.text = $('#eText').value; $('#eCount').textContent = `${E.text.length}/${max}`; save(); drawPreview(); };
+    $('#eText').addEventListener('input', () => { upd(); if (VIEW !== 'preview') setView('preview'); }); upd();
+    $$('#eng .fonts button').forEach(b => b.onclick = () => { E.font = +b.dataset.f; drawEng(); drawPreview(); setView('preview'); save(); });
+    $('#seePv').onclick = () => setView('preview');
+  }
+}
+function drawPicked() {
+  const el = $('#ePicked'); if (!el) return;
+  el.innerHTML = E.set ? `<span class="dot"></span><span><b>${esc(E.label || t('eng_set'))}</b><span class="eng-sum" dir="ltr">${E.lat != null ? dms(E.lat, E.lng) : ''}${E.link ? ' · link ✓' : ''}</span></span>` : '';
+}
+const save = () => F.STORE.set('fada_engr_' + P.id, E);
+function parseCoords(s) {
+  const pats = [/@(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/, /!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/, /[?&](?:q|query|ll|center|destination|daddr)=(-?\d{1,2}\.\d+)(?:,|%2C)\s*(-?\d{1,3}\.\d+)/i, /^\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/];
+  for (const re of pats) { const m = s.match(re); if (m) { const lat = +m[1], lng = +m[2]; if (Math.abs(lat) <= 90 && Math.abs(lng) <= 180) return { lat, lng }; } }
+  return null;
+}
+async function search() {
+  const q = $('#eq').value.trim(); $('#eErr').textContent = ''; $('#eRes').innerHTML = '';
+  if (!q) return;
+  const c = parseCoords(q);
+  if (c) { pick(c.lat, c.lng, '', /^https?:/i.test(q) ? q : ''); return; }
+  if (/^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google|www\.google\.[a-z.]+\/maps)/i.test(q)) {
+    E.link = q; E.set = true; E.label = E.label || ''; save(); drawPicked(); $('#eErr').style.color = 'var(--mute)'; $('#eErr').textContent = t('eng_short'); return;
+  }
+  $('#eGo').innerHTML = '<span class="spin" style="width:14px;height:14px"></span>';
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=${F.lang}&q=${encodeURIComponent(q)}`);
+    const list = await r.json();
+    if (!list.length) { $('#eErr').style.color = ''; $('#eErr').textContent = t('eng_none'); }
+    $('#eRes').innerHTML = list.map((x, i) => `<button data-i="${i}">${esc(x.name || x.display_name.split(',')[0])}<small>${esc(x.display_name)}</small></button>`).join('');
+    $$('#eRes button').forEach(b => b.onclick = () => { const x = list[+b.dataset.i]; pick(+x.lat, +x.lon, x.name || x.display_name.split(',')[0], ''); $('#eRes').innerHTML = ''; });
+  } catch (_) { $('#eErr').textContent = t('eng_none'); }
+  $('#eGo').textContent = t('eng_search');
+}
+function here() {
+  $('#eErr').textContent = '';
+  if (!navigator.geolocation) { $('#eErr').textContent = t('eng_geo_err'); return; }
+  navigator.geolocation.getCurrentPosition(p => pick(p.coords.latitude, p.coords.longitude, '', ''), () => { $('#eErr').textContent = t('eng_geo_err'); }, { enableHighAccuracy: true, timeout: 10000 });
+}
+function pick(lat, lng, label, link) {
+  Object.assign(E, { lat, lng, label, link, set: true, zoom: 16 }); save();
+  $('#eErr').textContent = ''; $('#hint').textContent = '';
+  drawPicked(); setView('preview');
+}
+
+/* engraving preview (SVG) */
+const SHAPES = {
+  drop: { outer: '<path d="M150 362C104 300 34 246 34 160A116 116 0 1 1 266 160C266 246 196 300 150 362Z"/>', inner: '<circle cx="150" cy="160" r="86"/>', c: [150, 160], arc: 'M 52 160 A 98 98 0 0 1 248 160', top: 30, coordY: 280 },
+  circle: { outer: '<circle cx="150" cy="190" r="136"/>', inner: '<circle cx="150" cy="190" r="104"/>', c: [150, 190], arc: 'M 32 190 A 118 118 0 0 1 268 190', arcB: 'M 28 190 A 122 122 0 0 0 272 190', top: 54 },
+  rect: { outer: '<rect x="56" y="34" width="188" height="316" rx="12"/>', inner: '<rect x="72" y="88" width="156" height="214" rx="4"/>', c: [150, 195], line: 68, top: 34, coordY: 330 },
+};
+const shapeFor = () => { const v = G && G.values.find(x => x.id === sel[G.id]); return (v && v.shape) || P.engrave?.shape || 'circle'; };
+const world = (lat, lng, z) => { const s = 256 * 2 ** z, r = lat * Math.PI / 180; return [(lng + 180) / 360 * s, (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * s]; };
+const unworld = (x, y, z) => { const s = 256 * 2 ** z; const lng = x / s * 360 - 180; const n = Math.PI - 2 * Math.PI * y / s; return [180 / Math.PI * Math.atan(.5 * (Math.exp(n) - Math.exp(-n))), lng]; };
+function dms(lat, lng) {
+  const f = (v, p, n) => { const a = Math.abs(v), d = Math.floor(a), m = Math.floor((a - d) * 60), s = Math.round(((a - d) * 60 - m) * 60); return `${d}°${String(m).padStart(2, '0')}'${String(s).padStart(2, '0')}"${v >= 0 ? p : n}`; };
+  return `${f(lat, 'N', 'S')} ${f(lng, 'E', 'W')}`;
+}
+function drawPreview() {
+  if (!E.type || !P) return;
+  const svg = $('#pvSvg');
+  $('#pvTools').style.display = E.type === 'map' ? '' : 'none';
+  $('#pvCredit').style.display = E.type === 'map' ? '' : 'none';
+  $('#pvHint').textContent = E.type === 'map' ? (E.set && E.lat != null ? t('eng_drag') : t('eng_sample')) : '';
+  const defs = `<defs>
+    <linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfb"/><stop offset=".45" stop-color="#d5d6d8"/><stop offset=".7" stop-color="#f1f1f2"/><stop offset="1" stop-color="#b9babd"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8f9095"/></linearGradient>
+    <filter id="eng" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="2.3" intercept="-1.25"/><feFuncG type="linear" slope="2.3" intercept="-1.25"/><feFuncB type="linear" slope="2.3" intercept="-1.25"/></feComponentTransfer></filter>
+  </defs>`;
+  if (E.type === 'map') {
+    const sh = SHAPES[shapeFor()] || SHAPES.circle;
+    const [cx, cy] = sh.c, z = E.zoom;
+    const [X, Y] = world(E.lat, E.lng, z);
+    const x0 = X - cx, y0 = Y - cy, tiles = [];
+    for (let tx = Math.floor(x0 / 256); tx <= Math.floor((x0 + 300) / 256); tx++)
+      for (let ty = Math.floor(y0 / 256); ty <= Math.floor((y0 + 380) / 256); ty++) {
+        const n = 2 ** z, wx = ((tx % n) + n) % n;
+        tiles.push(`<image href="https://tile.openstreetmap.org/${z}/${wx}/${ty}.png" x="${(tx * 256 - x0).toFixed(1)}" y="${(ty * 256 - y0).toFixed(1)}" width="256.6" height="256.6" preserveAspectRatio="none"/>`);
+      }
+    const phrase = esc(P.engrave.phrase || '');
+    const coord = esc(dms(E.lat, E.lng));
+    let text = '';
+    if (sh.arc) text += `<path id="arcT" d="${sh.arc}" fill="none"/><text font-family="'Aref Ruqaa', 'Cairo', serif" font-weight="700" font-size="21" fill="#3d3e42"><textPath href="#arcT" startOffset="50%" text-anchor="middle">${phrase}</textPath></text>`;
+    if (sh.line) text += `<text x="150" y="${sh.line}" text-anchor="middle" font-family="'Aref Ruqaa', 'Cairo', serif" font-weight="700" font-size="20" fill="#3d3e42">${phrase}</text>`;
+    if (sh.arcB) text += `<path id="arcB" d="${sh.arcB}" fill="none"/><text font-family="Inter, sans-serif" font-size="9.5" letter-spacing=".6" fill="#55565b"><textPath href="#arcB" startOffset="50%" text-anchor="middle">${coord}</textPath></text>`;
+    else text += `<text x="150" y="${sh.coordY}" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing=".6" fill="#55565b">${coord}</text>`;
+    svg.innerHTML = defs + `
+      <clipPath id="clipIn">${sh.inner}</clipPath>
+      <circle cx="150" cy="${sh.top - 12}" r="11" fill="none" stroke="url(#rim)" stroke-width="5"/>
+      <g fill="url(#sv)" stroke="#9c9da2" stroke-width="2">${sh.outer}</g>
+      <g clip-path="url(#clipIn)"><g filter="url(#eng)" style="mix-blend-mode:multiply" opacity=".78">${tiles.join('')}</g></g>
+      <g fill="none" stroke="#7e7f84" stroke-width="1.6">${sh.inner}</g>
+      ${text}
+      <path d="M${cx} ${cy + 9}c-9-7-15-11-15-17a7 7 0 0 1 15-3 7 7 0 0 1 15 3c0 6-6 10-15 17z" fill="#d0142c" stroke="#7b0d1a" stroke-width=".8"/>`;
+  } else if (E.type === 'text') {
+    const f = FONTS[E.font] || FONTS[0];
+    const shape = P.engrave.shape || 'bar';
+    const txt = esc(E.text || nm(P.engrave.placeholder) || 'Your words');
+    const len = Math.max(4, (E.text || 'Your words').length);
+    const outer = shape === 'disc' ? '<circle cx="150" cy="200" r="118"/>' : shape === 'heart' ? '<path d="M150 330C70 270 40 220 40 170a58 58 0 0 1 110-26 58 58 0 0 1 110 26c0 50-30 100-110 160z"/>' : '<rect x="20" y="160" width="260" height="70" rx="35"/>';
+    const fs = shape === 'bar' ? Math.min(40, 420 / len) : Math.min(44, 300 / len);
+    const ty = shape === 'bar' ? 208 : shape === 'heart' ? 215 : 212;
+    svg.innerHTML = defs + `<circle cx="150" cy="${shape === 'bar' ? 140 : shape === 'heart' ? 118 : 70}" r="11" fill="none" stroke="url(#rim)" stroke-width="5"/>
+      <g fill="url(#sv)" stroke="#9c9da2" stroke-width="2">${outer}</g>
+      <text x="150" y="${ty}" text-anchor="middle" font-family="${f.css.replace(/"/g, "'")}" font-weight="${f.w}" ${f.italic ? 'font-style="italic"' : ''} font-size="${fs}" fill="#3a3b40" style="paint-order:stroke" stroke="#ffffff" stroke-width=".6">${txt}</text>`;
+  }
+}
+function bindDrag() {
+  const svg = $('#pvSvg'); let last = null;
+  svg.addEventListener('pointerdown', e => { if (E.type !== 'map') return; last = [e.clientX, e.clientY]; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener('pointermove', e => {
+    if (!last) return;
+    const k = 300 / svg.getBoundingClientRect().width;
+    const [X, Y] = world(E.lat, E.lng, E.zoom);
+    const [lat, lng] = unworld(X - (e.clientX - last[0]) * k, Y - (e.clientY - last[1]) * k, E.zoom);
+    E.lat = lat; E.lng = lng; last = [e.clientX, e.clientY]; drawPreview();
+  });
+  const end = () => { if (!last) return; last = null; if (E.set) { E.label = E.label; save(); drawPicked(); } };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+}
+
+/* buy */
+function drawBuy() {
+  const u = F.unitPrice(P, sel);
+  $('#price').textContent = fmt(u);
+  $('#qVal').textContent = qty;
+  const out = P.status === 'soldout';
+  $('#addBtn').disabled = $('#stBtn').disabled = out;
+  $('#addBtn').innerHTML = out ? esc(t('soldout_btn')) : `${esc(t('add'))} · ${fmt(u * qty)}`;
+  $('#stBtn').innerHTML = out ? esc(t('soldout_btn')) : esc(t('add'));
+  $('#stPrice').textContent = fmt(u);
+}
+function add() {
+  const missing = (P.options || []).find(g => !sel[g.id]);
+  if (missing) {
+    $('#hint').textContent = t('choose_hint').replace('{x}', nm(missing));
+    const box = $(`#opts .opts[data-g="${missing.id}"]`); box.classList.remove('need'); void box.offsetWidth; box.classList.add('need');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+  }
+  let engr = null;
+  if (E.type === 'map') {
+    if (!E.set && P.engrave.required) { $('#hint').textContent = t('eng_req'); $('#eng').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#eq')?.focus(); return; }
+    if (E.set) engr = { type: 'map', lat: E.lat != null ? +E.lat.toFixed(6) : null, lng: E.lng != null ? +E.lng.toFixed(6) : null, zoom: E.zoom, label: E.label, link: E.link };
+  } else if (E.type === 'text') {
+    if (!E.text.trim() && P.engrave.required) { $('#hint').textContent = t('eng_text_req'); $('#eng').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#eText')?.focus(); return; }
+    if (E.text.trim()) engr = { type: 'text', text: E.text.trim(), font: (FONTS[E.font] || FONTS[0]).id };
+  }
+  F.addToCart(P.id, { ...sel }, engr, qty);
+  qty = 1; drawBuy();
+}
+})();
+</script>
+</body>
+</html>
