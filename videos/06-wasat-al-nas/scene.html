@@ -116,6 +116,13 @@ svg.stage{position:absolute;inset:0}
     <g id="uns"></g>
   </g>
 
+  <!-- الدنيا بتضيق عليه في أول الفيديو -->
+  <g id="tight">
+    <rect id="wallL" x="-1080" y="0" width="1080" height="1920" fill="#05070F"/>
+    <rect id="wallR" x="1080" y="0" width="1080" height="1920" fill="#05070F"/>
+    <line id="edgeL" y1="0" y2="1920" stroke="#E8C26A" stroke-width="3" opacity=".7"/>
+    <line id="edgeR" y1="0" y2="1920" stroke="#E8C26A" stroke-width="3" opacity=".7"/>
+  </g>
   <!-- كارت "فنقول له: في ربنا" + الدايرة اللي بتقفل -->
   <circle id="iris" cx="540" cy="1150" r="0" fill="#03060F"/>
   <g id="card1">
@@ -147,7 +154,7 @@ svg.stage{position:absolute;inset:0}
 <script>
 /* الكلام كلمة كلمة: [بداية, نهاية, [[كلمة, وقت, مميزة]]] */
 const CAPS=[
- [0.00,2.85,[['بيدعي',0.05],['عليك',0.75],['عشان',1.0],['تقول',1.1],['يا',1.4,1],['رب',1.4,1]]],
+ [0.00,2.85,[['بيضيّق',0.05,1],['عليك',0.75],['عشان',1.0],['تقول',1.1],['يا',1.4,1],['رب',1.4,1]]],
  [2.90,4.70,[['الواحد',2.9],['ممكن',3.25],['يبقى',3.5],['وسط',3.75],['٥٠',4.0,1],['واحد',4.5]]],
  [4.75,9.30,[['بس',4.75],['حاسس',5.75],['إنه',6.0],['لوحده',6.25,1]]],
  [11.00,12.20,[['وربنا',11.0],['رحيم',12.0,1]]],
@@ -270,6 +277,13 @@ function render(t){
   const look=duaM*1-hugM*.6+kf(t,[[0,0],[11,0],[11.6,.6],[19.6,.6]]);
   drawHero(pose,look,1.3);
 
+  /* بيضيّق عليك: حيطتين بيقفلوا عليه، ومع "يا رب" بيتفتحوا */
+  const close=Math.max(0,kf(t,[[0,0],[1.25,1],[1.45,1],[2.1,0]]));
+  const gap=lerp(540,175,close)+Math.sin(t*30)*3*close*seg(t,.6,1.25);
+  $('wallL').setAttribute('x',540-gap-1080);$('wallR').setAttribute('x',540+gap);
+  $('edgeL').setAttribute('x1',540-gap);$('edgeL').setAttribute('x2',540-gap);
+  $('edgeR').setAttribute('x1',540+gap);$('edgeR').setAttribute('x2',540+gap);
+  $('tight').setAttribute('opacity',close>0.001?1:0);
   /* يا رب */
   const yr=kf(t,[[0,0],[1.35,0],[1.8,1],[2.7,1],[3.1,0]]);
   $('yaRabb').setAttribute('opacity',yr);$('yaRabb').setAttribute('transform',`translate(0 ${(1-yr)*30})`);
