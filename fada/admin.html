@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>لوحة تحكم فضة</title>
+<meta name="theme-color" content="#f6f5f2">
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fada.css">
+<style>
+body{font-family:'Cairo',sans-serif;background:var(--bg);padding-bottom:110px}
+.a-wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.a-top{position:sticky;top:0;z-index:30;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.a-top .a-wrap{display:flex;align-items:center;gap:12px;height:60px}
+.a-top .brand img{height:30px}
+.a-top small{color:var(--mute);font-size:12px}
+.a-top .end{margin-inline-start:auto;display:flex;gap:6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{height:42px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line2);font-weight:700;font-size:14px;white-space:nowrap}
+.tab.on{background:var(--ink);color:var(--on-ink);box-shadow:none}
+.panel{background:var(--bg2);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);padding:18px;margin-bottom:14px}
+.panel h2{font-size:18px;font-weight:800;margin-bottom:4px}
+.panel > p.s{color:var(--mute);font-size:13px;margin-bottom:12px}
+.a-field{display:grid;gap:6px;margin-top:12px}
+.a-field label{font-size:13px;font-weight:700;color:var(--soft)}
+.a-field input,.a-field select,.a-field textarea{width:100%;min-height:46px;border-radius:12px;border:0;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);padding:10px 12px;font:inherit;font-size:15px}
+.a-field textarea{min-height:110px;resize:vertical;line-height:1.6}
+.a-field input:focus,.a-field select:focus,.a-field textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.a-field small{color:var(--mute);font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px}
+@media (max-width:600px){.two,.three{grid-template-columns:1fr}}
+.ltr{direction:ltr;text-align:left}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);background:var(--bg2);cursor:pointer;text-align:start;width:100%}
+.item:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.item .th{width:64px;height:64px;border-radius:12px;background:var(--panel);overflow:hidden}
+.item .th img{width:100%;height:100%;object-fit:cover}
+.item b{display:block;font-size:15px}
+.item small{color:var(--mute);font-size:12.5px}
+.pill{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--panel);white-space:nowrap}
+.pill.ok{background:#e3f4e8;color:#17652f}.pill.off{background:#eee;color:#666}.pill.out{background:#fde6e6;color:#9b1c1c}
+html:not([data-theme=light]) .pill.ok{background:#173a23;color:#8fe0a8}html:not([data-theme=light]) .pill.out{background:#3d1717;color:#ffb3b3}html:not([data-theme=light]) .pill.off{background:#2a2a2a;color:#aaa}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn.sm{height:40px;padding:0 16px;font-size:13px}
+.btn.danger{background:#b42318;color:#fff}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.imgs .im{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.imgs .im img{width:100%;height:100%;object-fit:cover}
+.imgs .im.cut img{object-fit:contain;padding:6px}
+.imgs .im .ctl{position:absolute;inset:auto 4px 4px 4px;display:flex;gap:4px;justify-content:space-between}
+.imgs .im .ctl button{width:26px;height:26px;border-radius:8px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;display:grid;place-items:center}
+.imgs .im .n{position:absolute;top:4px;inset-inline-start:4px;font-size:11px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:0 6px}
+.add-tile{aspect-ratio:1;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line2);display:grid;place-items:center;text-align:center;font-size:12.5px;color:var(--mute);cursor:pointer}
+.add-tile:hover{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.grp{border-radius:16px;box-shadow:inset 0 0 0 1px var(--line2);padding:12px;margin-top:12px}
+.grp-h{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.val{display:grid;grid-template-columns:52px 1fr 1fr 90px 110px 34px;gap:6px;align-items:center;margin-top:8px}
+.val input,.val select{min-height:40px;border-radius:10px;border:0;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);padding:6px 8px;font:inherit;font-size:13.5px;width:100%}
+.val .vim{width:52px;height:52px;border-radius:10px;background:var(--panel);overflow:hidden;cursor:pointer;display:grid;place-items:center;font-size:11px;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.val .vim img{width:100%;height:100%;object-fit:contain}
+.x{width:34px;height:34px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line2);font-size:14px}
+.x:hover{background:#b42318;color:#fff;box-shadow:none}
+@media (max-width:700px){.val{grid-template-columns:52px 1fr 1fr 34px}.val .vprice,.val .vshape{grid-column:2/4}}
+.checks{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.checks label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--ink)}
+.savebar{position:fixed;bottom:0;inset-inline:0;z-index:60;background:var(--ink);color:var(--on-ink);transform:translateY(110%);transition:transform .35s var(--ease)}
+.savebar.show{transform:none}
+.savebar .a-wrap{display:flex;gap:10px;align-items:center;min-height:68px;padding-bottom:env(safe-area-inset-bottom)}
+.savebar span{flex:1;font-size:14px;font-weight:600}
+.savebar .btn{background:var(--on-ink);color:var(--ink);height:44px}
+.savebar .btn.ghost{background:transparent;color:var(--on-ink);box-shadow:inset 0 0 0 1px rgba(127,127,127,.5)}
+.editor{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;transform:translateY(100%);transition:transform .4s var(--ease)}
+.editor.open{transform:none}
+.editor .head{position:sticky;top:0;z-index:2;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.editor .head .a-wrap{display:flex;gap:10px;align-items:center;height:60px}
+.editor .head b{font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gate{min-height:100svh;display:grid;place-items:center;padding:20px}
+.gate .panel{width:min(440px,100%)}
+.gate h1{font-family:'Anton';font-weight:400;font-size:40px;letter-spacing:.1em;text-align:center}
+.err{color:var(--err);font-size:13px;min-height:18px;margin-top:8px}
+.steps-help{font-size:13.5px;color:var(--soft);line-height:1.9;padding-inline-start:18px}
+.steps-help code{background:var(--panel);padding:1px 6px;border-radius:6px;font-size:12.5px}
+.order{border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);padding:14px;background:var(--bg2)}
+.order .oh{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.order .oh b{font-family:'Anton';font-weight:400;font-size:20px;letter-spacing:.04em}
+.order pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;color:var(--soft);margin-top:8px;line-height:1.7}
+.order .meta{font-size:13px;color:var(--mute);margin-top:6px}
+.order select{min-height:40px;border-radius:10px;border:0;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);padding:0 10px;font:inherit;font-weight:700}
+.filters{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.toast{bottom:90px}
+.empty-a{padding:30px;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<!-- setup (first time) -->
+<section class="gate" id="setup" hidden><div class="panel">
+  <h1>FADA</h1>
+  <p class="s" style="text-align:center;color:var(--mute);margin-bottom:6px">إعداد لوحة التحكم — مرة واحدة بس</p>
+  <div class="a-field"><label>اختار يوزر نيم</label><input id="suUser" autocomplete="username"></div>
+  <div class="a-field"><label>اختار باسورد (8 حروف على الأقل)</label><input id="suPass" type="password" autocomplete="new-password"></div>
+  <div class="a-field"><label>مفتاح GitHub (Token)</label><input id="suToken" class="ltr" placeholder="github_pat_…"><small><a href="#" id="howToken" style="text-decoration:underline">إزاي أعمل المفتاح؟</a></small></div>
+  <ol class="steps-help" id="tokenSteps" hidden>
+    <li>من GitHub ادخل <b>Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token</b>.</li>
+    <li><b>Repository access</b>: Only select repositories، واختار ريبو الموقع.</li>
+    <li><b>Permissions ← Contents</b>: Read and write.</li>
+    <li>Generate وانسخه هنا. بيبدأ بـ <code>github_pat_</code>.</li>
+  </ol>
+  <details style="margin-top:12px"><summary style="cursor:pointer;font-size:13px;color:var(--mute)">إعدادات الريبو (اتملت لوحدها)</summary>
+    <div class="two"><div class="a-field"><label>يوزر GitHub</label><input id="suOwner" class="ltr"></div><div class="a-field"><label>اسم الريبو</label><input id="suRepo" class="ltr"></div></div>
+    <div class="two"><div class="a-field"><label>Branch</label><input id="suBranch" class="ltr" value="main"></div><div class="a-field"><label>فولدر الموقع جوه الريبو</label><input id="suFolder" class="ltr" placeholder="fada/"></div></div>
+  </details>
+  <p class="err" id="suErr"></p>
+  <button class="btn block" id="suBtn" style="margin-top:8px">ابدأ</button>
+</div></section>
+
+<!-- login -->
+<section class="gate" id="login" hidden><div class="panel">
+  <h1>FADA</h1>
+  <p class="s" style="text-align:center;color:var(--mute)">لوحة التحكم</p>
+  <div class="a-field"><label>اليوزر نيم</label><input id="liUser" autocomplete="username"></div>
+  <div class="a-field"><label>الباسورد</label><input id="liPass" type="password" autocomplete="current-password"></div>
+  <p class="err" id="liErr"></p>
+  <button class="btn block" id="liBtn">دخول</button>
+</div></section>
+
+<!-- app -->
+<section id="app" hidden>
+  <header class="a-top"><div class="a-wrap">
+    <a href="index.html" class="brand" target="_blank"><img class="logo-d" src="img/logo-light.png" alt=""><img class="logo-l" src="img/logo.png" alt=""><b>FADA</b></a>
+    <small id="repoInfo" class="ltr"></small>
+    <div class="end">
+      <button class="icon-btn theme-btn" id="themeBtn" aria-label="الوضع"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+      <a class="icon-btn" href="index.html" target="_blank">الموقع ↗</a>
+      <button class="icon-btn" id="logoutBtn">خروج</button>
+    </div>
+  </div></header>
+  <div class="a-wrap">
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-tab="products">📦 المنتجات</button>
+      <button class="tab" data-tab="orders">🧾 الطلبات</button>
+      <button class="tab" data-tab="cats">🗂️ الأقسام</button>
+      <button class="tab" data-tab="settings">⚙️ الإعدادات</button>
+    </nav>
+
+    <div data-pane="products">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div><h2>المنتجات</h2><p class="s" style="margin:0;color:var(--mute);font-size:13px">دوس على أي منتج عشان تعدّله. التعديلات بتظهر في الموقع بعد "حفظ ونشر".</p></div>
+          <button class="btn sm" id="newProd">+ منتج جديد</button>
+        </div>
+        <div class="filters" style="margin-top:14px" id="prodFilter"></div>
+        <div class="list" id="prodList"></div>
+      </div>
+    </div>
+
+    <div data-pane="orders" hidden>
+      <div class="panel" id="ordersPanel"></div>
+    </div>
+
+    <div data-pane="cats" hidden>
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <div><h2>الأقسام</h2><p class="s" style="margin:0;color:var(--mute);font-size:13px">زي: سلاسل، خواتم، أساور، حلقان.</p></div>
+          <button class="btn sm" id="newCat">+ قسم جديد</button>
+        </div>
+        <div class="list" id="catList" style="margin-top:14px"></div>
+      </div>
+    </div>
+
+    <div data-pane="settings" hidden>
+      <div class="panel">
+        <h2>بيانات التواصل</h2>
+        <div class="two">
+          <div class="a-field"><label>الإيميل</label><input class="ltr" data-k="settings.email"></div>
+          <div class="a-field"><label>رقم الواتساب</label><input class="ltr" data-k="settings.whatsapp" placeholder="2010xxxxxxxx"><small>بكود الدولة من غير + (مثلاً 201012345678). لو اتحط، الطلبات وزرار الواتساب بيشتغلوا عليه.</small></div>
+        </div>
+        <div class="three">
+          <div class="a-field"><label>إنستجرام</label><input class="ltr" data-k="settings.instagram"></div>
+          <div class="a-field"><label>تيك توك</label><input class="ltr" data-k="settings.tiktok"></div>
+          <div class="a-field"><label>فيسبوك</label><input class="ltr" data-k="settings.facebook"></div>
+        </div>
+        <div class="a-field"><label>لينك نموذج صفحة الذكريات (NFC)</label><input class="ltr" data-k="settings.liveDemo"></div>
+      </div>
+      <div class="panel">
+        <h2>الشحن</h2>
+        <div class="two">
+          <div class="a-field"><label>شحن مجاني فوق (جنيه)</label><input type="number" inputmode="numeric" data-k="settings.freeShippingOver" data-num></div>
+          <div class="a-field"><label>القطعة بتاخد كام يوم تصنيع؟</label><input type="number" inputmode="numeric" data-k="settings.leadDays" data-num><small>بيتحسب منه أقرب ميعاد للهدايا.</small></div>
+        </div>
+        <div id="regions"></div>
+      </div>
+      <div class="panel">
+        <h2>الشريط اللي فوق الموقع</h2>
+        <div id="anns"></div>
+        <button class="btn ghost sm" id="addAnn" style="margin-top:10px">+ جملة جديدة</button>
+      </div>
+      <div class="panel">
+        <h2>شيت الطلبات</h2>
+        <p class="s">الطلبات بتتسجل في Google Sheet برقم، وبيوصلك إيميل بكل طلب، والعميل بيتابع طلبه من الموقع.</p>
+        <div class="a-field"><label>لينك شيت الطلبات (Web app)</label><input class="ltr" data-k="settings.ordersUrl" placeholder="https://script.google.com/macros/s/…/exec"></div>
+        <div class="a-field"><label>كلمة سر الطلبات (ADMIN_KEY)</label><input class="ltr" id="orderKey" type="password"><small>نفس الكلمة اللي في الكود. بتتحفظ على الجهاز ده بس.</small></div>
+        <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">إزاي أعمل الشيت؟</summary>
+          <ol class="steps-help" style="margin-top:8px">
+            <li>اعمل Google Sheet جديد، وادخل <b>Extensions ← Apps Script</b>.</li>
+            <li>امسح اللي هناك والصق الكود اللي في الملف <code>fada/backend/Code.gs</code> (من الريبو).</li>
+            <li>غيّر <code>NOTIFY_EMAIL</code> و <code>ADMIN_KEY</code> في أول الكود.</li>
+            <li>اختار <b>setup</b> من فوق ودوس <b>Run</b> ووافق على الصلاحيات.</li>
+            <li><b>Deploy ← New deployment ← Web app</b>: Execute as <b>Me</b>، Who has access <b>Anyone</b>.</li>
+            <li>انسخ لينك الـ Web app وحطه فوق، وحط الـ ADMIN_KEY، ودوس <b>حفظ ونشر</b>.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="panel">
+        <h2>الحساب</h2>
+        <div class="two"><div class="a-field"><label>باسورد جديد</label><input type="password" id="np1" autocomplete="new-password"></div><div class="a-field"><label>اكتبه تاني</label><input type="password" id="np2" autocomplete="new-password"></div></div>
+        <div class="a-field"><label>مفتاح GitHub جديد (لو القديم خلص)</label><input class="ltr" id="npToken" placeholder="سيبه فاضي لو مش هتغيّره"></div>
+        <p class="err" id="npErr"></p>
+        <button class="btn ghost sm" id="npBtn">غيّر</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="savebar" id="savebar"><div class="a-wrap">
+    <span>عندك تعديلات لسه ما اتنشرتش</span>
+    <button class="btn ghost" id="discardBtn">إلغاء</button>
+    <button class="btn" id="saveBtn">حفظ ونشر</button>
+  </div></div>
+</section>
+
+<div class="editor" id="editor"><div class="head"><div class="a-wrap"><button class="icon-btn" id="edClose">✕</button><b id="edTitle"></b><button class="btn sm" id="edDone">تمام</button></div></div><div class="a-wrap" id="edBody" style="padding-top:14px;padding-bottom:120px"></div></div>
+<input type="file" id="filePick" accept="image/*" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT; const toast = (m, ms = 2600) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); };
+const show = id => ['setup', 'login', 'app'].forEach(s => $('#' + s).hidden = s !== id);
+const busy = (b, on, l) => { if (on) { b.dataset.l = b.innerHTML; b.disabled = true; b.innerHTML = `<span class="spin" style="width:16px;height:16px"></span> ${l || ''}`; } else { b.disabled = false; b.innerHTML = b.dataset.l || b.innerHTML; } };
+const SESSION = 'fada_admin_session';
+$('#themeBtn').onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'light' ? 'dark' : 'light'; localStorage.setItem('fada_admin_theme', d.dataset.theme); };
+document.documentElement.dataset.theme = localStorage.getItem('fada_admin_theme') || 'light';
+
+/* ───── crypto (PBKDF2 + AES-GCM), same as the El-Dob panel ───── */
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = buf => { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const ITER = 310000;
+async function keyFrom(pass, salt, iter) { const base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+async function seal(obj, pass) { const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await keyFrom(pass, salt, ITER), enc.encode(JSON.stringify(obj))); return { v: 1, iter: ITER, salt: b64(salt), iv: b64(iv), ct: b64(ct) }; }
+async function unseal(v, pass) { const key = await keyFrom(pass, unb64(v.salt), v.iter || ITER); return JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, key, unb64(v.ct)))); }
+const vaultKey = (u, p) => u.trim().toLowerCase() + '\u0000' + p;
+
+/* ───── GitHub ───── */
+let CFG = null;   // {owner, repo, branch, folder, token, user}
+const api = async (path, opts = {}) => {
+  const r = await fetch('https://api.github.com' + path, { ...opts, headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + CFG.token, 'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
+  if (!r.ok) { const e = new Error('GitHub ' + r.status); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+};
+const P_ = p => (CFG.folder || '') + p;
+const contents = p => `/repos/${CFG.owner}/${CFG.repo}/contents/${P_(p).split('/').map(encodeURIComponent).join('/')}`;
+async function ghGet(p) { try { return await api(contents(p) + '?ref=' + encodeURIComponent(CFG.branch) + '&t=' + Date.now()); } catch (e) { if (e.status === 404) return null; throw e; } }
+const ghPut = (p, content, message, sha) => api(contents(p), { method: 'PUT', body: JSON.stringify({ message, content, branch: CFG.branch, ...(sha ? { sha } : {}) }) });
+async function ghDelete(p, message) { const f = await ghGet(p); if (f) await api(contents(p), { method: 'DELETE', body: JSON.stringify({ message, sha: f.sha, branch: CFG.branch }) }); }
+const utf8b64 = s => b64(enc.encode(s));
+const fromB64 = s => dec.decode(unb64(s.replace(/\n/g, '')));
+const ghError = e => e.status === 401 ? 'مفتاح GitHub غلط أو خلص — جدّده من الإعدادات' : e.status === 403 ? 'المفتاح مالوش صلاحية كتابة (Contents: Read and write)' : e.status === 404 ? 'الريبو أو الفولدر مش موجود' : e.status === 409 ? 'حصل تعديل من مكان تاني — اعمل ريفريش' : e.status === 422 ? 'الملف كبير أو فيه مشكلة' : 'مشكلة في الاتصال، جرّب تاني';
+
+function guessRepo() {
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+  const segs = location.pathname.split('/').filter(Boolean); segs.pop();
+  if (m) return { owner: m[1], repo: m[1] + '.github.io', folder: segs.length ? segs.join('/') + '/' : '' };
+  return { owner: '', repo: '', folder: segs.length ? segs.join('/') + '/' : '' };
+}
+
+/* ───── boot ───── */
+async function boot() {
+  try { const s = sessionStorage.getItem(SESSION); if (s) { CFG = JSON.parse(s); return start(); } } catch (_) {}
+  let vault = null;
+  try { const r = await fetch('admin-vault.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) vault = await r.json(); } catch (_) {}
+  if (vault && vault.ct) { window.__vault = vault; show('login'); setTimeout(() => $('#liUser').focus(), 50); }
+  else { const g = guessRepo(); $('#suOwner').value = g.owner; $('#suRepo').value = g.repo; $('#suFolder').value = g.folder; show('setup'); }
+}
+$('#howToken').onclick = e => { e.preventDefault(); $('#tokenSteps').hidden = !$('#tokenSteps').hidden; };
+$('#suBtn').onclick = async () => {
+  const user = $('#suUser').value.trim(), pass = $('#suPass').value, token = $('#suToken').value.trim(), owner = $('#suOwner').value.trim(), repo = $('#suRepo').value.trim(), branch = $('#suBranch').value.trim() || 'main';
+  let folder = $('#suFolder').value.trim().replace(/^\/+/, ''); if (folder && !folder.endsWith('/')) folder += '/';
+  const err = $('#suErr'); err.textContent = '';
+  if (!user) return err.textContent = 'اختار يوزر نيم';
+  if (pass.length < 8) return err.textContent = 'الباسورد لازم 8 حروف على الأقل';
+  if (!token) return err.textContent = 'حط مفتاح GitHub';
+  if (!owner || !repo) { document.querySelector('#setup details').open = true; return err.textContent = 'اكتب يوزر GitHub واسم الريبو'; }
+  const b = $('#suBtn'); busy(b, true, 'لحظة…');
+  try {
+    CFG = { owner, repo, branch, folder, token, user };
+    await api(`/repos/${owner}/${repo}`);
+    if (!(await ghGet('data.json'))) throw Object.assign(new Error('nodata'), { status: 404 });
+    const old = await ghGet('admin-vault.json');
+    await ghPut('admin-vault.json', utf8b64(JSON.stringify(await seal(CFG, vaultKey(user, pass)), null, 1)), 'إعداد لوحة تحكم فضة', old?.sha);
+    sessionStorage.setItem(SESSION, JSON.stringify(CFG));
+    toast('تمام ✓ من هنا ورايح هتدخل باليوزر والباسورد بس', 4000); start();
+  } catch (e) { err.textContent = e.status ? ghError(e) : 'مشكلة في الاتصال'; CFG = null; }
+  finally { busy(b, false); }
+};
+const login = async () => {
+  const b = $('#liBtn'); $('#liErr').textContent = ''; busy(b, true);
+  try { CFG = await unseal(window.__vault, vaultKey($('#liUser').value, $('#liPass').value)); sessionStorage.setItem(SESSION, JSON.stringify(CFG)); start(); }
+  catch (_) { $('#liErr').textContent = 'اليوزر نيم أو الباسورد غلط'; }
+  finally { busy(b, false); }
+};
+$('#liBtn').onclick = login;
+$('#liUser').addEventListener('keydown', e => { if (e.key === 'Enter') $('#liPass').focus(); });
+$('#liPass').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+$('#logoutBtn').onclick = () => { if (dirty && !confirm('في تعديلات ما اتنشرتش. تخرج برضه؟')) return; dirty = false; sessionStorage.removeItem(SESSION); location.reload(); };
+
+/* ───── state ───── */
+let D = null, SAVED = null, SHA = null, dirty = false;
+const localPreview = new Map();
+const clone = o => JSON.parse(JSON.stringify(o));
+const src = p => localPreview.get(p) || p;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function markDirty() { dirty = true; $('#savebar').classList.add('show'); }
+function clearDirty() { dirty = false; $('#savebar').classList.remove('show'); }
+addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+const getPath = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
+const setPath = (o, p, v) => { const ks = p.split('.'); let x = o; ks.slice(0, -1).forEach(k => x = x[k] ??= {}); x[ks.at(-1)] = v; };
+
+async function start() {
+  show('app');
+  $('#repoInfo').textContent = `${CFG.owner}/${CFG.repo}/${CFG.folder || ''}`;
+  try { const f = await ghGet('data.json'); if (!f) throw Object.assign(new Error(), { status: 404 }); SHA = f.sha; D = JSON.parse(fromB64(f.content)); }
+  catch (e) { if (e.status === 401) { sessionStorage.removeItem(SESSION); toast(ghError(e), 4000); setTimeout(() => location.reload(), 2500); return; } toast(e.status ? ghError(e) : 'مقدرتش أحمّل البيانات', 4000); return; }
+  D.settings ||= {}; D.products ||= []; D.categories ||= []; D.regions ||= []; D.announcements ||= [];
+  SAVED = clone(D);
+  $('#orderKey').value = localStorage.getItem('fada_order_key') || '';
+  renderAll();
+}
+function renderAll() { bindFields(); renderProducts(); renderCats(); renderRegions(); renderAnns(); if (!$('[data-pane=orders]').hidden) loadOrders(); }
+
+/* tabs */
+$('#tabs').addEventListener('click', e => {
+  const t = e.target.closest('.tab'); if (!t) return;
+  $$('.tab').forEach(x => x.classList.toggle('on', x === t));
+  $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== t.dataset.tab);
+  if (t.dataset.tab === 'orders') loadOrders();
+});
+
+/* simple bound fields */
+function bindFields() {
+  $$('#app [data-k]').forEach(el => {
+    const k = el.dataset.k; el.value = getPath(D, k) ?? '';
+    el.oninput = () => { setPath(D, k, el.dataset.num !== undefined ? Number(el.value) || 0 : el.value.trim()); markDirty(); };
+  });
+}
+$('#orderKey').oninput = () => localStorage.setItem('fada_order_key', $('#orderKey').value.trim());
+
+/* ───── image upload ───── */
+function pickFile(multi) { return new Promise(res => { const i = $('#filePick'); i.multiple = !!multi; i.value = ''; i.onchange = () => res([...i.files]); i.click(); }); }
+function loadImg(file) { return new Promise((res, rej) => { const u = URL.createObjectURL(file); const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = u; }); }
+async function compress(file, max) {
+  const im = await loadImg(file); const r = Math.min(1, max / Math.max(im.width, im.height));
+  const c = document.createElement('canvas'); c.width = Math.round(im.width * r); c.height = Math.round(im.height * r);
+  const x = c.getContext('2d'); x.drawImage(im, 0, 0, c.width, c.height);
+  let alpha = false;
+  if (/png|webp|gif/.test(file.type)) { const d = x.getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4 * 97) if (d[i] < 250) { alpha = true; break; } }
+  const webp = c.toDataURL('image/webp').startsWith('data:image/webp');
+  const type = alpha ? (webp ? 'image/webp' : 'image/png') : 'image/jpeg';
+  const blob = await new Promise(r => c.toBlob(r, type, .86));
+  return { blob, ext: type.split('/')[1].replace('jpeg', 'jpg'), alpha };
+}
+const blobB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(b); });
+async function upload(file, folder, max) {
+  const { blob, ext, alpha } = await compress(file, max || 1600);
+  const path = `uploads/${folder}/${uid()}.${ext}`;
+  await ghPut(path, await blobB64(blob), 'رفع صورة');
+  localPreview.set(path, URL.createObjectURL(blob));
+  return { path, alpha };
+}
+
+/* ───── products ───── */
+let prodFilter = 'all';
+const STATUS_P = { active: ['ظاهر', 'ok'], hidden: ['مخفي', 'off'], soldout: ['خلص', 'out'] };
+const catName = id => D.categories.find(c => c.id === id)?.ar || '—';
+const pThumb = p => { const g = p.options?.find(o => o.id === p.stageOption); const v = g?.values?.[0]; return v?.photo || v?.light || v?.img || p.images?.[0]?.src || 'img/logo.png'; };
+function renderProducts() {
+  const counts = { all: D.products.length };
+  D.categories.forEach(c => counts[c.id] = D.products.filter(p => p.category === c.id).length);
+  $('#prodFilter').innerHTML = [['all', 'الكل'], ...D.categories.map(c => [c.id, c.ar])].map(([id, n]) => `<button class="chip ${prodFilter === id ? 'on' : ''}" data-f="${esc(id)}">${esc(n)} <small>${counts[id] || 0}</small></button>`).join('');
+  $$('#prodFilter .chip').forEach(b => b.onclick = () => { prodFilter = b.dataset.f; renderProducts(); });
+  const list = D.products.filter(p => prodFilter === 'all' || p.category === prodFilter);
+  $('#prodList').innerHTML = list.length ? list.map(p => { const i = D.products.indexOf(p); const st = STATUS_P[p.status || 'active'];
+    return `<button class="item" data-i="${i}"><span class="th"><img src="${esc(src(pThumb(p)))}" alt=""></span><span><b>${esc(p.name?.ar || p.name?.en || 'منتج بدون اسم')}</b><small>${esc(catName(p.category))} · ${Number(p.price || 0).toLocaleString('ar-EG')} ج${D.settings.featured === p.id ? ' · ⭐ في الرئيسية' : ''}</small></span><span class="pill ${st[1]}">${st[0]}</span></button>`; }).join('')
+    : `<div class="empty-a">مفيش منتجات هنا لسه — دوس "+ منتج جديد"</div>`;
+  $$('#prodList .item').forEach(b => b.onclick = () => editProduct(+b.dataset.i));
+}
+$('#newProd').onclick = () => {
+  D.products.unshift({ id: '', status: 'hidden', category: prodFilter !== 'all' ? prodFilter : (D.categories[0]?.id || ''), name: { en: '', ar: '' }, price: 0, compare: 0, badges: ['new'], madeToOrder: true, nfc: false, short: { en: '', ar: '' }, desc: { en: '', ar: '' }, images: [], options: [], engrave: null, created: new Date().toISOString().slice(0, 10) });
+  markDirty(); editProduct(0, true);
+};
+const slug = s => String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 60);
+
+let ED = null;   // product being edited
+function editProduct(i, isNew) {
+  ED = D.products[i];
+  $('#edTitle').textContent = isNew ? 'منتج جديد' : (ED.name.ar || ED.name.en);
+  drawEditor();
+  $('#editor').classList.add('open'); $('#editor').scrollTop = 0;
+}
+const closeEditor = () => {
+  if (ED) {
+    if (!ED.id) { const base = slug(ED.name.en) || 'piece'; let id = base, n = 2; while (D.products.some(p => p !== ED && p.id === id)) id = base + '-' + n++; ED.id = id; }
+    if (!ED.name.ar && !ED.name.en && !ED.images.length) { D.products.splice(D.products.indexOf(ED), 1); }
+  }
+  ED = null; $('#editor').classList.remove('open'); renderProducts();
+};
+$('#edClose').onclick = closeEditor; $('#edDone').onclick = closeEditor;
+
+function field(label, key, opts = {}) {
+  const v = getPath(ED, key) ?? '';
+  const attrs = `data-ek="${key}" ${opts.num ? 'data-num type="number" inputmode="numeric"' : ''} ${opts.ltr ? 'class="ltr"' : ''} placeholder="${esc(opts.ph || '')}"`;
+  return `<div class="a-field"><label>${label}</label>${opts.area ? `<textarea ${attrs}>${esc(v)}</textarea>` : `<input ${attrs} value="${esc(v)}">`}${opts.help ? `<small>${opts.help}</small>` : ''}</div>`;
+}
+function drawEditor() {
+  const p = ED;
+  const groups = p.options || [];
+  $('#edBody').innerHTML = `
+  <div class="panel"><h2>الأساسي</h2>
+    <div class="two">${field('الاسم بالعربي', 'name.ar')}${field('الاسم بالإنجليزي', 'name.en', { ltr: true })}</div>
+    <div class="two">
+      <div class="a-field"><label>القسم</label><select data-ek="category">${D.categories.map(c => `<option value="${esc(c.id)}" ${p.category === c.id ? 'selected' : ''}>${esc(c.ar)}</option>`).join('')}</select>${D.categories.length ? '' : '<small>اعمل قسم الأول من تاب الأقسام</small>'}</div>
+      <div class="a-field"><label>الحالة</label><select data-ek="status">${Object.entries(STATUS_P).map(([k, v]) => `<option value="${k}" ${(p.status || 'active') === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select><small>مخفي = مش ظاهر في الموقع. خلص = ظاهر ومكتوب عليه خلصت.</small></div>
+    </div>
+    <div class="two">${field('السعر (جنيه)', 'price', { num: true })}${field('السعر قبل الخصم (اختياري)', 'compare', { num: true, help: 'لو اتحط أكبر من السعر، بيظهر عليه نسبة الخصم.' })}</div>
+    <div class="checks">
+      <label><input type="checkbox" data-badge="bestseller" ${p.badges?.includes('bestseller') ? 'checked' : ''}> الأكثر طلبًا</label>
+      <label><input type="checkbox" data-badge="new" ${p.badges?.includes('new') ? 'checked' : ''}> جديد</label>
+      <label><input type="checkbox" data-badge="nfc" ${p.badges?.includes('nfc') ? 'checked' : ''}> علامة NFC</label>
+      <label><input type="checkbox" data-flag="madeToOrder" ${p.madeToOrder ? 'checked' : ''}> تصنيع حسب الطلب</label>
+      <label><input type="checkbox" data-flag="nfc" ${p.nfc ? 'checked' : ''}> معاها علبة NFC</label>
+      <label><input type="checkbox" id="featChk" ${D.settings.featured === p.id && p.id ? 'checked' : ''}> ⭐ تظهر كبيرة في الصفحة الرئيسية</label>
+    </div>
+  </div>
+
+  <div class="panel"><h2>الصور</h2><p class="s">أول صورة هي اللي بتظهر في المتجر. الصور اللي من غير خلفية (PNG) بتطير على الأبيض زي الفيديو.</p>
+    <div class="imgs" id="edImgs">${(p.images || []).map((im, i) => `<div class="im ${im.cut ? 'cut' : ''}"><img src="${esc(src(im.src))}" alt=""><span class="n">${i + 1}</span><div class="ctl"><button data-mv="${i}" data-d="-1" title="قدّم">→</button><button data-cut="${i}" title="من غير خلفية">✂</button><button data-del="${i}" title="امسح">✕</button><button data-mv="${i}" data-d="1" title="أخّر">←</button></div></div>`).join('')}
+      <label class="add-tile" id="addImg">+ ضيف صور</label></div>
+  </div>
+
+  <div class="panel"><h2>الكلام</h2>
+    <div class="two">${field('سطر قصير بالعربي', 'short.ar')}${field('سطر قصير بالإنجليزي', 'short.en', { ltr: true })}</div>
+    ${field('الوصف بالعربي', 'desc.ar', { area: true })}
+    ${field('الوصف بالإنجليزي', 'desc.en', { area: true, ltr: true })}
+  </div>
+
+  <div class="panel"><h2>الاختيارات</h2><p class="s">زي شكل الدلاية، نوع السلسلة، المقاس، اللون. لكل اختيار ممكن تحط صورة وفرق سعر.</p>
+    ${groups.map((g, gi) => `<div class="grp">
+      <div class="grp-h"><div class="two" style="flex:1"><div class="a-field" style="margin:0"><input data-gk="${gi}.ar" value="${esc(g.ar)}" placeholder="اسم الاختيار بالعربي (مثلاً: المقاس)"></div><div class="a-field" style="margin:0"><input class="ltr" data-gk="${gi}.en" value="${esc(g.en)}" placeholder="English name (e.g. Size)"></div></div><button class="x" data-gdel="${gi}" title="امسح الاختيار">✕</button></div>
+      ${g.values.map((v, vi) => `<div class="val">
+        <span class="vim" data-vimg="${gi}.${vi}">${v.light || v.img ? `<img src="${esc(src(v.light || v.img))}" alt="">` : 'صورة'}</span>
+        <input data-vk="${gi}.${vi}.ar" value="${esc(v.ar)}" placeholder="بالعربي">
+        <input class="ltr" data-vk="${gi}.${vi}.en" value="${esc(v.en)}" placeholder="English">
+        <input class="vprice" data-vk="${gi}.${vi}.price" data-num type="number" value="${esc(v.price || '')}" placeholder="+ سعر">
+        <select class="vshape" data-vk="${gi}.${vi}.shape"><option value="">شكل النقش: —</option><option value="drop" ${v.shape === 'drop' ? 'selected' : ''}>لوكيشن</option><option value="rect" ${v.shape === 'rect' ? 'selected' : ''}>مربع</option><option value="circle" ${v.shape === 'circle' ? 'selected' : ''}>دايرة</option></select>
+        <button class="x" data-vdel="${gi}.${vi}">✕</button></div>`).join('')}
+      <button class="btn ghost sm" data-vadd="${gi}" style="margin-top:10px">+ اختيار</button>
+    </div>`).join('')}
+    <div class="row-btns"><button class="btn ghost sm" id="gAdd">+ نوع اختيار جديد</button></div>
+    ${groups.length ? `<div class="a-field"><label>الصور الطايرة بتتغير مع</label><select data-ek="stageOption"><option value="">ولا حاجة (صور المنتج)</option>${groups.map(g => `<option value="${esc(g.id)}" ${p.stageOption === g.id ? 'selected' : ''}>${esc(g.ar || g.en)}</option>`).join('')}</select></div>` : ''}
+  </div>
+
+  <div class="panel"><h2>النقش والتخصيص</h2><p class="s">العميل بيشوف معاينة حية للنقش قبل ما يطلب.</p>
+    <div class="a-field"><label>نوع النقش</label><select id="engType"><option value="">من غير نقش</option><option value="map" ${p.engrave?.type === 'map' ? 'selected' : ''}>خريطة مكان + قلب + إحداثيات</option><option value="text" ${p.engrave?.type === 'text' ? 'selected' : ''}>كلام (اسم، تاريخ، جملة)</option></select></div>
+    ${p.engrave?.type === 'map' ? field('الجملة اللي حوالين الخريطة', 'engrave.phrase') : ''}
+    ${p.engrave?.type === 'text' ? `<div class="two">${field('أقصى عدد حروف', 'engrave.max', { num: true })}<div class="a-field"><label>شكل القطعة في المعاينة</label><select data-ek="engrave.shape"><option value="bar" ${p.engrave.shape === 'bar' ? 'selected' : ''}>بار</option><option value="disc" ${p.engrave.shape === 'disc' ? 'selected' : ''}>دايرة</option><option value="heart" ${p.engrave.shape === 'heart' ? 'selected' : ''}>قلب</option></select></div></div>
+      <div class="two">${field('مثال بالعربي', 'engrave.placeholder.ar')}${field('مثال بالإنجليزي', 'engrave.placeholder.en', { ltr: true })}</div>` : ''}
+    ${p.engrave ? `<div class="checks"><label><input type="checkbox" id="engReq" ${p.engrave.required ? 'checked' : ''}> لازم العميل يكتب النقش قبل ما يطلب</label></div>` : ''}
+  </div>
+
+  <div class="panel"><h2>تقييم المنتج (اختياري)</h2><div class="two">${field('التقييم (من 5)', 'rating', { num: true, ph: '4.9' })}${field('عدد التقييمات', 'reviews', { num: true })}</div></div>
+
+  <div class="row-btns"><button class="btn danger sm" id="delProd">امسح المنتج</button>${p.id ? `<a class="btn ghost sm" href="product.html?id=${encodeURIComponent(p.id)}" target="_blank">افتحه في الموقع ↗</a>` : ''}</div>`;
+  wireEditor();
+}
+function wireEditor() {
+  const p = ED, body = $('#edBody');
+  $$('#edBody [data-ek]').forEach(el => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+    setPath(p, el.dataset.ek, el.dataset.num !== undefined ? (el.value === '' ? 0 : Number(el.value)) : el.value);
+    if (el.dataset.ek === 'name.ar' || el.dataset.ek === 'name.en') $('#edTitle').textContent = p.name.ar || p.name.en || 'منتج جديد';
+    markDirty();
+  }));
+  $$('#edBody [data-badge]').forEach(c => c.onchange = () => { p.badges = (p.badges || []).filter(b => b !== c.dataset.badge); if (c.checked) p.badges.push(c.dataset.badge); markDirty(); });
+  $$('#edBody [data-flag]').forEach(c => c.onchange = () => { p[c.dataset.flag] = c.checked; markDirty(); });
+  $('#featChk').onchange = e => { if (!p.id) { const base = slug(p.name.en) || 'piece'; let id = base, n = 2; while (D.products.some(x => x !== p && x.id === id)) id = base + '-' + n++; p.id = id; } D.settings.featured = e.target.checked ? p.id : (D.settings.featured === p.id ? '' : D.settings.featured); markDirty(); };
+  // images
+  $('#addImg').onclick = async () => {
+    const files = await pickFile(true); if (!files.length) return;
+    const tile = $('#addImg'); tile.innerHTML = '<span class="spin"></span>';
+    for (const f of files) { try { const r = await upload(f, 'products'); p.images.push({ src: r.path, cut: r.alpha }); markDirty(); } catch (e) { toast(ghError(e)); } }
+    drawEditor(); toast('اترفعت ✓ — متنساش "حفظ ونشر"');
+  };
+  $$('#edImgs [data-del]').forEach(b => b.onclick = () => { p.images.splice(+b.dataset.del, 1); markDirty(); drawEditor(); });
+  $$('#edImgs [data-cut]').forEach(b => b.onclick = () => { const im = p.images[+b.dataset.cut]; im.cut = !im.cut; markDirty(); drawEditor(); });
+  $$('#edImgs [data-mv]').forEach(b => b.onclick = () => { const i = +b.dataset.mv, j = i + (+b.dataset.d); if (j < 0 || j >= p.images.length) return; [p.images[i], p.images[j]] = [p.images[j], p.images[i]]; markDirty(); drawEditor(); });
+  // options
+  $('#gAdd').onclick = () => { (p.options ||= []).push({ id: 'opt-' + uid(), en: '', ar: '', values: [{ id: 'v-' + uid(), en: '', ar: '' }] }); markDirty(); drawEditor(); };
+  $$('#edBody [data-gk]').forEach(el => el.oninput = () => { const [gi, k] = el.dataset.gk.split('.'); p.options[gi][k] = el.value; markDirty(); });
+  $$('#edBody [data-gdel]').forEach(b => b.onclick = () => { if (!confirm('تمسح الاختيار ده بكل اللي فيه؟')) return; const g = p.options.splice(+b.dataset.gdel, 1)[0]; if (p.stageOption === g.id) p.stageOption = ''; markDirty(); drawEditor(); });
+  $$('#edBody [data-vadd]').forEach(b => b.onclick = () => { p.options[+b.dataset.vadd].values.push({ id: 'v-' + uid(), en: '', ar: '' }); markDirty(); drawEditor(); });
+  $$('#edBody [data-vdel]').forEach(b => b.onclick = () => { const [gi, vi] = b.dataset.vdel.split('.').map(Number); p.options[gi].values.splice(vi, 1); markDirty(); drawEditor(); });
+  $$('#edBody [data-vk]').forEach(el => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+    const [gi, vi, k] = el.dataset.vk.split('.'); const v = p.options[+gi].values[+vi];
+    v[k] = el.dataset.num !== undefined ? (Number(el.value) || 0) : el.value;
+    if (k === 'en' && v.id.startsWith('v-') && el.value.trim()) { /* keep the id stable once orders may reference it */ }
+    markDirty();
+  }));
+  $$('#edBody [data-vimg]').forEach(el => el.onclick = async () => {
+    const [gi, vi] = el.dataset.vimg.split('.').map(Number); const v = p.options[gi].values[vi];
+    const [f] = await pickFile(false); if (!f) return;
+    el.innerHTML = '<span class="spin"></span>';
+    try { const r = await upload(f, 'options', 1200); v.img = r.path; delete v.light; v.photo = r.alpha ? v.photo : r.path; markDirty(); } catch (e) { toast(ghError(e)); }
+    drawEditor();
+  });
+  // engraving
+  $('#engType').onchange = e => {
+    const t = e.target.value;
+    p.engrave = !t ? null : t === 'map' ? { type: 'map', required: true, phrase: p.engrave?.phrase || 'كل الطرق تؤدي إليك' } : { type: 'text', required: true, max: 20, shape: 'bar', placeholder: { ar: 'اسم أو تاريخ', en: 'A name or a date' } };
+    markDirty(); drawEditor();
+  };
+  const req = $('#engReq'); if (req) req.onchange = () => { p.engrave.required = req.checked; markDirty(); };
+  $('#delProd').onclick = () => { if (!confirm('تمسح المنتج ده نهائي؟')) return; D.products.splice(D.products.indexOf(p), 1); if (D.settings.featured === p.id) D.settings.featured = ''; ED = null; $('#editor').classList.remove('open'); markDirty(); renderProducts(); };
+}
+
+/* ───── categories ───── */
+function renderCats() {
+  $('#catList').innerHTML = D.categories.length ? D.categories.map((c, i) => `<div class="item" style="cursor:default;grid-template-columns:64px 1fr auto">
+    <span class="th" data-cimg="${i}" style="cursor:pointer" title="غيّر الصورة">${c.image ? `<img src="${esc(src(c.image))}" alt="">` : ''}</span>
+    <span class="two" style="gap:6px"><input data-ck="${i}.ar" value="${esc(c.ar)}" placeholder="بالعربي" style="min-height:40px;border-radius:10px;border:0;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);padding:0 10px;font:inherit"><input class="ltr" data-ck="${i}.en" value="${esc(c.en)}" placeholder="English" style="min-height:40px;border-radius:10px;border:0;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);padding:0 10px;font:inherit"></span>
+    <span style="display:flex;gap:4px"><button class="x" data-cmv="${i}" data-d="-1">↑</button><button class="x" data-cmv="${i}" data-d="1">↓</button><button class="x" data-cdel="${i}">✕</button></span></div>`).join('') : '<div class="empty-a">مفيش أقسام لسه</div>';
+  $$('[data-ck]').forEach(el => el.oninput = () => { const [i, k] = el.dataset.ck.split('.'); D.categories[+i][k] = el.value; markDirty(); });
+  $$('[data-cmv]').forEach(b => b.onclick = () => { const i = +b.dataset.cmv, j = i + (+b.dataset.d); if (j < 0 || j >= D.categories.length) return; [D.categories[i], D.categories[j]] = [D.categories[j], D.categories[i]]; markDirty(); renderCats(); });
+  $$('[data-cdel]').forEach(b => b.onclick = () => { const c = D.categories[+b.dataset.cdel]; const n = D.products.filter(p => p.category === c.id).length; if (n) return toast(`القسم فيه ${n} منتج — انقلهم لقسم تاني الأول`, 3500); if (!confirm('تمسح القسم؟')) return; D.categories.splice(+b.dataset.cdel, 1); markDirty(); renderCats(); renderProducts(); });
+  $$('[data-cimg]').forEach(el => el.onclick = async () => { const [f] = await pickFile(false); if (!f) return; el.innerHTML = '<span class="spin"></span>'; try { const r = await upload(f, 'categories', 1200); D.categories[+el.dataset.cimg].image = r.path; markDirty(); } catch (e) { toast(ghError(e)); } renderCats(); });
+}
+$('#newCat').onclick = () => { const ar = prompt('اسم القسم بالعربي (مثلاً: خواتم)'); if (!ar) return; const en = prompt('اسمه بالإنجليزي (مثلاً: Rings)') || ''; let id = slug(en) || 'cat-' + uid(); if (D.categories.some(c => c.id === id)) id += '-' + uid(); D.categories.push({ id, ar, en, image: '' }); markDirty(); renderCats(); renderProducts(); toast('اتعمل ✓ دوس على المربع عشان تحط صورة'); };
+
+/* ───── settings: regions + announcements ───── */
+function renderRegions() {
+  $('#regions').innerHTML = D.regions.map((r, i) => `<div class="three" style="align-items:end"><div class="a-field"><label>${esc(r.ar)}</label><small>${esc(r.gov.map(g => g[1]).join('، '))}</small></div>
+    <div class="a-field"><label>الشحن (جنيه)</label><input type="number" data-rk="${i}.fee" value="${esc(r.fee)}"></div><div class="a-field"><label>مدة التوصيل (أيام)</label><input class="ltr" data-rk="${i}.days" value="${esc(r.days)}"></div></div>`).join('');
+  $$('[data-rk]').forEach(el => el.oninput = () => { const [i, k] = el.dataset.rk.split('.'); D.regions[+i][k] = k === 'fee' ? Number(el.value) || 0 : el.value; markDirty(); });
+}
+function renderAnns() {
+  $('#anns').innerHTML = D.announcements.map((a, i) => `<div class="two" style="align-items:end;grid-template-columns:1fr 1fr 34px"><div class="a-field"><input data-ak="${i}.ar" value="${esc(a.ar)}" placeholder="بالعربي"></div><div class="a-field"><input class="ltr" data-ak="${i}.en" value="${esc(a.en)}" placeholder="English"></div><button class="x" data-adel="${i}" style="margin-bottom:6px">✕</button></div>`).join('');
+  $$('[data-ak]').forEach(el => el.oninput = () => { const [i, k] = el.dataset.ak.split('.'); D.announcements[+i][k] = el.value; markDirty(); });
+  $$('[data-adel]').forEach(b => b.onclick = () => { D.announcements.splice(+b.dataset.adel, 1); markDirty(); renderAnns(); });
+}
+$('#addAnn').onclick = () => { D.announcements.push({ ar: '', en: '' }); markDirty(); renderAnns(); };
+
+/* ───── account ───── */
+$('#npBtn').onclick = async () => {
+  const p1 = $('#np1').value, p2 = $('#np2').value, tok = $('#npToken').value.trim(), err = $('#npErr'); err.textContent = '';
+  if (!p1 && !tok) return err.textContent = 'اكتب باسورد جديد أو مفتاح جديد';
+  if (p1 && p1.length < 8) return err.textContent = 'الباسورد لازم 8 حروف على الأقل';
+  if (p1 !== p2) return err.textContent = 'الباسوردين مش زي بعض';
+  let pass = p1; if (!pass) { pass = prompt('اكتب الباسورد الحالي عشان نحفظ المفتاح الجديد'); if (!pass) return; }
+  const b = $('#npBtn'); busy(b, true);
+  try {
+    if (tok) { const old = CFG.token; CFG.token = tok; try { await api(`/repos/${CFG.owner}/${CFG.repo}`); } catch (e) { CFG.token = old; throw e; } }
+    const f = await ghGet('admin-vault.json');
+    await ghPut('admin-vault.json', utf8b64(JSON.stringify(await seal(CFG, vaultKey(CFG.user, pass)), null, 1)), 'تحديث حساب لوحة التحكم', f?.sha);
+    sessionStorage.setItem(SESSION, JSON.stringify(CFG)); toast('اتغير ✓'); $('#np1').value = $('#np2').value = $('#npToken').value = '';
+  } catch (e) { err.textContent = e.status ? ghError(e) : 'مشكلة في الاتصال'; }
+  finally { busy(b, false); }
+};
+
+/* ───── save / discard ───── */
+const uploadsIn = o => new Set((JSON.stringify(o).match(/uploads\/[\w\-\/]+\.\w+/g) || []));
+$('#saveBtn').onclick = async () => {
+  for (const p of D.products) {
+    if (!p.id) { const base = slug(p.name.en) || 'piece'; let id = base, n = 2; while (D.products.some(x => x !== p && x.id === id)) id = base + '-' + n++; p.id = id; }
+    if (!p.name.ar && !p.name.en) return toast('في منتج من غير اسم — اكتب اسمه الأول', 3500);
+    for (const g of p.options || []) { if (!g.values.length) return toast(`الاختيار "${g.ar || g.en}" فاضي — ضيف اختيارات أو امسحه`, 3500); }
+  }
+  const b = $('#saveBtn'); busy(b, true, 'بننشر…');
+  try {
+    const before = uploadsIn(SAVED), after = uploadsIn(D);
+    const res = await ghPut('data.json', utf8b64(JSON.stringify(D, null, 2)), 'تحديث المتجر من لوحة التحكم', SHA);
+    SHA = res.content.sha; SAVED = clone(D); clearDirty();
+    for (const pth of before) if (!after.has(pth)) { try { await ghDelete(pth, 'مسح صورة مش مستخدمة'); } catch (_) {} }
+    toast('اتنشر ✓ هيظهر في الموقع خلال دقيقة أو اتنين', 4000);
+  } catch (e) { toast(ghError(e), 4000); }
+  finally { busy(b, false); }
+};
+$('#discardBtn').onclick = () => { if (!confirm('تلغي كل التعديلات اللي ما اتنشرتش؟')) return; D = clone(SAVED); clearDirty(); renderAll(); };
+
+/* ───── orders ───── */
+const OST = { new: 'جديد', confirmed: 'اتأكد', crafting: 'بيتصنع', shipped: 'اتشحن', delivered: 'اتسلم', cancelled: 'اتلغى' };
+let ORDERS = null, oFilter = 'open';
+async function loadOrders() {
+  const box = $('#ordersPanel'), url = D.settings.ordersUrl, key = localStorage.getItem('fada_order_key');
+  if (!url || !key) { box.innerHTML = `<h2>الطلبات</h2><p class="s">عشان الطلبات تظهر هنا، اعمل شيت الطلبات وحط اللينك وكلمة السر من ⚙️ الإعدادات.</p>`; return; }
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h2>الطلبات</h2><button class="btn ghost sm" id="oRef">تحديث</button></div><div class="loading" style="min-height:120px"><span class="spin"></span></div>`;
+  $('#oRef').onclick = loadOrders;
+  try { const r = await fetch(`${url}?action=orders&key=${encodeURIComponent(key)}`); const j = await r.json(); if (!j.ok) throw new Error(j.error); ORDERS = j.orders; drawOrders(); }
+  catch (e) { box.querySelector('.loading').outerHTML = `<p class="err">${String(e.message) === 'key' ? 'كلمة سر الطلبات غلط' : 'مقدرتش أجيب الطلبات. اتأكد من لينك الشيت.'}</p>`; }
+}
+function drawOrders() {
+  const box = $('#ordersPanel');
+  const F = { open: o => !['delivered', 'cancelled'].includes(o.status), all: () => true, ...Object.fromEntries(Object.keys(OST).map(k => [k, o => o.status === k])) };
+  const names = { open: 'المفتوحة', all: 'الكل', ...OST };
+  const list = ORDERS.filter(F[oFilter]);
+  const site = location.href.replace(/admin\.html.*$/, '');
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h2>الطلبات</h2><button class="btn ghost sm" id="oRef">تحديث</button></div>
+    <div class="filters" style="margin-top:12px">${Object.keys(names).map(k => `<button class="chip ${oFilter === k ? 'on' : ''}" data-of="${k}">${names[k]} <small>${ORDERS.filter(F[k]).length}</small></button>`).join('')}</div>
+    <div class="list">${list.length ? list.map(o => {
+      const msg = `أهلاً ${o.name} 🤍\nطلبك من فضة رقم ${o.id} حالته دلوقتي: ${OST[o.status]}.\nتقدر تتابعه من هنا: ${site}track.html?id=${o.id}&phone=${o.phone}`;
+      return `<div class="order"><div class="oh"><b class="ltr">${esc(o.id)}</b><select data-oid="${esc(o.id)}">${Object.entries(OST).map(([k, v]) => `<option value="${k}" ${o.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+      <div class="meta">${new Date(o.created).toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })} · ${esc(o.name)} · <span class="ltr">${esc(o.phone)}</span> · ${esc(o.gov)}</div>
+      <pre>${esc(o.items)}${o.engraving ? '\n\n✦ النقش:\n' + esc(o.engraving) : ''}${o.gift ? '\n\n🎁 هدية:\n' + esc(o.gift) : ''}\n\n📍 ${esc(o.address)}${o.notes ? '\n📝 ' + esc(o.notes) : ''}\n💳 ${esc(o.payment)} · الإجمالي ${Number(o.total).toLocaleString('ar-EG')} ج</pre>
+      <div class="row-btns"><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/20${String(o.phone).replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(msg)}">واتساب العميل</a><a class="btn ghost sm" href="tel:${esc(o.phone)}">اتصال</a></div></div>`; }).join('') : '<div class="empty-a">مفيش طلبات هنا</div>'}</div>`;
+  $('#oRef').onclick = loadOrders;
+  $$('[data-of]').forEach(b => b.onclick = () => { oFilter = b.dataset.of; drawOrders(); });
+  $$('[data-oid]').forEach(s => s.onchange = async () => {
+    s.disabled = true;
+    try {
+      const r = await fetch(D.settings.ordersUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ kind: 'status', key: localStorage.getItem('fada_order_key'), id: s.dataset.oid, status: s.value }) });
+      const j = await r.json(); if (!j.ok) throw 0;
+      ORDERS.find(o => o.id === s.dataset.oid).status = s.value; toast('اتغيرت ✓ — ابعت للعميل على الواتساب'); drawOrders();
+    } catch (_) { toast('مقدرتش أغيّر الحالة'); s.disabled = false; }
+  });
+}
+
+boot();
+})();
+</script>
+</body>
+</html>

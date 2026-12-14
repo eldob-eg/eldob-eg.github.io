@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop — FADA</title>
+<meta name="description" content="Shop FADA handcrafted 925 sterling silver jewelry: necklaces and personalized pieces with a Smart NFC memory gift box.">
+<meta name="theme-color" content="#f6f5f2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FADA — Crafted For You">
+<meta property="og:description" content="925 sterling silver, made to tell your story. Smart NFC memory gift box inside.">
+<meta property="og:image" content="img/poster-location.jpg">
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement,l=localStorage.getItem('fada_lang')||'en',t=localStorage.getItem('fada_theme')||'light';d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f6f5f2':'#0a0a0b';})();</script>
+<link rel="stylesheet" href="assets/fada.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="page-head">
+    <div class="crumbs"><a href="index.html" data-i="nav_home"></a><span>/</span><span data-i="nav_shop"></span></div>
+    <h1 class="display" id="shopTitle"></h1>
+    <p data-i="shop_sub"></p>
+  </header>
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" data-i-ph="search"></label>
+    <label class="sort"><select id="sort"></select></label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div style="height:clamp(60px,8vw,110px)"></div>
+</main>
+<script src="assets/fada.js"></script>
+<script>
+(() => {
+const F = FADA, { $, $$, esc, t, nm } = F;
+const url = new URL(location.href);
+const ST = { c: url.searchParams.get('c') || 'all', q: url.searchParams.get('q') || '', sort: url.searchParams.get('sort') || 'featured' };
+const SORTS = ['featured', 'new', 'low', 'high'];
+FADA.page({
+  t: {
+    en: { shop_all: 'All jewelry', shop_sub: 'Handcrafted 925 sterling silver, made to order and made to tell your story.', search: 'Search', s_featured: 'Featured', s_new: 'Newest', s_low: 'Price: low to high', s_high: 'Price: high to low', none: 'Nothing matches your search yet.' },
+    ar: { shop_all: 'كل المجوهرات', shop_sub: 'فضة إسترليني 925 مصنوعة يدويًا، بتتعمل حسب الطلب عشان تحكي حكايتك.', search: 'بحث', s_featured: 'المميز', s_new: 'الأحدث', s_low: 'السعر: من الأقل', s_high: 'السعر: من الأعلى', none: 'مفيش حاجة مطابقة لبحثك لسه.' },
+  },
+  init() {
+    $('#q').value = ST.q;
+    $('#q').addEventListener('input', () => { ST.q = $('#q').value.trim(); draw(); });
+    $('#sort').onchange = () => { ST.sort = $('#sort').value; draw(); };
+  },
+  render() {
+    $('#sort').innerHTML = SORTS.map(s => `<option value="${s}" ${ST.sort === s ? 'selected' : ''}>${esc(t('s_' + s))}</option>`).join('');
+    draw();
+  },
+});
+function draw() {
+  const vis = F.visible();
+  const cats = F.D.categories.filter(c => vis.some(p => p.category === c.id));
+  $('#chips').innerHTML = [{ id: 'all', label: t('all'), n: vis.length }, ...cats.map(c => ({ id: c.id, label: nm(c), n: vis.filter(p => p.category === c.id).length }))]
+    .map(c => `<button class="chip ${ST.c === c.id ? 'on' : ''}" data-c="${esc(c.id)}">${esc(c.label)}<small>${F.num(c.n)}</small></button>`).join('');
+  $$('#chips .chip').forEach(b => b.onclick = () => { ST.c = b.dataset.c; draw(); });
+  const cat = F.category(ST.c);
+  $('#shopTitle').textContent = cat ? nm(cat) : t('shop_all');
+  document.title = (cat ? nm(cat) : t('shop_all')) + ' — FADA';
+  const q = ST.q.toLowerCase();
+  let list = vis.filter(p => (ST.c === 'all' || p.category === ST.c) &&
+    (!q || [p.name.en, p.name.ar, nm(F.category(p.category)), p.short?.en, p.short?.ar].join(' ').toLowerCase().includes(q)));
+  if (ST.sort === 'low') list.sort((a, b) => a.price - b.price);
+  if (ST.sort === 'high') list.sort((a, b) => b.price - a.price);
+  if (ST.sort === 'new') list.sort((a, b) => String(b.created || '').localeCompare(String(a.created || '')));
+  if (ST.sort === 'featured') list.sort((a, b) => (a.status === 'soldout') - (b.status === 'soldout'));
+  $('#grid').innerHTML = list.length ? list.map(F.cardHTML).join('') : `<div class="empty-grid" style="grid-column:1/-1">${esc(t('none'))}</div>`;
+  F.bindCards($('#grid'));
+  const u = new URL(location.href);
+  ['c', 'q', 'sort'].forEach(k => { const v = ST[k]; if (v && !(k === 'c' && v === 'all') && !(k === 'sort' && v === 'featured')) u.searchParams.set(k, v); else u.searchParams.delete(k); });
+  history.replaceState(null, '', u);
+}
+})();
+</script>
+</body>
+</html>

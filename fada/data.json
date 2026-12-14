@@ -1,0 +1,83 @@
+{
+  "settings": {
+    "email": "Fada.crafted.for.you@gmail.com",
+    "whatsapp": "",
+    "instagram": "https://www.instagram.com/fada_crafted_for_you",
+    "tiktok": "https://www.tiktok.com/@fada_craftedforyou",
+    "facebook": "https://www.facebook.com/share/1Bwk9rMtjj/",
+    "liveDemo": "https://ahmed-donia-blush.vercel.app/",
+    "ordersUrl": "",
+    "freeShippingOver": 2000,
+    "leadDays": 3,
+    "featured": "kol-eltorok-toaady-eilayk-necklace"
+  },
+  "announcements": [
+    { "en": "Complimentary shipping on all orders above 2,000 EGP", "ar": "توصيل مجاني للطلبات أعلى من 2000 جنيه" },
+    { "en": "Invisible Smart NFC inside every gift box · Touch the box with your phone to relive memories", "ar": "تقنية NFC ذكية مدمجة خفية داخل علبة الهدايا · المس العلبة بهاتفك لتفتح موقع ذكرياتكم" },
+    { "en": "14-day free returns · 1-year craftsmanship warranty", "ar": "استبدال واسترجاع مجاني خلال 14 يوم · ضمان صناعة سنة" },
+    { "en": "Complimentary royal gift packaging with every piece", "ar": "تغليف فاخر ملكي مجاني مع كل قطعة" }
+  ],
+  "regions": [
+    { "fee": 50, "days": "1–2", "en": "Cairo & Giza", "ar": "القاهرة والجيزة", "gov": [["Cairo","القاهرة"],["Giza","الجيزة"]] },
+    { "fee": 65, "days": "2–3", "en": "Alexandria & Delta", "ar": "الإسكندرية والدلتا", "gov": [["Alexandria","الإسكندرية"],["Beheira","البحيرة"],["Dakahlia","الدقهلية"],["Damietta","دمياط"],["Gharbia","الغربية"],["Kafr El Sheikh","كفر الشيخ"],["Monufia","المنوفية"],["Qalyubia","القليوبية"],["Sharqia","الشرقية"]] },
+    { "fee": 75, "days": "3–4", "en": "Canal & Upper Egypt", "ar": "القناة والصعيد", "gov": [["Aswan","أسوان"],["Asyut","أسيوط"],["Beni Suef","بني سويف"],["Fayoum","الفيوم"],["Ismailia","الإسماعيلية"],["Luxor","الأقصر"],["Minya","المنيا"],["Port Said","بورسعيد"],["Qena","قنا"],["Sohag","سوهاج"],["Suez","السويس"]] },
+    { "fee": 90, "days": "3–5", "en": "Remote & Frontier", "ar": "المحافظات النائية والحدودية", "gov": [["Matrouh","مطروح"],["New Valley","الوادي الجديد"],["North Sinai","شمال سيناء"],["Red Sea","البحر الأحمر"],["South Sinai","جنوب سيناء"]] }
+  ],
+  "categories": [
+    { "id": "necklaces", "en": "Necklaces", "ar": "سلاسل", "image": "img/necklace-candles.jpg" }
+  ],
+  "products": [
+    {
+      "id": "kol-eltorok-toaady-eilayk-necklace",
+      "status": "active",
+      "category": "necklaces",
+      "name": { "en": "All Roads Lead to You", "ar": "كل الطرق تؤدي إليك" },
+      "price": 1400,
+      "compare": 1800,
+      "rating": 4.9,
+      "reviews": 12,
+      "badges": ["nfc", "bestseller"],
+      "madeToOrder": true,
+      "nfc": true,
+      "short": {
+        "en": "Your story, pinned in sterling silver.",
+        "ar": "قصتك، مُثبّتة في قطعة من الفضة الإسترلينية."
+      },
+      "desc": {
+        "en": "Some places never leave you. The street where you met. The corner where it all started. We turn that exact spot into a piece you can wear.\n\nEach pendant is engraved with a detailed map of your place, a tiny red heart marking the exact point, and its GPS coordinates. Around it, the words كل الطرق تودّي إليك wrap the whole story together.\n\nYour pendant arrives in a signature Fada box with a built-in NFC chip. One tap from your phone opens a private page made just for you: your photos, videos and personal messages, a live love counter, and your location with its GPS coordinates.",
+        "ar": "هناك أماكن لا تغادر ذاكرتك أبداً؛ الشارع الذي التقيتما فيه، أو المكان الذي بدأ فيه كل شيء. نحن نحول ذلك الموقع تحديداً إلى قطعة يمكنك ارتداؤها.\n\nتتضمن كل سلسلة نقشاً لخريطة دقيقة للمكان الذي اخترته، مع قلب أحمر صغير يحدد النقطة بدقة، بالإضافة إلى إحداثيات الموقع (GPS). وتلتف حولها عبارة \"كل الطرق تؤدي إليك\" لتجمع تفاصيل قصتك في قطعة واحدة.\n\nتصلك السلسلة في علبة مميزة من فضة مزودة بشريحة NFC مدمجة. بمجرد تقريب هاتفك منها، ستفتح صفحة خاصة أُعدّت خصيصاً لك: صورك ومقاطع الفيديو ورسائلك، وعدّاد للحب يعمل لحظة بلحظة، وموقعك الجغرافي مع إحداثيات الـ GPS."
+      },
+      "images": [
+        { "src": "img/poster-location.jpg" },
+        { "src": "img/poster-square.jpg" },
+        { "src": "img/poster-circle.jpg" },
+        { "src": "img/product-main.jpg" }
+      ],
+      "stageOption": "pendant",
+      "options": [
+        {
+          "id": "pendant", "en": "Pendant shape", "ar": "شكل الدلاية",
+          "values": [
+            { "id": "location", "en": "Location", "ar": "اللوكيشن", "shape": "drop", "img": "img/pendant-location.webp", "light": "img/light-location.webp", "photo": "img/poster-location.jpg" },
+            { "id": "square", "en": "Square", "ar": "المربع", "shape": "rect", "img": "img/pendant-square.webp", "light": "img/light-square.webp", "photo": "img/poster-square.jpg" },
+            { "id": "circle", "en": "Circle", "ar": "الدائرة", "shape": "circle", "img": "img/pendant-circle.webp", "light": "img/light-circle.webp", "photo": "img/poster-circle.jpg" }
+          ]
+        },
+        {
+          "id": "chain", "en": "Chain", "ar": "شكل السلسلة",
+          "values": [
+            { "id": "grommet", "en": "Grommet", "ar": "جرومت", "img": "img/chain-grommet.jpg", "light": "img/light-grommet.webp", "chain": true },
+            { "id": "cable", "en": "Cable", "ar": "حلقات", "img": "img/chain-cable.jpg", "light": "img/light-cable.webp", "chain": true },
+            { "id": "box", "en": "Box", "ar": "صندوق", "img": "img/chain-box.jpg", "light": "img/light-box.webp", "chain": true }
+          ]
+        }
+      ],
+      "engrave": {
+        "type": "map",
+        "required": true,
+        "phrase": "كل الطرق تؤدي إليك"
+      },
+      "created": "2026-11-01"
+    }
+  ]
+}

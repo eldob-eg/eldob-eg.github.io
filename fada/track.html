@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Track your order — FADA</title>
+<meta name="description" content="FADA: handcrafted 925 sterling silver from Egypt, personalized with your place, your words and your memories. Smart NFC memory gift box inside. Free shipping over 2,000 EGP · 14-day returns.">
+<meta name="theme-color" content="#f6f5f2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FADA — Crafted For You">
+<meta property="og:description" content="925 sterling silver, made to tell your story. Smart NFC memory gift box inside.">
+<meta property="og:image" content="img/poster-location.jpg">
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement,l=localStorage.getItem('fada_lang')||'en',t=localStorage.getItem('fada_theme')||'light';d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f6f5f2':'#0a0a0b';})();</script>
+<link rel="stylesheet" href="assets/fada.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="page-head" style="text-align:center">
+    <div class="eyebrow" data-i="tr_e"></div>
+    <h1 class="display" data-i="tr_t"></h1>
+    <p style="margin-inline:auto" data-i="tr_s"></p>
+  </header>
+  <div class="track-card">
+    <div class="grid2">
+      <div class="field" style="max-width:none"><label for="tId" data-i="tr_id"></label><input id="tId" dir="ltr" placeholder="FD-…" autocomplete="off" style="text-transform:uppercase"></div>
+      <div class="field" style="max-width:none"><label for="tPhone" data-i="f_phone"></label><input id="tPhone" type="tel" dir="ltr" placeholder="01xxxxxxxxx"></div>
+    </div>
+    <button class="btn block" id="tGo" style="margin-top:16px" data-i="tr_go"></button>
+    <div class="mine" id="mine"></div>
+    <p class="err" id="tErr"></p>
+    <div id="tOut"></div>
+  </div>
+</main>
+<script src="assets/fada.js"></script>
+<script>
+(() => {
+const F = FADA, { $, $$, esc, t, nm, fmt } = F;
+const STEPS = ['new', 'confirmed', 'crafting', 'shipped', 'delivered'];
+let last = null;
+FADA.page({
+  t: {
+    en: { tr_e: 'Order status', tr_t: 'Track your order.', tr_s: 'Enter your order number and the mobile number you ordered with.', tr_id: 'Order number', tr_go: 'Track', tr_mine: 'Your recent orders:',
+      tr_nf: 'We couldn’t find this order. Check the number and the mobile number.', tr_off: 'Online tracking isn’t switched on yet. Message us on Instagram or by email with your order number.', tr_err: 'Something went wrong. Try again in a minute.',
+      st_new: 'Order received', st_new_s: 'We got your order and will message you to confirm.', st_confirmed: 'Confirmed', st_confirmed_s: 'Details and engraving confirmed.',
+      st_crafting: 'Being crafted', st_crafting_s: 'Your piece is being made by hand in our workshop.', st_shipped: 'On its way', st_shipped_s: 'With the courier now.', st_delivered: 'Delivered', st_delivered_s: 'Enjoy it. We hope it holds your story for years.',
+      st_cancelled: 'Cancelled', st_cancelled_s: 'This order was cancelled. Message us if this is unexpected.', placed: 'Placed on', total: 'Total' },
+    ar: { tr_e: 'حالة الطلب', tr_t: 'تابع طلبك.', tr_s: 'اكتب رقم الطلب ورقم الموبايل اللي طلبت بيه.', tr_id: 'رقم الطلب', tr_go: 'تابع', tr_mine: 'طلباتك الأخيرة:',
+      tr_nf: 'ملقيناش الطلب ده. اتأكد من رقم الطلب ورقم الموبايل.', tr_off: 'متابعة الطلبات أونلاين لسه ما اشتغلتش. كلمنا على إنستجرام أو الإيميل برقم طلبك.', tr_err: 'حصلت مشكلة. جرّب تاني بعد دقيقة.',
+      st_new: 'الطلب وصل', st_new_s: 'طلبك وصلنا وهنكلمك نأكده.', st_confirmed: 'اتأكد', st_confirmed_s: 'التفاصيل والنقش اتأكدوا.',
+      st_crafting: 'بيتصنع', st_crafting_s: 'قطعتك بتتعمل بإيد في الورشة.', st_shipped: 'في الطريق', st_shipped_s: 'مع شركة الشحن دلوقتي.', st_delivered: 'اتسلم', st_delivered_s: 'نتمنى تعيش معاك وتحكي حكايتك سنين.',
+      st_cancelled: 'اتلغى', st_cancelled_s: 'الطلب ده اتلغى. كلمنا لو ده مش متوقع.', placed: 'اتطلب يوم', total: 'الإجمالي' },
+  },
+  init() {
+    const u = new URL(location.href);
+    $('#tId').value = u.searchParams.get('id') || ''; $('#tPhone').value = u.searchParams.get('phone') || '';
+    $('#tGo').onclick = go;
+    [$('#tId'), $('#tPhone')].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+    if ($('#tId').value && $('#tPhone').value) setTimeout(go, 50);
+  },
+  render() {
+    const mine = F.STORE.get('fada_orders', []);
+    $('#mine').innerHTML = mine.length ? `<small style="color:var(--mute);width:100%">${esc(t('tr_mine'))}</small>` + mine.map(o => `<button class="chip" data-id="${esc(o.id)}" data-ph="${esc(o.phone)}" dir="ltr">${esc(o.id)}</button>`).join('') : '';
+    $$('#mine .chip').forEach(b => b.onclick = () => { $('#tId').value = b.dataset.id; $('#tPhone').value = b.dataset.ph; go(); });
+    if (last) show(last);
+  },
+});
+async function go() {
+  const id = $('#tId').value.trim().toUpperCase(), phone = $('#tPhone').value.replace(/[\s-]/g, '');
+  $('#tErr').textContent = ''; $('#tOut').innerHTML = '';
+  if (!id || !phone) return;
+  const api = F.settings().ordersUrl;
+  if (!api) { $('#tErr').textContent = t('tr_off'); return; }
+  const b = $('#tGo'); b.disabled = true;
+  try {
+    const r = await fetch(`${api}?action=track&id=${encodeURIComponent(id)}&phone=${encodeURIComponent(phone)}`);
+    const j = await r.json();
+    if (!j.ok) { $('#tErr').textContent = t('tr_nf'); last = null; }
+    else { last = j; show(j); const u = new URL(location.href); u.searchParams.set('id', id); u.searchParams.set('phone', phone); history.replaceState(null, '', u); }
+  } catch (_) { $('#tErr').textContent = t('tr_err'); }
+  b.disabled = false;
+}
+function show(j) {
+  const when = s => s ? new Date(s).toLocaleString(F.lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
+  const hist = {}; (j.history || []).forEach(h => { hist[h.status] = h.at; });
+  let steps;
+  if (j.status === 'cancelled') steps = `<li class="done now"><div><b>${esc(t('st_cancelled'))}</b><small>${esc(t('st_cancelled_s'))}</small></div></li>`;
+  else {
+    const cur = Math.max(0, STEPS.indexOf(j.status));
+    steps = STEPS.map((s, i) => `<li class="${i <= cur ? 'done' : ''} ${i === cur ? 'now' : ''}"><div><b>${esc(t('st_' + s))}</b><small>${i === cur ? esc(t('st_' + s + '_s')) : ''}${hist[s] ? ' · ' + esc(when(hist[s])) : ''}</small></div></li>`).join('');
+  }
+  $('#tOut').innerHTML = `<div class="ord-head"><b dir="ltr">${esc(j.id)}</b><small style="color:var(--mute)">${esc(t('placed'))} ${esc(when(j.created))}${j.total ? ' · ' + esc(t('total')) + ' ' + fmt(j.total) : ''}</small></div>
+    ${j.items ? `<p style="color:var(--soft);font-size:13.5px;margin-top:10px;white-space:pre-line">${esc(j.items)}</p>` : ''}
+    <ol class="timeline">${steps}</ol>`;
+}
+})();
+
+</script>
+</body>
+</html>
