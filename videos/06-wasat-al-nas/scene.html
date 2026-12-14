@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>يقين 06: وسط الناس ولوحدك</title>
+<!-- فيديو 6: "ممكن يبقى وسط ٥٠ واحد بس حاسس إنه لوحده... في ربنا". ثيم: navy
+     خليط: ميدان زحمة (رسم مسطّح) بيبهت لحد ما يفضل لوحده + سطح بالليل يناجي ربنا + خطوط دهبية.
+     ?t=ثانية بيرسم فريم واحد. -->
+<style>
+@font-face{font-family:Ruqaa;src:url(../../video-brand/fonts/aref-ruqaa-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(../../video-brand/fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(../../video-brand/fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#000}
+.frame{width:1080px;height:1920px;position:relative;overflow:hidden;background:#0A1222}
+svg.stage{position:absolute;inset:0}
+#topfade{position:absolute;left:0;right:0;top:0;height:600px;background:linear-gradient(180deg,rgba(5,8,18,.9),rgba(5,8,18,.5) 60%,transparent)}
+.wm{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:13px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.wm svg{width:65px;height:65px;overflow:visible}
+.wm .w{font:700 44px Amiri;color:#F2EAD6;line-height:1}
+.wm .s{width:1px;height:42px;background:#F2EAD6;opacity:.35}
+.wm .n{font:700 34px Ruqaa;color:#E8C26A;line-height:1}
+.cap{position:absolute;top:285px;left:60px;right:60px;text-align:center;font:700 76px/1.45 Amiri;color:#F2EAD6;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+.cap span{display:inline-block;margin:0 9px}
+.cap .a{color:#E8C26A;text-shadow:0 0 22px rgba(232,194,106,.5),0 2px 10px rgba(0,0,0,.7)}
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="frame">
+<svg class="stage" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="duskG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2346"/><stop offset=".55" stop-color="#4A3F6B"/><stop offset="1" stop-color="#8C6A78"/></linearGradient>
+    <linearGradient id="nightG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050A1C"/><stop offset=".7" stop-color="#14204A"/><stop offset="1" stop-color="#253366"/></linearGradient>
+    <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".5"/><stop offset=".8" stop-color="#FFE7A3" stop-opacity=".08"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></linearGradient>
+    <radialGradient id="warmG"><stop offset="0" stop-color="#FFC66B" stop-opacity=".55"/><stop offset=".45" stop-color="#FF9F45" stop-opacity=".15"/><stop offset="1" stop-color="#FF9F45" stop-opacity="0"/></radialGradient>
+    <radialGradient id="poolG"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".45"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient>
+    <radialGradient id="moonG"><stop offset="0" stop-color="#FFF1C9" stop-opacity=".45"/><stop offset="1" stop-color="#FFF1C9" stop-opacity="0"/></radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+    <pattern id="kufiP" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#CFC8BA"/></pattern>
+  </defs>
+
+  <!-- ================= الميدان ================= -->
+  <g id="plaza">
+    <rect width="1080" height="1920" fill="url(#duskG)"/>
+    <g id="pStars"></g>
+    <!-- بيوت ورا -->
+    <g fill="#2E2A48">
+      <rect x="0" y="880" width="220" height="420"/><rect x="200" y="960" width="200" height="340"/><rect x="380" y="900" width="160" height="400"/>
+      <rect x="520" y="840" width="230" height="460"/><rect x="730" y="930" width="180" height="370"/><rect x="890" y="870" width="190" height="430"/>
+    </g>
+    <path d="M600 840C600 760 690 760 690 840Z" fill="#2E2A48"/>
+    <rect x="455" y="760" width="26" height="160" fill="#2E2A48"/><path d="M455 760L468 720L481 760Z" fill="#2E2A48"/>
+    <g id="pWins" fill="#F6C86E"></g>
+    <rect y="1290" width="1080" height="630" fill="#3B3352"/>
+    <path d="M0 1290H1080" stroke="#57507A" stroke-width="6"/>
+    <g opacity=".25" stroke="#6E6590" stroke-width="3"><path d="M-200 1920L380 1290M200 1920L470 1290M540 1920V1290M880 1920L610 1290M1280 1920L700 1290"/></g>
+
+    <polygon id="pBeam" points="480,0 600,0 790,1760 290,1760" fill="url(#beamG)" opacity="0"/>
+    <ellipse id="pPool" cx="540" cy="1720" rx="260" ry="50" fill="url(#poolG)" opacity="0"/>
+    <g id="crowdBack"></g>
+    <g id="hero"></g>
+    <g id="crowdFront"></g>
+    <circle id="ringHero" cx="540" cy="1560" r="250" fill="none" stroke="#E8C26A" stroke-width="4" filter="url(#glow)" opacity="0"/>
+    <text id="yaRabb" x="540" y="1150" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="150" fill="#E8C26A" filter="url(#softglow)">يَا رَبّ</text>
+    <g id="fifty">
+      <circle cx="540" cy="900" r="150" fill="#0C1328" fill-opacity=".75" stroke="#E8C26A" stroke-width="4"/>
+      <circle cx="540" cy="900" r="132" fill="none" stroke="#E8C26A" stroke-width="1.5" stroke-dasharray="4 8" opacity=".6"/>
+      <text id="fiftyN" x="540" y="950" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="150" fill="#E8C26A" filter="url(#glow)">٥٠</text>
+    </g>
+    <text id="ma3ak" x="540" y="1040" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="120" fill="#E8C26A" filter="url(#softglow)">معاك ربنا</text>
+  </g>
+
+  <!-- ================= السطح بالليل ================= -->
+  <g id="roof">
+    <rect width="1080" height="1920" fill="url(#nightG)"/>
+    <g id="rStars"></g>
+    <circle cx="800" cy="620" r="200" fill="url(#moonG)"/>
+    <path d="M830 560A70 70 0 1 0 830 680A60 60 0 0 1 830 560Z" fill="#FFF1C9"/>
+    <g fill="#0E1430">
+      <rect x="0" y="1060" width="160" height="300"/><rect x="140" y="1120" width="150" height="240"/><rect x="270" y="1000" width="120" height="360"/>
+      <rect x="690" y="1080" width="140" height="280"/><rect x="810" y="1010" width="130" height="350"/><rect x="930" y="1100" width="150" height="260"/>
+    </g>
+    <path d="M360 1100C360 1010 470 1010 470 1100Z" fill="#0E1430"/><rect x="560" y="930" width="22" height="430" fill="#0E1430"/><path d="M560 930L571 890L582 930Z" fill="#0E1430"/>
+    <g id="rWins" fill="#F6C86E"></g>
+    <!-- سطح -->
+    <rect y="1350" width="1080" height="570" fill="#2A2438"/>
+    <rect y="1330" width="1080" height="40" fill="#3A3350"/>
+    <g fill="#3A3350"><rect x="60" y="1280" width="30" height="60"/><rect x="990" y="1280" width="30" height="60"/></g>
+    <circle id="rWarm" cx="300" cy="1620" r="600" fill="url(#warmG)"/>
+    <g id="rLantern" transform="translate(236 1560) scale(1.2)">
+      <path d="M50 4v10" stroke="#C9A24E" stroke-width="4" fill="none"/><circle cx="50" cy="16" r="5" fill="none" stroke="#C9A24E" stroke-width="3.5"/>
+      <path d="M30 92V52Q30 30 50 20Q70 30 70 52V92Z" fill="#FFD27A"/>
+      <path d="M30 92V52Q30 30 50 20Q70 30 70 52V92" fill="none" stroke="#C9A24E" stroke-width="5"/>
+      <path d="M22 92h56v8H22z" fill="#9C7A36"/>
+      <path id="rFlame" d="M50 46C57 56 59 62 59 67A9 9 0 0 1 41 67C41 62 43 56 50 46Z" fill="#FFF6DA"/>
+    </g>
+    <g id="seated" transform="translate(0 150)">
+      <polygon points="330,1450 750,1450 930,1720 150,1720" fill="#7A2331"/>
+      <polygon points="352,1466 728,1466 892,1702 188,1702" fill="none" stroke="#C9A24E" stroke-width="5"/>
+      <ellipse cx="540" cy="1608" rx="196" ry="50" fill="#D6CFBF"/>
+      <path d="M432 1620C426 1500 456 1420 494 1392L586 1392C624 1420 654 1500 648 1620Z" fill="#E7E1D3"/>
+      <path d="M586 1392C624 1420 654 1500 648 1620L600 1620C610 1520 600 1440 586 1392Z" fill="#000" opacity=".08"/>
+      <path id="sArmL" class="ln" stroke="#E7E1D3" stroke-width="40"/><path id="sArmR" class="ln" stroke="#E7E1D3" stroke-width="40"/>
+      <circle id="sHandL" r="18" fill="#C99A78"/><circle id="sHandR" r="18" fill="#C99A78"/>
+      <rect x="524" y="1356" width="32" height="40" fill="#B98A6A"/>
+      <circle cx="540" cy="1320" r="54" fill="#C99A78"/>
+      <path d="M486 1318Q486 1392 540 1402Q594 1392 594 1318Q568 1346 540 1346Q512 1346 486 1318Z" fill="#2A211E"/>
+      <path d="M516 1346Q540 1334 564 1346" stroke="#2A211E" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M484 1306Q488 1256 540 1252Q592 1256 596 1306Z" fill="#F2EEE6"/>
+      <path d="M484 1306Q488 1256 540 1252Q592 1256 596 1306Z" fill="url(#kufiP)" opacity=".6"/>
+      <ellipse cx="522" cy="1318" rx="4.5" ry="1.3" fill="#1C1513"/><ellipse cx="558" cy="1318" rx="4.5" ry="1.3" fill="#1C1513"/>
+    </g>
+    <g id="uns"></g>
+  </g>
+
+  <!-- كارت "فنقول له: في ربنا" + الدايرة اللي بتقفل -->
+  <circle id="iris" cx="540" cy="1150" r="0" fill="#03060F"/>
+  <g id="card1">
+    <text x="540" y="900" text-anchor="middle" font-family="Amiri" font-weight="400" font-size="58" fill="#F2EAD6">فنقول له</text>
+    <text x="540" y="1110" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="170" fill="#E8C26A" filter="url(#softglow)">فِي رَبِّنَا</text>
+  </g>
+  <g id="duaCard">
+    <rect x="80" y="700" width="920" height="560" rx="30" fill="#0B1326" fill-opacity=".9" stroke="#E8C26A" stroke-width="3"/>
+    <rect x="102" y="722" width="876" height="516" rx="22" fill="none" stroke="#E8C26A" stroke-width="1.5" stroke-dasharray="6 8" opacity=".7"/>
+    <path d="M540 680L564 704L540 728L516 704Z" fill="#E8C26A" filter="url(#glow)"/>
+    <text id="d1" x="540" y="900" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="110" fill="#E8C26A" filter="url(#glow)">اللهُ اللهُ رَبِّي</text>
+    <text id="d2" x="540" y="1060" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="88" fill="#F2EAD6">لَا أُشْرِكُ بِهِ شَيْئًا</text>
+    <text id="d3" x="540" y="1180" text-anchor="middle" font-family="Amiri" font-weight="400" font-size="36" fill="#F2EAD6" opacity=".55">دعاء الكرب · رواه أبو داود</text>
+  </g>
+</svg>
+<div id="topfade"></div>
+<div class="wm">
+  <svg viewBox="0 0 100 100">
+    <path d="M50 4v8" fill="none" stroke="#F2EAD6" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="50" cy="15" r="3" fill="none" stroke="#F2EAD6" stroke-width="2.2"/>
+    <path d="M30 92V52Q30 30 50 20Q70 30 70 52V92M24 92h52" fill="none" stroke="#F2EAD6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50 44C57 55 59 61 59 66A9 9 0 0 1 41 66C41 61 43 55 50 44Z" fill="#E8C26A" style="filter:drop-shadow(0 0 3px #E8C26A) drop-shadow(0 0 9px #E8C26A)"/>
+  </svg>
+  <div class="w">يَقين</div><div class="s"></div><div class="n">إسلام الفرماوي</div>
+</div>
+<div class="cap" id="cap"></div>
+</div>
+
+<script>
+/* الكلام كلمة كلمة: [بداية, نهاية, [[كلمة, وقت, مميزة]]] */
+const CAPS=[
+ [0.00,2.85,[['بيدعي',0.05],['عليك',0.75],['عشان',1.0],['تقول',1.1],['يا',1.4,1],['رب',1.4,1]]],
+ [2.90,4.70,[['الواحد',2.9],['ممكن',3.25],['يبقى',3.5],['وسط',3.75],['٥٠',4.0,1],['واحد',4.5]]],
+ [4.75,9.30,[['بس',4.75],['حاسس',5.75],['إنه',6.0],['لوحده',6.25,1]]],
+ [11.00,12.20,[['وربنا',11.0],['رحيم',12.0,1]]],
+ [12.25,15.20,[['يعني',12.25],['لو',13.75],['إنت',14.25],['حتى',14.5],['مش',14.75]]],
+ [15.25,16.20,[['إن',15.25],['معاك',15.75],['ناس',16.0]]],
+ [16.25,19.90,[['معاك',16.25,1],['ربنا',17.25,1]]],
+ [20.00,22.95,[['ناجي',20.0,1],['الرب',21.0],['سبحانه',21.25],['وتعالى',21.75]]],
+ [23.00,23.70,[['اختلي',23.0,1],['بيه',23.5]]],
+ [23.75,26.65,[['تعوّد',23.75],['الأُنس',24.25,1],['جلّ',24.75],['وعلا',25.5]]],
+ [26.75,28.45,[['وهذا',26.75],['من',27.5],['العلاج',27.75,1]]],
+];
+const DUR=32.5;
+
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const easeOut=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.8;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,m)=>a+(b-a)*m;
+function kf(t,k){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++){if(t<=k[i][0]){const[a,va]=k[i-1],[b,vb]=k[i];return va+(vb-va)*ease((t-a)/(b-a))}}return k[k.length-1][1]}
+let seed=61;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const mk=(p,tag,a={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;p.appendChild(e);return e};
+
+/* نجوم وشبابيك */
+const PST=[...Array(40)].map(()=>({c:mk($('pStars'),'circle',{cx:rnd()*1080,cy:rnd()*800,r:.8+rnd()*1.6,fill:'#FFF'}),p:rnd()*6}));
+const RST=[...Array(120)].map(()=>({c:mk($('rStars'),'circle',{cx:rnd()*1080,cy:rnd()*1050,r:.8+rnd()*2,fill:'#FFF'}),p:rnd()*6}));
+[[30,940],[120,1000],[250,1010],[420,950],[560,900],[650,980],[780,990],[940,920],[1000,1040],[300,1120],[600,1100],[820,1150]].forEach(([x,y])=>mk($('pWins'),'rect',{x,y,width:34,height:46,rx:4,opacity:.85}));
+for(let i=0;i<26;i++){const x=Math.floor(rnd()*1050),y=1020+Math.floor(rnd()*300);if((x>390&&x<690))continue;mk($('rWins'),'rect',{x,y,width:18,height:24,rx:2,opacity:.5+rnd()*.5})}
+
+/* ===== الناس (رسم مسطّح) ===== */
+const ROBES=['#8E6E5A','#5D6B7A','#A68A6D','#6E5A73','#4F6B60','#B0956F','#7A5C52','#5A6E8C'];
+const SKINS=['#C99A78','#A97A5C','#D8AE8E','#B8876A'];
+function person(parent,x,y,s,robe,skin,cap){
+  const g=mk(parent,'g',{transform:`translate(${x} ${y}) scale(${s})`});
+  const body=mk(g,'path',{d:'M-46 0C-50 -90 -40 -170 -24 -200L24 -200C40 -170 50 -90 46 0Z',fill:robe});
+  const head=mk(g,'circle',{cx:0,cy:-232,r:30,fill:skin});
+  let hat=null;if(cap)hat=mk(g,'path',{d:'M-30 -238Q-28 -266 0 -268Q28 -266 30 -238Z',fill:cap});
+  const ol=mk(g,'path',{d:'M-46 0C-50 -90 -40 -170 -24 -200L24 -200C40 -170 50 -90 46 0ZM30 -232A30 30 0 1 1 -30 -232A30 30 0 1 1 30 -232Z',fill:'none',stroke:'#C9C2DA','stroke-width':3,'stroke-dasharray':'8 8',opacity:0});
+  return{g,body,head,hat,ol,x,y,s};
+}
+const CROWD=[];
+for(let i=0;i<50;i++){
+  const y=1330+Math.pow(rnd(),.8)*520, s=.55+(y-1330)/520*.75;
+  let x=40+rnd()*1000;
+  if(Math.abs(x-540)<120&&y>1450)x+=x<540?-170:170;
+  CROWD.push({y,s,x,robe:ROBES[Math.floor(rnd()*ROBES.length)],skin:SKINS[Math.floor(rnd()*SKINS.length)],cap:rnd()<.45?'#EDE8DE':null,i,ph:rnd()*6,dir:x<540?-1:1});
+}
+CROWD.sort((a,b)=>a.y-b.y);
+CROWD.forEach(c=>{const parent=c.y<1600?$('crowdBack'):$('crowdFront');c.P=person(parent,c.x,c.y,c.s,c.robe,c.skin,c.cap)});
+const ORDER=[...CROWD].sort((a,b)=>Math.abs(a.x-540)-Math.abs(b.x-540));ORDER.forEach((c,k)=>c.k=k);
+
+/* البطل واقف */
+const H=$('hero');
+const hg=mk(H,'g',{});
+mk(hg,'ellipse',{cx:0,cy:4,rx:70,ry:14,fill:'#000',opacity:.3});
+mk(hg,'path',{d:'M-52 0C-58 -100 -46 -190 -28 -224L28 -224C46 -190 58 -100 52 0Z',fill:'#E7E1D3'});
+mk(hg,'path',{d:'M28 -224C46 -190 58 -100 52 0L20 0C30 -90 30 -180 28 -224Z',fill:'#000',opacity:.08});
+const hArmL=mk(hg,'path',{class:'ln',stroke:'#E7E1D3','stroke-width':26});
+const hArmR=mk(hg,'path',{class:'ln',stroke:'#E7E1D3','stroke-width':26});
+const hHandL=mk(hg,'circle',{r:12,fill:'#C99A78'}),hHandR=mk(hg,'circle',{r:12,fill:'#C99A78'});
+const hHead=mk(hg,'g',{});
+mk(hHead,'rect',{x:-10,y:-240,width:20,height:24,fill:'#B98A6A'});
+mk(hHead,'circle',{cx:0,cy:-262,r:36,fill:'#C99A78'});
+mk(hHead,'path',{d:'M-36 -262Q-36 -212 0 -206Q36 -212 36 -262Q18 -244 0 -244Q-18 -244 -36 -262Z',fill:'#2A211E'});
+mk(hHead,'path',{d:'M-37 -270Q-34 -302 0 -304Q34 -302 37 -270Z',fill:'#F2EEE6'});
+const hEyeL=mk(hHead,'ellipse',{cx:-12,cy:-264,rx:3.2,ry:3.6,fill:'#1C1513'}),hEyeR=mk(hHead,'ellipse',{cx:12,cy:-264,rx:3.2,ry:3.6,fill:'#1C1513'});
+const HP={rest:[[-28,-212],[-40,-150],[-36,-96],[28,-212],[40,-150],[36,-96]],
+  dua:[[-28,-212],[-52,-160],[-30,-214],[28,-212],[52,-160],[30,-214]],
+  hug:[[-28,-212],[-36,-160],[14,-172],[28,-212],[36,-160],[-14,-172]]};
+function drawHero(pose,look,scale){
+  const a=pose;
+  hArmL.setAttribute('d',`M${a[0]}L${a[1]}L${a[2]}`);hArmR.setAttribute('d',`M${a[3]}L${a[4]}L${a[5]}`);
+  hHandL.setAttribute('cx',a[2][0]);hHandL.setAttribute('cy',a[2][1]);hHandR.setAttribute('cx',a[5][0]);hHandR.setAttribute('cy',a[5][1]);
+  hHead.setAttribute('transform',`rotate(${look*-8} 0 -230) translate(0 ${look*-2})`);
+  const ry=look<-.3?1.2:3.6;hEyeL.setAttribute('ry',ry);hEyeR.setAttribute('ry',ry);
+  hEyeL.setAttribute('cy',-264-look*5);hEyeR.setAttribute('cy',-264-look*5);
+  H.setAttribute('transform',`translate(540 1740) scale(${scale})`);
+}
+const mixP=(a,b,m)=>a.map((p,i)=>[lerp(p[0],b[i][0],m),lerp(p[1],b[i][1],m)]);
+
+/* الجالس على السطح */
+const SP={rest:{L:[[492,1400],[452,1490],[452,1568]],R:[[588,1400],[628,1490],[628,1568]]},
+  dua:{L:[[492,1400],[462,1490],[506,1430]],R:[[588,1400],[618,1490],[574,1430]]}};
+function drawSeated(m){const f=(A,B)=>A.map((p,i)=>[lerp(p[0],B[i][0],m),lerp(p[1],B[i][1],m)]);
+  const L=f(SP.rest.L,SP.dua.L),R=f(SP.rest.R,SP.dua.R),d=q=>`M${q[0]}L${q[1]}L${q[2]}`;
+  $('sArmL').setAttribute('d',d(L));$('sArmR').setAttribute('d',d(R));
+  $('sHandL').setAttribute('cx',L[2][0]);$('sHandL').setAttribute('cy',L[2][1]);$('sHandR').setAttribute('cx',R[2][0]);$('sHandR').setAttribute('cy',R[2][1]);}
+
+/* نور الأُنس حواليه */
+const UNS=[...Array(30)].map(()=>({c:mk($('uns'),'circle',{fill:'#FFE7A3'}),a:rnd()*6.28,r:120+rnd()*260,sp:.15+rnd()*.25,z:1.5+rnd()*3,ph:rnd()}));
+
+/* الكلام */
+const capEl=$('cap');let lastCap=-1,capWords=[];
+function drawCaption(t){
+  const i=CAPS.findIndex(c=>t>=c[0]-.05&&t<c[1]+.2);
+  if(i!==lastCap){lastCap=i;capEl.innerHTML='';capWords=[];
+    if(i>=0)CAPS[i][2].forEach(w=>{const s=document.createElement('span');s.textContent=w[0];if(w[2])s.className='a';capEl.appendChild(s);capWords.push(s)})}
+  if(i<0)return;const[,end,words]=CAPS[i],out=1-seg(t,end,end+.2);
+  capWords.forEach((s,k)=>{const p=easeOut(seg(t,words[k][1]-.05,words[k][1]+.18));
+    s.style.opacity=p*out;s.style.transform=`translateY(${(1-p)*16}px)`;s.style.filter=`blur(${(1-p)*6}px)`});
+}
+
+function render(t){
+  drawCaption(t);
+  const roofM=kf(t,[[0,0],[19.6,0],[20.4,1]]);
+  $('plaza').setAttribute('opacity',1-roofM);$('plaza').style.display=roofM<1?'':'none';
+  $('roof').setAttribute('opacity',roofM);$('roof').style.display=roofM>0?'':'none';
+
+  /* الكاميرا في الميدان: قريب على البطل، تبعد مع "وسط ٥٠ واحد"، وتقرّب تاني مع "لوحده" */
+  const zoom=kf(t,[[0,1.75],[2.7,1.6],[3.6,1.0],[5.8,1.0],[9.3,1.35],[11,1.3],[19.6,1.5]]);
+  $('plaza').setAttribute('transform',`translate(540 1560) scale(${zoom}) translate(-540 -1560)`);
+  PST.forEach(o=>o.c.setAttribute('opacity',.3+.5*(.5+.5*Math.sin(o.p+t*1.2))));
+
+  /* البطل */
+  const duaM=kf(t,[[0,0],[1.1,0],[1.6,1],[2.7,1],[3.2,0]]);
+  const hugM=kf(t,[[0,0],[5.8,0],[6.6,1],[10.9,1],[11.5,0]]);
+  let pose=mixP(mixP(HP.rest,HP.dua,duaM),HP.hug,hugM);
+  const look=duaM*1-hugM*.6+kf(t,[[0,0],[11,0],[11.6,.6],[19.6,.6]]);
+  drawHero(pose,look,1.3);
+
+  /* يا رب */
+  const yr=kf(t,[[0,0],[1.35,0],[1.8,1],[2.7,1],[3.1,0]]);
+  $('yaRabb').setAttribute('opacity',yr);$('yaRabb').setAttribute('transform',`translate(0 ${(1-yr)*30})`);
+
+  /* الزحمة: بتظهر مع "وسط ٥٠ واحد"، وتبهت مع "لوحده" */
+  const ghost=seg(t,6.0,8.5), gone=seg(t,12.8,16.6);
+  CROWD.forEach(c=>{
+    const app=easeOut(seg(t,2.95+c.k*.035,3.35+c.k*.035));
+    const away=ghost*c.dir*(40+60*(1-c.s));
+    const sway=Math.sin(t*1.6+c.ph)*3*(1-ghost);
+    c.P.g.setAttribute('transform',`translate(${c.x+away+sway} ${c.y+(1-app)*40}) scale(${c.s})`);
+    c.P.g.setAttribute('opacity',app*(1-gone));
+    c.P.body.setAttribute('opacity',1-ghost);c.P.head.setAttribute('opacity',1-ghost);if(c.P.hat)c.P.hat.setAttribute('opacity',1-ghost);
+    c.P.ol.setAttribute('opacity',ghost*.7);
+  });
+  /* ٥٠ */
+  const fo=kf(t,[[0,0],[3.9,0],[4.15,1],[5.4,1],[5.8,0]]);
+  $('fifty').setAttribute('opacity',fo);$('fifty').setAttribute('transform',`translate(540 900) scale(${back(seg(t,3.9,4.3))}) translate(-540 -900)`);
+  const n=Math.round(lerp(1,50,easeOut(seg(t,3.95,4.7))));
+  $('fiftyN').textContent=String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+
+  /* النور: "وربنا رحيم" لحد "معاك ربنا" */
+  const beam=kf(t,[[0,0],[10.9,0],[11.6,1],[19.6,1]]);
+  $('pBeam').setAttribute('opacity',beam);$('pPool').setAttribute('opacity',beam);
+  const rg=kf(t,[[0,0],[17.1,0],[17.6,1],[19.6,1]]);
+  $('ringHero').setAttribute('opacity',rg);$('ringHero').setAttribute('transform',`translate(540 1560) scale(${back(seg(t,17.1,17.6))*(1+.02*Math.sin(t*4))}) translate(-540 -1560)`);
+  const mo=kf(t,[[0,0],[17.2,0],[17.7,1],[19.4,1],[19.8,0]]);
+  $('ma3ak').setAttribute('opacity',mo);$('ma3ak').setAttribute('transform',`translate(0 ${(1-mo)*24})`);
+
+  /* الدايرة اللي بتقفل + "فنقول له: في ربنا" */
+  const iris=kf(t,[[0,0],[9.25,0],[9.75,1400],[10.85,1400],[11.3,0]]);
+  $('iris').setAttribute('r',iris);
+  const c1=kf(t,[[0,0],[9.85,0],[10.1,1],[10.85,1],[11.05,0]]);
+  $('card1').setAttribute('opacity',c1);
+  $('card1').setAttribute('transform',`translate(540 1000) scale(${.9+.1*easeOut(seg(t,9.85,10.4))}) translate(-540 -1000)`);
+
+  /* ===== السطح ===== */
+  if(roofM>0){
+    RST.forEach(o=>o.c.setAttribute('opacity',(.3+.6*(.5+.5*Math.sin(o.p+t*1.1)))*(1+seg(t,23.7,25))));
+    const sd=Math.max(kf(t,[[0,0],[20,0],[20.6,1],[22.9,1],[23.3,.3],[23.8,.3]]),kf(t,[[0,0],[28.3,0],[28.9,1]]));
+    drawSeated(sd);
+    const fl=1+.05*Math.sin(t*11)+.03*Math.sin(t*23);
+    const warm=kf(t,[[0,.6],[23.6,.6],[25,1.25]]);
+    $('rWarm').setAttribute('r',600*fl*warm);
+    $('rFlame').setAttribute('transform',`translate(50 67) scale(${fl}) translate(-50 -67)`);
+    const zr=kf(t,[[0,1.15],[20,1.15],[27,1.0],[32.5,1.05]]);
+    $('roof').setAttribute('transform',`translate(540 1500) scale(${zr}) translate(-540 -1500)`);
+    const uo=kf(t,[[0,0],[23.8,0],[24.6,1],[32.5,1]]);
+    UNS.forEach(o=>{const k=((t*o.sp)+o.ph)%1,a=o.a+t*.15;
+      o.c.setAttribute('cx',540+Math.cos(a)*o.r);o.c.setAttribute('cy',1560+Math.sin(a)*o.r*.55-k*200);
+      o.c.setAttribute('r',o.z);o.c.setAttribute('opacity',uo*Math.sin(k*Math.PI)*.9)});
+  }
+
+  /* كارت الدعاء */
+  const dc=kf(t,[[0,0],[28.35,0],[28.8,1],[32.5,1]]);
+  $('duaCard').setAttribute('opacity',dc);
+  [['d1',28.5],['d2',29.8],['d3',30.9]].forEach(([id,a])=>{const p=easeOut(seg(t,a,a+.5));$(id).style.opacity=p*(id==='d3'?.55:1);
+    $(id).setAttribute('transform',`translate(0 ${(1-p)*18})`)});
+}
+
+window.renderAt=render;
+document.fonts.ready.then(()=>{
+  const q=new URLSearchParams(location.search);
+  if(q.has('t'))render(+q.get('t'));
+  else{const t0=performance.now();const loop=()=>{render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)};loop()}
+  window.ready=true;
+});
+</script>
+</body>
+</html>
