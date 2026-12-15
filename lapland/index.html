@@ -1196,6 +1196,25 @@ html[dir=rtl] .wa-bubble{justify-self:end;border-radius:14px 4px 14px 14px}
 .val .paper .body{font:19px/38px var(--script);white-space:pre-line;unicode-bidi:plaintext}
 .val .paper .sign{color:#b5182f}
 .val .paper .dua{background:rgba(181,24,47,.07);color:#7a3a1a;border:1px dashed rgba(181,24,47,.3)}
+
+/* ---- Jet X ---- */
+.scoot{position:relative;max-width:380px;margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 50px -18px rgba(0,0,0,.7)}
+.scoot canvas{display:block;width:100%;height:auto;touch-action:none}
+.scHud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;font:800 14px "Cairo",sans-serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+.scOver{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(6,11,32,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);text-align:center;padding:20px}
+.scOver.show{display:flex}.scOver .msg{font-weight:800;font-size:19px;line-height:1.8;white-space:pre-line;color:#fff}.scOver .pts{color:#9ff5d6;font-weight:700}
+.scLetter{max-width:560px;margin:22px auto 0;background:repeating-linear-gradient(180deg,transparent 0 37px,rgba(120,150,200,.16) 37px 38px),linear-gradient(170deg,#fffdf6,#f4f0e6)!important;color:#3a2a1a!important;border-radius:18px;padding:24px 22px}
+.scLetter h3{font-family:var(--script);font-size:26px;text-align:center;color:#b5182f;margin-bottom:6px}
+.scLetter .body{font:19px/38px var(--script);white-space:pre-line;unicode-bidi:plaintext}.scLetter .sign{color:#b5182f}
+.scCoupon{margin:22px 0 0;border:2px dashed #c9993b;border-radius:16px;padding:16px;text-align:center;background:rgba(255,211,110,.12)}
+.scCoupon .tag{font:800 12px "Cairo",sans-serif;letter-spacing:.12em;color:#b5182f}.scCoupon .t{font-weight:800;font-size:21px;margin:6px 0}.scCoupon .b{white-space:pre-line;line-height:1.8;margin-bottom:12px}
+.scContract{margin-top:22px;border-top:1px solid rgba(58,42,26,.2);padding-top:18px}
+.scContract .t{font-weight:800;font-size:21px;text-align:center}.scContract .i{white-space:pre-line;text-align:center;line-height:1.8;margin:6px 0 12px;color:#6a4a2a}
+.scItem{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-bottom:1px dashed rgba(58,42,26,.15);font-weight:700;line-height:1.7;cursor:pointer}
+.scItem input{width:20px;height:20px;margin-top:4px;accent-color:#b5182f;flex:none}
+#scSignBox{text-align:center;margin-top:16px}#scSignBox .btn.off{opacity:.5;filter:grayscale(.6)}
+#scSignBox .signed{font-weight:800;color:#2f8a4e}
+.scOver{gap:8px}.scOver .btn{padding:10px 20px;font-size:15px}.scOver .msg{font-size:17px}
 </style>
 </head>
 <body>
@@ -1372,6 +1391,21 @@ html[dir=rtl] .wa-bubble{justify-self:end;border-radius:14px 4px 14px 14px}
     <p class="sub">Everything good between us has an 11 in it…
 حتى لو مكناش قاصدين ✨</p>
     <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section class="sec reveal scootS" id="scootSec">
+    <p class="kicker">Jet X · Lapland Edition</p>
+    <h2 class="h" data-k="scooter.title"></h2>
+    <p class="sub" data-k="scooter.sub"></p>
+    <div class="scoot" id="scoot"><canvas id="scCv" width="360" height="540"></canvas>
+      <div class="scHud"><span id="scScore">0</span><span id="scBest"></span></div>
+      <div class="scOver" id="scOver"><p class="msg" id="scMsg"></p><p class="pts" id="scPts"></p><button class="btn" type="button" id="scGo"></button><div id="scShare"></div></div>
+    </div>
+    <div class="paper scLetter" id="scLetter" hidden>
+      <h3 data-k="scooter.letterTitle"></h3><p class="body" data-k="scooter.letter"></p><p class="sign" id="scSign"></p>
+      <div class="scCoupon"><span class="tag" data-k="scooter.coupon.tag"></span><p class="t" data-k="scooter.coupon.title"></p><p class="b" data-k="scooter.coupon.body"></p><div id="scCouponBtn"></div></div>
+      <div class="scContract"><p class="t" data-k="scooter.contract.title"></p><p class="i" data-k="scooter.contract.intro"></p><div id="scItems"></div><div id="scSignBox"></div></div>
+    </div>
   </section>
 
   <section class="sec reveal" id="passport">
@@ -2229,7 +2263,7 @@ const get = (o, path) => path.split(".").reduce((a, k) => a && a[k], o);
 function render() {
   document.querySelectorAll("[data-k]").forEach(el => el.textContent = get(DATA, el.dataset.k) || "");
   document.title = `Lapland ❄️ ${DATA.her}`;
-  themeInit(); pagesInit(); greet(); seasonTag(); sinceInit(); monthly(); passport(); timeline(); letter(); gallery(); tree(); scratch(); globe(); timo(); diary(); game(); quiz(); arcade(); wrapped(); openWhen(); playlist(); menu(); eggs(); songs(); constellation(); snowman(); painter(); advent(); passportCatchUp(); wish(); newYear(); eleven(); todayInit(); heartHold(); starCatcher(); tiltInit(); bday(); outingMap(); timoPet(); exams(); keepWords(); sunnahFast(); dailyQ(); day100(); valentine(); lapCam(); setTimeout(() => afterIntro(() => { if (!bdayPopup(morning) && !d100Popup(morning) && !valPopup(morning) && !examPopup(morning) && !keepPopup(morning) && !welcomeBack(morning)) morning(); }), 700);
+  themeInit(); pagesInit(); greet(); seasonTag(); sinceInit(); monthly(); passport(); timeline(); letter(); gallery(); tree(); scratch(); globe(); timo(); diary(); game(); quiz(); arcade(); wrapped(); openWhen(); playlist(); menu(); eggs(); songs(); constellation(); snowman(); painter(); advent(); passportCatchUp(); wish(); newYear(); eleven(); todayInit(); heartHold(); starCatcher(); tiltInit(); bday(); outingMap(); timoPet(); exams(); keepWords(); sunnahFast(); dailyQ(); day100(); valentine(); lapCam(); scooter(); setTimeout(() => afterIntro(() => { if (!bdayPopup(morning) && !d100Popup(morning) && !valPopup(morning) && !examPopup(morning) && !keepPopup(morning) && !welcomeBack(morning)) morning(); }), 700);
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && (e.intersectionRatio >= .12 || e.intersectionRect.height >= innerHeight * .2)) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: [0, .05, .12, .25] });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 }
@@ -3176,7 +3210,7 @@ function todayInit() {
 const PAGES = {
   home: ["hero", "today", "fastSec", "examSec", "bdaySec", "day100Sec", "valSec", "eidCard", "since", "dailyQSec", "heartSec", "keepSec", "mapSec", "story", "letter", "memories", "newyear", "y2027"],
   surprises: ["pgSurprises", "ramHead", "prayers", "rdoorsSec", "khatma", "iftarDua", "advent", "camSec", "scratchSec", "openwhen", "treeSec", "wish", "wrapped", "playlist"],
-  games: ["pgGames", "passport", "lanternSec", "ramQuizSec", "arcade", "quiz", "starsSec", "snowSec", "paintSec", "globe"],
+  games: ["pgGames", "scootSec", "passport", "lanternSec", "ramQuizSec", "arcade", "quiz", "starsSec", "snowSec", "paintSec", "globe"],
   timo: ["timoPet", "timo"]
 };
 let PAGE = "home";
@@ -3833,6 +3867,114 @@ function valentine() {
   rose.onclick = () => { if (rose.classList.contains("open")) { const r = rose.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height * .36, "love", 12, .8); return; }
     store.set(key, true); open(true); };
   rose.onkeydown = e => { if (e.key === "Enter" || e.key === " ") rose.onclick(); };
+}
+
+
+/* ================= Jet X, Lapland edition: the scooter she can have (for now), a letter, a coupon and a contract ================= */
+function scooter() {
+  const S = DATA.scooter, sec = $("#scootSec"); if (!S || !sec) return;
+  const cv = $("#scCv"), g = cv.getContext("2d"), W = cv.width, H = cv.height, RW = 230, RL = (W - RW) / 2;
+  let run = false, raf = 0, last = 0, t = 0, dist = 0, score = 0, px = W / 2, tx = W / 2, items = [], spawn = 0, crashes = store.get("scCrash", 0), tilt = null;
+  const best = () => store.get("scBest", 0);
+  const hud = () => { $("#scScore").textContent = `${S.score}: ${score}`; $("#scBest").textContent = best() ? `${S.best}: ${best()}` : ""; };
+  const trees = [...Array(12)].map((_, k) => ({ x: k % 2 ? W - 18 - Math.random() * 26 : 18 + Math.random() * 26, y: k * 50 }));
+  const flakes = [...Array(40)].map(() => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.4 }));
+  const KINDS = [["heart", "🤍", 1, .5], ["cocoa", "🍫", 3, .17], ["snowman", "⛄", 0, .2], ["hole", "", 0, .13]];
+  const pick = () => { let r = Math.random(), a = 0; for (const k of KINDS) { a += k[3]; if (r < a) return k; } return KINDS[0]; };
+  function scene(dt) {
+    const v = run ? Math.min(520, 210 + t * 7) : 60;
+    dist += v * dt;
+    // snowy ground, a road, aurora
+    let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#0d1a44"); gr.addColorStop(.25, "#1d3170"); gr.addColorStop(1, "#dfeaff"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.fillStyle = "rgba(94,255,196,.18)"; g.beginPath(); g.moveTo(0, 0); for (let x = 0; x <= W; x += 20) g.lineTo(x, 70 + Math.sin(x / 50 + t) * 18); g.lineTo(W, 0); g.fill();
+    g.fillStyle = "#eef4ff"; g.fillRect(0, 0, RL, H); g.fillRect(RL + RW, 0, W, H);
+    g.fillStyle = "#c9d7f2"; g.fillRect(RL, 0, RW, H);
+    g.fillStyle = "#fff"; for (let y = (dist * .9) % 60 - 60; y < H; y += 60) g.fillRect(W / 2 - 3, y, 6, 30);
+    g.fillStyle = "#8fa8d8"; g.fillRect(RL - 4, 0, 4, H); g.fillRect(RL + RW, 0, 4, H);
+    trees.forEach(tr => { tr.y += v * dt; if (tr.y > H + 40) tr.y -= 600; g.fillStyle = "#2f6b55"; g.beginPath(); g.moveTo(tr.x, tr.y - 30); g.lineTo(tr.x - 14, tr.y + 6); g.lineTo(tr.x + 14, tr.y + 6); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.moveTo(tr.x, tr.y - 30); g.lineTo(tr.x - 6, tr.y - 16); g.lineTo(tr.x + 6, tr.y - 16); g.fill(); });
+    g.fillStyle = "rgba(255,255,255,.85)"; flakes.forEach(f => { f.y += (40 + f.r * 30) * dt + v * dt * .2; if (f.y > H) { f.y = -4; f.x = Math.random() * W; } g.beginPath(); g.arc(f.x, f.y, f.r, 0, 7); g.fill(); });
+    return v;
+  }
+  function rider(x) {
+    const y = H - 96;
+    g.save(); g.translate(x, y); g.rotate((tx - px) / 600);
+    g.fillStyle = "rgba(0,0,0,.18)"; g.beginPath(); g.ellipse(0, 52, 22, 7, 0, 0, 7); g.fill();
+    g.fillStyle = "#222"; g.fillRect(-4, 34, 8, 18); g.fillRect(-4, -44, 8, 14);            // wheels
+    g.fillStyle = "#00b3a4"; g.beginPath(); g.roundRect ? g.roundRect(-9, -36, 18, 76, 8) : g.rect(-9, -36, 18, 76); g.fill(); // deck
+    g.fillStyle = "#333"; g.fillRect(-24, -40, 48, 5);                                      // handlebar
+    g.fillStyle = "#ff8fb1"; g.beginPath(); g.ellipse(0, 6, 15, 20, 0, 0, 7); g.fill();     // her
+    g.fillStyle = "#ffd36e"; g.beginPath(); g.arc(0, -12, 13, 0, 7); g.fill();              // the helmet she has to wear 🪖
+    g.strokeStyle = "#c9993b"; g.lineWidth = 2; g.beginPath(); g.arc(0, -12, 13, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+    g.fillStyle = "#fffdf8"; g.beginPath(); g.arc(0, -52, 10, 0, 7); g.fill();              // Timo up front
+    g.fillStyle = "#ffd36e"; g.beginPath(); g.moveTo(-7, -58); g.lineTo(-4, -66); g.lineTo(0, -60); g.lineTo(4, -66); g.lineTo(7, -58); g.fill();
+    g.restore();
+  }
+  function frame(now_) {
+    const dt = Math.min(.05, (now_ - (last || now_)) / 1000); last = now_; t += dt;
+    const v = scene(dt);
+    if (tilt != null) tx = W / 2 + tilt * (RW / 2 - 16);
+    tx = Math.max(RL + 18, Math.min(RL + RW - 18, tx)); px += (tx - px) * Math.min(1, dt * 10);
+    spawn -= dt; if (spawn <= 0) { const k = pick(); items.push({ k, x: RL + 24 + Math.random() * (RW - 48), y: -30 }); spawn = Math.max(.34, .9 - t * .012); }
+    g.textAlign = "center"; g.textBaseline = "middle"; g.font = "30px serif";
+    for (const it of items) {
+      it.y += v * dt;
+      if (it.k[0] === "hole") { g.fillStyle = "#4a5a80"; g.beginPath(); g.ellipse(it.x, it.y, 22, 11, 0, 0, 7); g.fill(); g.fillStyle = "#2a3558"; g.beginPath(); g.ellipse(it.x, it.y + 2, 16, 7, 0, 0, 7); g.fill(); }
+      else g.fillText(it.k[1], it.x, it.y);
+      if (!it.hit && Math.abs(it.y - (H - 96)) < 30 && Math.abs(it.x - px) < 24) {
+        it.hit = true;
+        if (it.k[2]) { score += it.k[2]; it.gone = true; const r = cv.getBoundingClientRect(); FX.burst(r.left + it.x * r.width / W, r.top + it.y * r.height / H, "love", 6, .5); hud(); }
+        else return crash();
+      }
+    }
+    items = items.filter(it => !it.gone && it.y < H + 40);
+    rider(px);
+    raf = requestAnimationFrame(frame);
+  }
+  function crash() {
+    run = false; cancelAnimationFrame(raf); rider(px);
+    try { navigator.vibrate && navigator.vibrate([60, 40, 120]); } catch {}
+    const nb = score > best(); if (nb) store.set("scBest", score);
+    $("#scMsg").textContent = S.crash[crashes++ % S.crash.length]; store.set("scCrash", crashes);
+    $("#scPts").textContent = (nb && score ? S.newBest + " " : "") + `${S.score}: ${score}`;
+    $("#scShare").innerHTML = nb && score >= 5 ? waBtn(S.wa.replace("{n}", score)) : "";
+    $("#scGo").textContent = S.again; $("#scOver").classList.add("show"); hud();
+    if (!store.get("scLetter", false)) { store.set("scLetter", true); setTimeout(() => { showLetter(); $("#scLetter").scrollIntoView({ behavior: "smooth", block: "start" }); }, 1800); }
+  }
+  function start() {
+    const DOE = window.DeviceOrientationEvent;
+    if (DOE && typeof DOE.requestPermission === "function") DOE.requestPermission().then(r => { if (r === "granted") store.set("tilt", true); }).catch(() => {});
+    $("#scOver").classList.remove("show"); items = []; score = 0; t = 0; spawn = 1; px = tx = W / 2; last = 0; run = true; hud();
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+  }
+  // steering: tilt the phone, drag a finger, or arrow keys
+  addEventListener("deviceorientation", e => { if (run && e.gamma != null) tilt = Math.max(-1, Math.min(1, e.gamma / 25)); });
+  const toX = e => { const r = cv.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; tilt = null; tx = (p.clientX - r.left) * W / r.width; };
+  cv.addEventListener("touchstart", e => { if (run) { toX(e); e.preventDefault(); } }, { passive: false });
+  cv.addEventListener("touchmove", e => { if (run) { toX(e); e.preventDefault(); } }, { passive: false });
+  cv.addEventListener("pointermove", e => { if (run && e.pointerType === "mouse" && e.buttons) toX(e); });
+  addEventListener("keydown", e => { if (!run) return; if (e.key === "ArrowLeft") { tilt = null; tx -= 30; } if (e.key === "ArrowRight") { tilt = null; tx += 30; } });
+  $("#scGo").textContent = S.start; $("#scGo").onclick = start;
+  $("#scMsg").textContent = ""; $("#scPts").textContent = ""; $("#scOver").classList.add("show");
+  // a still frame behind the start button
+  t = 0; scene(0); rider(W / 2); hud();
+  // the letter, the coupon, the contract
+  function showLetter() {
+    $("#scLetter").hidden = false; $("#scSign").textContent = "— " + (DATA.from || "") + " 🤍";
+    $("#scCouponBtn").innerHTML = `<a class="btn" target="_blank" rel="noopener" href="${esc(waLink(S.coupon.wa))}">${esc(S.coupon.use)}</a>`;
+    const C = S.contract, done = new Set(store.get("scItems", []));
+    $("#scItems").innerHTML = C.items.map((it, k) => `<label class="scItem"><input type="checkbox" data-i="${k}"${done.has(k) ? " checked" : ""}><span>${esc(it)}</span></label>`).join("");
+    const box = $("#scSignBox");
+    const paint = () => {
+      if (store.get("scSigned", false)) { box.innerHTML = `<p class="signed">${esc(C.signed)}</p>`; return; }
+      const all = done.size === C.items.length;
+      box.innerHTML = `<a class="btn wa${all ? "" : " off"}" id="scSignBtn" target="_blank" rel="noopener" href="${esc(waLink(C.wa.replace("{items}", C.items.map(x => "✔️ " + x).join("\n"))))}">${esc(C.sign)}</a>`;
+      $("#scSignBtn").onclick = e => { if (done.size !== C.items.length) { e.preventDefault(); toast(C.need); return; }
+        store.set("scSigned", true); const r = box.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top, "love", 30, 1.2); setTimeout(paint, 500); };
+    };
+    $("#scItems").onchange = e => { const k = +e.target.dataset.i; e.target.checked ? done.add(k) : done.delete(k); store.set("scItems", [...done]); paint(); };
+    paint();
+  }
+  if (store.get("scLetter", false)) showLetter();
 }
 
 /* ================= Lapland camera: a photo inside the Journal, with snow and the King ================= */
