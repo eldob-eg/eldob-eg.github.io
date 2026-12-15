@@ -1603,7 +1603,7 @@ html[dir=rtl] .wa-bubble{justify-self:end;border-radius:14px 4px 14px 14px}
     <p class="heart">Made just for you ❄️🤍</p>
     <p>من مصر… all the way to Lapland</p>
     <p class="eggs" id="eggCount" hidden></p>
-    <button type="button" id="forget">Lock the door on this device 🔒</button>
+    <button type="button" id="forget">Lock the door now 🔒</button>
   </footer>
 </main>
 
@@ -2037,7 +2037,7 @@ $("#lockForm").addEventListener("submit", async e => {
   if (store.get("music", true)) { Music.prime(); wakeAudio(true); }
   const btn = $("#unlockBtn"); btn.disabled = true; btn.textContent = "Opening… ❄️";
   try {
-    for (const c of cands) { const r = await tryPass(c); if (r) { store.set("k", c); return enter(r, true); } }
+    for (const c of cands) { const r = await tryPass(c); if (r) return enter(r, true); }
     $("#hint").textContent = HINTS[Math.min(tries++, HINTS.length - 1)];
     const card = $("#lockForm"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
   } catch { $("#hint").textContent = "النت فيه مشكلة… try again in a bit 🌨️"; }
@@ -2088,13 +2088,20 @@ function gateThen(next) {
     }, 1100);
   };
 }
-async function auto() {
-  const k = store.get("k", null);
-  if (!k) return;
-  $("#hint").textContent = "Welcome back ❄️";
-  try { const r = await tryPass(k); if (r) { enter(r, false); return; } } catch {}
-  store.del("k"); $("#hint").textContent = "";
-}
+// the password is never kept: every time the site is opened it asks again (and forgets any date an older version saved)
+async function auto() { store.del("k"); $("#hint").textContent = ""; }
+// left in the background for more than 2 minutes, it locks itself again (quick trips to WhatsApp are fine,
+// and it never cuts off the voice note or a video that is still playing)
+(() => {
+  const AWAY = 2 * 60 * 1000; let hiddenAt = 0;
+  const playing = () => (voiceEl && !voiceEl.paused && !voiceEl.ended) || [...document.querySelectorAll("video")].some(v => !v.paused && !v.ended && !v.muted);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (KEY && hiddenAt && Date.now() - hiddenAt > AWAY && !playing()) location.reload();
+    hiddenAt = 0;
+  });
+  addEventListener("pageshow", e => { if (e.persisted && KEY) location.reload(); });
+})();
 gateThen(auto);
 // Phones only allow sound after a real tap (touchend / click, not pointerdown). iPhones also mute web audio on the
 // silent switch unless the page is in "playback" mode, so a silent looping track keeps the music box audible.
@@ -4326,7 +4333,7 @@ function heartHold() {
 /* installed on the home screen it opens like an app, and still opens with no internet */
 try { if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost") && window.top === window) navigator.serviceWorker.register("sw.js").catch(() => {}); } catch {}
 
-$("#forget").onclick = () => { store.del("k"); location.reload(); };
+$("#forget").onclick = () => location.reload();
 </script>
 </body>
 </html>
