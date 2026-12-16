@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>يقين 08: حتى زرتم المقابر</title>
+<!-- فيديو 8: "انت ملفوف في قماشة بيضة... حتى زرتم المقابر... الزيارة لا تدوم". ثيم: plum
+     خليط: مشاهد رسم مسطّح (حفرة، ناس بتجري، زيارة، أعرابي في الصحرا، طريق الآخرة) + خطوط دهبية.
+     ?t=ثانية بيرسم فريم واحد. -->
+<style>
+@font-face{font-family:Ruqaa;src:url(../../video-brand/fonts/aref-ruqaa-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(../../video-brand/fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(../../video-brand/fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#000}
+.frame{width:1080px;height:1920px;position:relative;overflow:hidden;background:#12060B}
+svg.stage{position:absolute;inset:0}
+#topfade{position:absolute;left:0;right:0;top:0;height:600px;background:linear-gradient(180deg,rgba(10,3,7,.9),rgba(10,3,7,.45) 60%,transparent)}
+.wm{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:13px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.wm svg{width:65px;height:65px;overflow:visible}
+.wm .w{font:700 44px Amiri;color:#F3E6DC;line-height:1}
+.wm .s{width:1px;height:42px;background:#F3E6DC;opacity:.35}
+.wm .n{font:700 34px Ruqaa;color:#E8C26A;line-height:1}
+.cap{position:absolute;top:285px;left:60px;right:60px;text-align:center;font:700 72px/1.45 Amiri;color:#F3E6DC;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+.cap.long{font-size:60px}
+.cap span{display:inline-block;margin:0 8px}
+.cap .a{color:#E8C26A;text-shadow:0 0 22px rgba(232,194,106,.5),0 2px 10px rgba(0,0,0,.7)}
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="frame">
+<svg class="stage" viewBox="0 0 1080 1920" id="svg">
+  <defs>
+    <linearGradient id="nightG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C0509"/><stop offset=".7" stop-color="#2A1020"/><stop offset="1" stop-color="#3A1522"/></linearGradient>
+    <linearGradient id="duskG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1020"/><stop offset=".6" stop-color="#7A3442"/><stop offset="1" stop-color="#D9825F"/></linearGradient>
+    <linearGradient id="desertSkyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07040C"/><stop offset=".75" stop-color="#1E1234"/><stop id="dawnStop" offset="1" stop-color="#2E1838"/></linearGradient>
+    <linearGradient id="earthG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A24"/><stop offset="1" stop-color="#1A110E"/></linearGradient>
+    <radialGradient id="fireG"><stop offset="0" stop-color="#FFC66B" stop-opacity=".6"/><stop offset=".5" stop-color="#FF8A3D" stop-opacity=".15"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></radialGradient>
+    <radialGradient id="goldG"><stop offset="0" stop-color="#E8C26A" stop-opacity=".5"/><stop offset="1" stop-color="#E8C26A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="shroudGlow"><stop offset="0" stop-color="#FFF4E0" stop-opacity=".35"/><stop offset="1" stop-color="#FFF4E0" stop-opacity="0"/></radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="kufiP" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#CFC8BA"/></pattern>
+    <pattern id="shemaghP" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#F2EEE6"/><path d="M0 8H16M8 0V16" stroke="#B8323F" stroke-width="2.4"/></pattern>
+    <clipPath id="pitClip"><rect x="300" y="1150" width="480" height="420"/></clipPath>
+  </defs>
+
+  <!-- ===================== 1) الحفرة والقبر ===================== -->
+  <g id="gPit"><g id="pitCam">
+    <rect width="1080" height="1920" fill="url(#nightG)"/>
+    <g id="pitStars"></g>
+    <rect y="1150" width="1080" height="770" fill="url(#earthG)"/>
+    <path d="M0 1150H1080" stroke="#5A4033" stroke-width="6"/>
+    <g fill="#2E4A2E"><path d="M90 1150l10-30 8 30zM150 1150l8-22 7 22zM900 1150l9-28 8 28zM980 1150l7-20 7 20z"/></g>
+    <g opacity=".25" stroke="#5A4033" stroke-width="3"><path d="M0 1320Q300 1300 540 1330T1080 1310M0 1500Q260 1480 540 1510T1080 1490M0 1700Q300 1680 540 1710T1080 1690"/></g>
+    <g id="pitHole">
+      <rect x="300" y="1150" width="480" height="420" fill="#1A100C"/>
+      <rect x="300" y="1150" width="480" height="40" fill="#000" opacity=".35"/>
+      <g clip-path="url(#pitClip)"><rect id="pitFill" x="300" y="1570" width="480" height="0" fill="#5A4033"/></g>
+    </g>
+    <ellipse id="shroudGlow" cx="540" cy="1000" rx="320" ry="140" fill="url(#shroudGlow)"/>
+    <g id="shroud">
+      <rect x="-220" y="-48" width="440" height="96" rx="48" fill="#EFEAE0"/>
+      <path d="M-150 -46V46M0 -48V48M150 -46V46" stroke="#D2CABA" stroke-width="7"/>
+    </g>
+    <g clip-path="url(#pitClip)"><rect id="pitCover" x="300" y="1570" width="480" height="0" fill="#5A4033"/></g>
+    <g id="shroudOut"></g>
+    <g id="soil"></g>
+    <!-- القبر من فوق (آخر الفيديو) -->
+    <g id="grave">
+      <path d="M260 1152C300 1060 780 1060 820 1152Z" fill="#5A4033"/>
+      <path d="M300 1150C340 1080 740 1080 780 1150" fill="none" stroke="#6E5040" stroke-width="5"/>
+      <rect x="500" y="960" width="80" height="150" rx="14" fill="#9A8C80" stroke="#6E625A" stroke-width="5"/>
+      <g fill="#2E4A2E"><path d="M300 1150l8-24 7 24zM760 1150l9-26 7 26z"/></g>
+    </g>
+    <g id="rajea" filter="url(#softglow)">
+      <text x="540" y="820" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="190" fill="#F3E6DC">راجِع نفسَك</text>
+      <rect x="250" y="858" width="580" height="8" rx="4" fill="#E8C26A"/>
+    </g>
+    <g id="akhirtak" filter="url(#softglow)">
+      <text x="540" y="800" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="170" fill="#E8C26A">دي آخرتك..!</text>
+    </g>
+  </g></g>
+
+  <!-- ===================== 2) دنيا بنجري وراها ===================== -->
+  <g id="gCity"><g id="cityCam">
+    <rect width="1080" height="1920" fill="url(#duskG)"/>
+    <circle cx="760" cy="1120" r="120" fill="#F5B07A" opacity=".8"/>
+    <g fill="#2A1020"><rect x="0" y="1060" width="160" height="380"/><rect x="150" y="1140" width="140" height="300"/><rect x="290" y="1000" width="120" height="440"/>
+      <rect x="400" y="1100" width="180" height="340"/><rect x="580" y="980" width="140" height="460"/><rect x="720" y="1120" width="160" height="320"/><rect x="880" y="1040" width="200" height="400"/></g>
+    <g fill="#F6C86E" opacity=".7" id="cityWins"></g>
+    <rect y="1430" width="1080" height="490" fill="#3A1A26"/>
+    <path d="M0 1430H1080" stroke="#5A2C3A" stroke-width="6"/>
+    <g id="roadDash" stroke="#E8C26A" stroke-width="6" stroke-dasharray="40 40" opacity=".35"><path d="M-80 1700H1160"/></g>
+    <g id="chase"></g>
+    <g id="runners"></g>
+  </g></g>
+
+  <!-- ===================== 3) كارت الآية ===================== -->
+  <g id="gCard">
+    <rect width="1080" height="1920" fill="#12060B"/>
+    <circle cx="540" cy="960" r="600" fill="url(#goldG)" opacity=".25"/>
+    <g id="dust3"></g>
+    <g id="card">
+      <rect x="70" y="600" width="940" height="560" rx="30" fill="#1E0A12" stroke="#E8C26A" stroke-width="3"/>
+      <rect x="92" y="622" width="896" height="516" rx="22" fill="none" stroke="#E8C26A" stroke-width="1.5" stroke-dasharray="6 8" opacity=".7"/>
+      <path d="M540 580L564 604L540 628L516 604Z" fill="#E8C26A" filter="url(#glow)"/>
+      <text id="v1" x="540" y="790" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="104" fill="#F3E6DC">﴿أَلْهَاكُمُ التَّكَاثُرُ</text>
+      <g id="v2" font-family="Amiri" font-weight="700" font-size="104" fill="#F3E6DC">
+        <text id="w1">حَتَّى</text><text id="w2">زُرْتُمُ</text><text id="w3">الْمَقَابِرَ﴾</text>
+      </g>
+      <rect id="w2line" height="8" rx="4" fill="#E8C26A" opacity="0"/>
+      <text id="vref" x="540" y="1110" text-anchor="middle" font-family="Amiri" font-weight="400" font-size="38" fill="#F3E6DC" opacity=".55">سورة التكاثر: ١-٢</text>
+      <text id="ba3th" x="540" y="1260" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="96" fill="#E8C26A" filter="url(#glow)">إثبات البعث</text>
+    </g>
+    <g id="opts">
+      <g id="optA">
+        <rect x="150" y="1260" width="780" height="130" rx="20" fill="#1E0A12" stroke="#B8323F" stroke-width="3"/>
+        <text x="540" y="1350" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="70" fill="#F3E6DC">كُنْتُمْ فِي الْمَقَابِرِ</text>
+        <rect id="strike" x="230" y="1322" width="620" height="8" rx="4" fill="#E0675E"/>
+        <path id="xA" d="M190 1300L230 1350M230 1300L190 1350" stroke="#E0675E" stroke-width="10" stroke-linecap="round"/>
+      </g>
+      <g id="optB">
+        <rect x="150" y="1430" width="780" height="130" rx="20" fill="#1E0A12" stroke="#E8C26A" stroke-width="4"/>
+        <text x="540" y="1520" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="74" fill="#E8C26A" filter="url(#glow)">زُرْتُمُ الْمَقَابِرَ</text>
+        <path d="M185 1495L210 1520L250 1470" stroke="#86DCDC" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===================== 4) الزيارة ===================== -->
+  <g id="gVisit">
+    <g id="visitOut"><g id="voCam">
+      <rect width="1080" height="1920" fill="#2A1428"/>
+      <rect x="0" y="700" width="1080" height="800" fill="#D9BE96"/>
+      <rect x="0" y="700" width="1080" height="24" fill="#BFA27A"/>
+      <g fill="#6B4A33"><rect x="120" y="860" width="150" height="190" rx="8"/><rect x="810" y="860" width="150" height="190" rx="8"/></g>
+      <g stroke="#3E2A1F" stroke-width="5"><path d="M195 860V1050M120 955H270M885 860V1050M810 955H960"/></g>
+      <rect x="400" y="980" width="280" height="520" fill="#B89060"/>
+      <rect id="doorLight" x="420" y="1000" width="240" height="500" fill="#FFD98A"/>
+      <g id="door"><rect x="420" y="1000" width="240" height="500" fill="#2F6F6A"/>
+        <rect x="445" y="1030" width="190" height="200" rx="8" fill="none" stroke="#24564F" stroke-width="6"/>
+        <rect x="445" y="1260" width="190" height="210" rx="8" fill="none" stroke="#24564F" stroke-width="6"/>
+        <circle cx="630" cy="1260" r="14" fill="#C9A24E"/></g>
+      <g transform="translate(720 900)"><path d="M0 0V40" stroke="#3E2A1F" stroke-width="4"/><path d="M-16 40h32l-6 40h-20z" fill="#FFD27A"/><circle cy="60" r="40" fill="url(#fireG)"/></g>
+      <rect y="1500" width="1080" height="420" fill="#8A7360"/>
+      <g opacity=".3" fill="#6E5A48"><ellipse cx="200" cy="1600" rx="90" ry="18"/><ellipse cx="700" cy="1660" rx="110" ry="20"/><ellipse cx="420" cy="1780" rx="120" ry="22"/></g>
+      <g id="knock" fill="none" stroke="#E8C26A" stroke-width="4" filter="url(#glow)"></g>
+      <g id="visitor"></g>
+    </g></g>
+    <g id="visitIn">
+      <rect width="1080" height="1920" fill="#4A2A30"/>
+      <rect y="1380" width="1080" height="540" fill="#2E1A1E"/>
+      <polygon points="120,1400 960,1400 1060,1880 20,1880" fill="#7A2331"/>
+      <polygon points="150,1420 930,1420 1020,1860 60,1860" fill="none" stroke="#C9A24E" stroke-width="4"/>
+      <rect x="90" y="1260" width="900" height="140" rx="30" fill="#8E3A3F"/>
+      <g id="host"></g><g id="guest"></g>
+      <g transform="translate(540 1560)"><ellipse rx="70" ry="16" fill="#C9A24E"/><path d="M-30 -36h22l-3 30h-16zM10 -36h22l-3 30h-16z" fill="#F3E6DC"/></g>
+      <g id="clock" transform="translate(540 820)">
+        <circle r="200" fill="#1E0A12" fill-opacity=".85" stroke="#E8C26A" stroke-width="4"/>
+        <g id="ticks"></g>
+        <path id="arc2" class="ln" stroke="#E8C26A" stroke-width="18" opacity=".85" filter="url(#glow)"/>
+        <line id="hHand" class="ln" stroke="#F3E6DC" stroke-width="12"/>
+        <line id="mHand" class="ln" stroke="#E8C26A" stroke-width="6"/>
+        <circle r="12" fill="#E8C26A"/>
+        <text id="twoH" y="290" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="70" fill="#E8C26A" filter="url(#glow)">ساعتين</text>
+      </g>
+      <g id="noSleep" transform="translate(540 820)">
+        <circle r="170" fill="#1E0A12" fill-opacity=".85" stroke="#E8C26A" stroke-width="3"/>
+        <path d="M-90 30H90V60M-90 0V60M-90 30V-10Q-90 -30 -70 -30H-20V30" class="ln" stroke="#F3E6DC" stroke-width="7"/>
+        <circle cx="-50" cy="-5" r="14" fill="#F3E6DC"/>
+        <path d="M60 -70A26 26 0 1 0 60 -18A22 22 0 0 1 60 -70Z" fill="#E8C26A"/>
+        <path d="M-110 -110L110 110M110 -110L-110 110" stroke="#E0675E" stroke-width="12" stroke-linecap="round" id="noX"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===================== 5) الأعرابي في الصحرا ===================== -->
+  <g id="gDesert"><g id="desCam">
+    <rect width="1080" height="1920" fill="url(#desertSkyG)"/>
+    <circle id="dawn" cx="900" cy="1300" r="700" fill="url(#goldG)" opacity="0"/>
+    <g id="desStars"></g>
+    <path d="M740 520A60 60 0 1 0 740 620A50 50 0 0 1 740 520Z" fill="#FFF1C9" opacity=".9"/>
+    <path d="M0 1300Q260 1200 520 1280T1080 1240V1920H0Z" fill="#3A2440"/>
+    <path d="M0 1440Q300 1360 600 1430T1080 1400V1920H0Z" fill="#2A1830"/>
+    <g transform="translate(880 1440)" fill="#1C1022"><path d="M-110 0C-110 -50 -60 -70 -20 -70C10 -110 40 -110 60 -80C80 -60 70 -40 90 -40C120 -40 130 -10 110 0Z"/><path d="M60 -80C70 -120 100 -140 120 -130L130 -120C110 -110 100 -90 95 -60Z"/></g>
+    <circle id="fireGlow" cx="620" cy="1540" r="420" fill="url(#fireG)"/>
+    <g transform="translate(620 1560)">
+      <path d="M-50 10L50 -10M-50 -10L50 10" stroke="#5A3A20" stroke-width="12" stroke-linecap="round"/>
+      <path id="flame1" fill="#FF9A3C"/><path id="flame2" fill="#FFD27A"/>
+    </g>
+    <g id="sparks5"></g>
+    <g id="recWaves" fill="none" stroke="#E8C26A" stroke-width="5" stroke-linecap="round" filter="url(#glow)"></g>
+    <g id="bedSit"></g>
+    <g id="bedStand"></g>
+    <g id="ba3athT" filter="url(#softglow)">
+      <text x="540" y="860" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="150" fill="#E8C26A">بُعِث!</text>
+    </g>
+  </g></g>
+
+  <!-- ===================== 6) الطريق: الدنيا ← القبر ← الآخرة ===================== -->
+  <g id="gRoad"><g id="roadCam">
+    <rect width="1080" height="1920" fill="url(#nightG)"/>
+    <g id="roadStars"></g>
+    <path d="M0 1480H1080" stroke="#E8C26A" stroke-width="4" opacity=".7"/>
+    <rect y="1482" width="1080" height="440" fill="#1E0A12"/>
+    <g id="stations">
+      <g id="stDunya" transform="translate(880 1480)">
+        <path class="ln" d="M-70 0V-110L0 -170L70 -110V0ZM-20 0V-60H20V0" stroke="#F3E6DC" stroke-width="6"/>
+        <text y="80" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="46" fill="#F3E6DC">الدنيا</text>
+      </g>
+      <g id="stQabr" transform="translate(540 1480)">
+        <path class="ln" d="M-90 0C-70 -70 70 -70 90 0" stroke="#E8C26A" stroke-width="6"/>
+        <rect x="-16" y="-120" width="32" height="70" rx="8" fill="none" stroke="#E8C26A" stroke-width="6"/>
+        <text y="80" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="46" fill="#E8C26A">القبر</text>
+        <text y="130" text-anchor="middle" font-family="Amiri" font-weight="400" font-size="34" fill="#F3E6DC" opacity=".7">أول منزل</text>
+      </g>
+      <g id="stAkhira" transform="translate(190 1480)">
+        <circle cy="-140" r="170" fill="url(#goldG)" id="gateGlow"/>
+        <path class="ln" d="M-80 0V-160Q-80 -250 0 -270Q80 -250 80 -160V0" stroke="#E8C26A" stroke-width="7" filter="url(#glow)"/>
+        <path d="M-60 0V-155Q-60 -228 0 -244Q60 -228 60 -155V0Z" fill="#FFE7A3" opacity=".35" id="gateFill"/>
+        <text y="80" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="46" fill="#E8C26A">الآخرة</text>
+      </g>
+      <path id="pathDots" class="ln" d="M820 1440H250" stroke="#E8C26A" stroke-width="4" stroke-dasharray="4 16" opacity=".6"/>
+    </g>
+    <g id="walker"></g>
+    <text id="roadQ" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="110" fill="#E8C26A" stroke="#12060B" stroke-width="6" paint-order="stroke" filter="url(#glow)">؟</text>
+  </g></g>
+</svg>
+<div id="topfade"></div>
+<div class="wm">
+  <svg viewBox="0 0 100 100">
+    <path d="M50 4v8" fill="none" stroke="#F3E6DC" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="50" cy="15" r="3" fill="none" stroke="#F3E6DC" stroke-width="2.2"/>
+    <path d="M30 92V52Q30 30 50 20Q70 30 70 52V92M24 92h52" fill="none" stroke="#F3E6DC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50 44C57 55 59 61 59 66A9 9 0 0 1 41 66C41 61 43 55 50 44Z" fill="#E8C26A" style="filter:drop-shadow(0 0 3px #E8C26A) drop-shadow(0 0 9px #E8C26A)"/>
+  </svg>
+  <div class="w">يَقين</div><div class="s"></div><div class="n">إسلام الفرماوي</div>
+</div>
+<div class="cap" id="cap"></div>
+</div>
+
+<script>
+/* ===== الكلام كلمة كلمة ===== */
+const W=(s,t,ac=[])=>s.split(' ').map((w,i)=>[w,Array.isArray(t)?t[i]:t+i*.07,ac.includes(w)?1:0]);
+const CAPS=[
+ [0.25,2.40,W('انت ملفوف',[0.25,0.5],['ملفوف'])],
+ [2.50,4.70,W('في قماشة بيضة',[2.5,2.6,2.75],['بيضة'])],
+ [4.75,6.20,W('ومرمي في حفرة من تراب',[4.75,4.8,4.85,6.0,6.05],['حفرة','تراب'])],
+ [12.50,14.60,W('ده مشهد لو فكرت فيه',[12.5,12.55,13.25,13.3,13.35],['مشهد'])],
+ [15.00,17.30,W('دنيا إيه اللي بنجري وراها؟',[15.0,15.05,15.1,16.0,16.05],['بنجري'])],
+ [20.75,27.75,W('وبعدين الآية دي فيها إثبات البعث',[20.75,24.25,24.3,25.25,25.3,26.0],['البعث'])],
+ [28.75,29.95,W('فين؟',[28.75],['فين؟'])],
+ [30.00,33.00,W('لفظ «زرتم»',[30.0,30.05],['«زرتم»'])],
+ [33.00,33.70,W('ربنا ما قالش',33.0)],
+ [33.75,34.70,W('﴿ألهاكم التكاثر﴾',33.75)],
+ [34.75,37.80,W('حتى كنتم في المقابر مثلًا',[34.75,36.0,36.05,36.1,37.0],['المقابر'])],
+ [39.00,42.00,W('لأ، قال: حتى «زرتم»',[39.0,40.25,40.3,41.0],['«زرتم»'])],
+ [42.75,45.90,W('والزيارة لا تدوم',[42.75,43.75,43.8],['والزيارة','تدوم'])],
+ [46.25,47.20,W('الزيارة لا تدوم',[46.25,46.75,46.8],['تدوم'])],
+ [47.25,50.40,W('انت لما بتزور واحد بتبيت عنده؟',[47.25,47.3,47.35,47.4,48.75,48.8],['بتبيت'])],
+ [50.50,52.90,W('انت بتقعد ساعتين وتمشي',[50.5,50.55,50.75,51.5],['ساعتين','وتمشي'])],
+ [53.75,55.10,W('فالزيارة لا تدوم، ولذلك',[53.75,53.8,53.85,54.5],['تدوم،'])],
+ [55.25,55.95,W('شوفوا يا جماعة',55.25)],
+ [56.25,56.95,W('إحنا بس لو فهمنا',56.25)],
+ [57.00,58.75,W('والله لو فهمنا لغة',[57.0,57.05,57.1,57.75],['لغة'])],
+ [59.25,62.90,W('أبو حيان ذكر أنّ أعرابيًّا سمع تلك الآية',[59.25,59.3,59.35,60.5,60.55,61.5,61.55,61.6],['أعرابيًّا'])],
+ [63.50,67.60,W('﴿ألهاكم التكاثر حتى زرتم المقابر﴾',[63.5,63.6,65.0,65.1,65.2],['زرتم'])],
+ [67.75,69.50,W('فقال الأعرابي:',67.75)],
+ [71.50,74.50,W('بُعِث... والله للقيامة',[71.5,72.5,72.55],['بُعِث...','للقيامة'])],
+ [75.75,76.45,W('إيه ده؟',75.75)],
+ [76.50,78.40,W('فين القيامة؟',76.5,['القيامة؟'])],
+ [79.00,81.90,W('قلتلك أصلًا: الزائر مبيدومش',[79.0,79.05,79.25,79.3],['الزائر','مبيدومش'])],
+ [82.25,83.20,W('فكأن الآية برضه',82.25)],
+ [83.25,84.40,W('فيها معنى، يبقى أول',[83.25,83.3,83.75,83.8],['معنى،'])],
+ [84.50,89.10,W('أولو العلم: بداية الـ... القبر أول منزل للآخرة',[84.5,84.55,85.75,85.8,87.25,87.3,87.35,88.75],['القبر','للآخرة'])],
+ [90.50,93.40,W('إنك ميت ورايح قبر، والقبر ده شوية تراب',[90.5,90.55,90.6,91.5,92.0,92.05,92.1,92.15],['قبر،','تراب'])],
+];
+const DUR=94.9;
+
+/* ===== أدوات ===== */
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const easeOut=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.8;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,m)=>a+(b-a)*m;
+function kf(t,k){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++){if(t<=k[i][0]){const[a,va]=k[i-1],[b,vb]=k[i];return va+(vb-va)*ease((t-a)/(b-a))}}return k[k.length-1][1]}
+let seed=81;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const mk=(p,tag,a={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;p.appendChild(e);return e};
+const show=(id,o)=>{const e=$(id);e.setAttribute('opacity',o);e.style.display=o>0.001?'':'none'};
+const stars=(g,n,h)=>[...Array(n)].map(()=>({c:mk(g,'circle',{cx:rnd()*1080,cy:rnd()*h,r:.8+rnd()*1.8,fill:'#FFF'}),p:rnd()*6}));
+const twinkle=(arr,t,b=1)=>arr.forEach(o=>o.c.setAttribute('opacity',(.25+.6*(.5+.5*Math.sin(o.p+t*1.2)))*b));
+
+/* ===== الشخصيات (رسم مسطّح) ===== */
+function standing(parent,{robe='#E7E1D3',skin='#C99A78',head='kufi'}={}){
+  const g=mk(parent,'g',{});
+  mk(g,'ellipse',{cx:0,cy:4,rx:70,ry:14,fill:'#000',opacity:.3});
+  const body=mk(g,'path',{d:'M-52 0C-58 -100 -46 -190 -28 -224L28 -224C46 -190 58 -100 52 0Z',fill:robe});
+  mk(g,'path',{d:'M28 -224C46 -190 58 -100 52 0L20 0C30 -90 30 -180 28 -224Z',fill:'#000',opacity:.08});
+  const aL=mk(g,'path',{class:'ln',stroke:robe,'stroke-width':26}),aR=mk(g,'path',{class:'ln',stroke:robe,'stroke-width':26});
+  const hL=mk(g,'circle',{r:12,fill:skin}),hR=mk(g,'circle',{r:12,fill:skin});
+  const H=mk(g,'g',{});
+  mk(H,'rect',{x:-10,y:-240,width:20,height:24,fill:'#B98A6A'});
+  if(head==='shemagh')mk(H,'path',{d:'M-46 -270Q-46 -312 0 -314Q46 -312 46 -270L52 -214L-52 -214Z',fill:'url(#shemaghP)'});
+  mk(H,'circle',{cx:0,cy:-262,r:36,fill:skin});
+  mk(H,'path',{d:'M-36 -262Q-36 -212 0 -206Q36 -212 36 -262Q18 -244 0 -244Q-18 -244 -36 -262Z',fill:'#2A211E'});
+  if(head==='kufi')mk(H,'path',{d:'M-37 -270Q-34 -302 0 -304Q34 -302 37 -270Z',fill:'#F2EEE6'});
+  else{mk(H,'path',{d:'M-42 -268Q-40 -306 0 -308Q40 -306 42 -268Z',fill:'url(#shemaghP)'});mk(H,'ellipse',{cx:0,cy:-292,rx:40,ry:9,fill:'none',stroke:'#1A1414','stroke-width':6})}
+  const eL=mk(H,'ellipse',{cx:-12,cy:-264,rx:3.2,ry:3.6,fill:'#1C1513'}),eR=mk(H,'ellipse',{cx:12,cy:-264,rx:3.2,ry:3.6,fill:'#1C1513'});
+  const P={rest:[[-28,-212],[-40,-150],[-36,-96],[28,-212],[40,-150],[36,-96]],
+    knock:[[-28,-212],[-40,-150],[-36,-96],[28,-212],[-20,-190],[-70,-200]],
+    think:[[-28,-212],[-40,-150],[-36,-96],[28,-212],[60,-200],[30,-270]],
+    dua:[[-28,-212],[-52,-160],[-30,-214],[28,-212],[52,-160],[30,-214]],
+    wow:[[-28,-212],[-62,-200],[-56,-280],[28,-212],[62,-200],[56,-280]]};
+  return{g,update({x,y,s=1,pose='rest',pose2=null,m=0,walk=0,dir=1,wide=0,op=1}){
+    let a=P[pose];if(pose2)a=a.map((p,i)=>[lerp(p[0],P[pose2][i][0],m),lerp(p[1],P[pose2][i][1],m)]);
+    const bob=walk?Math.abs(Math.sin(walk))*8:0;
+    g.setAttribute('transform',`translate(${x} ${y-bob}) scale(${s*dir} ${s})`);g.setAttribute('opacity',op);
+    aL.setAttribute('d',`M${a[0]}L${a[1]}L${a[2]}`);aR.setAttribute('d',`M${a[3]}L${a[4]}L${a[5]}`);
+    hL.setAttribute('cx',a[2][0]);hL.setAttribute('cy',a[2][1]);hR.setAttribute('cx',a[5][0]);hR.setAttribute('cy',a[5][1]);
+    body.setAttribute('transform',walk?`skewX(${Math.sin(walk)*3})`:'');
+    const ry=lerp(3.6,6,wide);eL.setAttribute('ry',ry);eR.setAttribute('ry',ry);}};
+}
+function seated(parent,{robe='#E7E1D3',skin='#C99A78',head='kufi'}={}){
+  const g=mk(parent,'g',{});
+  mk(g,'ellipse',{cx:540,cy:1640,rx:210,ry:30,fill:'#000',opacity:.25});
+  mk(g,'ellipse',{cx:540,cy:1608,rx:196,ry:50,fill:robe,opacity:.85});
+  mk(g,'path',{d:'M432 1620C426 1500 456 1420 494 1392L586 1392C624 1420 654 1500 648 1620Z',fill:robe});
+  mk(g,'path',{d:'M586 1392C624 1420 654 1500 648 1620L600 1620C610 1520 600 1440 586 1392Z',fill:'#000',opacity:.08});
+  const aL=mk(g,'path',{class:'ln',stroke:robe,'stroke-width':40}),aR=mk(g,'path',{class:'ln',stroke:robe,'stroke-width':40});
+  const hL=mk(g,'circle',{r:18,fill:skin}),hR=mk(g,'circle',{r:18,fill:skin});
+  if(head==='shemagh')mk(g,'path',{d:'M478 1290Q480 1236 540 1232Q600 1236 602 1290L612 1392L468 1392Z',fill:'url(#shemaghP)'});
+  mk(g,'rect',{x:524,y:1356,width:32,height:40,fill:'#B98A6A'});
+  mk(g,'circle',{cx:540,cy:1320,r:54,fill:skin});
+  mk(g,'path',{d:'M486 1318Q486 1392 540 1402Q594 1392 594 1318Q568 1346 540 1346Q512 1346 486 1318Z',fill:'#2A211E'});
+  if(head==='kufi'){mk(g,'path',{d:'M484 1306Q488 1256 540 1252Q592 1256 596 1306Z',fill:'#F2EEE6'});mk(g,'path',{d:'M484 1306Q488 1256 540 1252Q592 1256 596 1306Z',fill:'url(#kufiP)',opacity:.6})}
+  else{mk(g,'path',{d:'M480 1310Q484 1250 540 1246Q596 1250 600 1310Z',fill:'url(#shemaghP)'});mk(g,'ellipse',{cx:540,cy:1272,rx:58,ry:12,fill:'none',stroke:'#1A1414','stroke-width':8})}
+  const eL=mk(g,'ellipse',{cx:522,cy:1318,rx:4.5,ry:5,fill:'#1C1513'}),eR=mk(g,'ellipse',{cx:558,cy:1318,rx:4.5,ry:5,fill:'#1C1513'});
+  const R={L:[[492,1400],[452,1490],[452,1568]],R:[[588,1400],[628,1490],[628,1568]]},D={L:[[492,1400],[462,1490],[506,1430]],R:[[588,1400],[618,1490],[574,1430]]};
+  return{g,update({tr='',m=0,closed=0,look=0}){
+    g.setAttribute('transform',tr);
+    const f=(A,B)=>A.map((p,i)=>[lerp(p[0],B[i][0],m),lerp(p[1],B[i][1],m)]);const L=f(R.L,D.L),Rr=f(R.R,D.R),d=q=>`M${q[0]}L${q[1]}L${q[2]}`;
+    aL.setAttribute('d',d(L));aR.setAttribute('d',d(Rr));hL.setAttribute('cx',L[2][0]);hL.setAttribute('cy',L[2][1]);hR.setAttribute('cx',Rr[2][0]);hR.setAttribute('cy',Rr[2][1]);
+    const ry=lerp(5,1.2,closed);eL.setAttribute('ry',ry);eR.setAttribute('ry',ry);eL.setAttribute('cx',522+look);eR.setAttribute('cx',558+look);}};
+}
+
+/* ===== تجهيز المشاهد ===== */
+const PS=stars($('pitStars'),70,1100), DS=stars($('desStars'),140,1250), RS=stars($('roadStars'),90,1400);
+const SOIL=[...Array(60)].map(()=>({c:mk($('soil'),'circle',{r:5+rnd()*6,fill:['#8A6A50','#7A5A45','#9A7A5C'][Math.floor(rnd()*3)]}),x:330+rnd()*420,d:rnd()*1.6,sp:700+rnd()*400}));
+for(let i=0;i<14;i++)mk($('cityWins'),'rect',{x:20+rnd()*1040,y:1010+rnd()*380,width:22,height:30,rx:3});
+const RUN=[...Array(6)].map((_,i)=>({f:standing($('runners'),{robe:['#8E6E5A','#5D6B7A','#A68A6D','#6E5A73','#4F6B60','#B0956F'][i],skin:['#C99A78','#A97A5C','#D8AE8E','#B8876A','#C99A78','#A97A5C'][i]}),x0:i*190,ph:rnd()*6}));
+const CHASE=[['M-34 0A34 34 0 1 0 34 0A34 34 0 1 0 -34 0M-10 -14Q10 -22 10 -8Q10 4 -8 4Q-12 18 10 14',0],['M-50 30V-10L0 -50L50 -10V30Z',1],['M-60 20V0L-40 -20H30L50 0H60V20ZM-40 28A10 10 0 1 0 -40 27M40 28A10 10 0 1 0 40 27',2]]
+  .map(([d,i])=>({g:mk($('chase'),'path',{d,class:'ln',stroke:'#E8C26A','stroke-width':6,filter:'url(#glow)'}),i}));
+const VIS=standing($('visitor'));
+const HOST=seated($('host'),{robe:'#5D7A8C'}), GUEST=seated($('guest'));
+for(let i=0;i<12;i++){const a=i*Math.PI/6;mk($('ticks'),'line',{x1:Math.cos(a)*172,y1:Math.sin(a)*172,x2:Math.cos(a)*188,y2:Math.sin(a)*188,stroke:'#E8C26A','stroke-width':5})}
+const KN=[0,1,2].map(()=>mk($('knock'),'circle',{cx:430,cy:1250,r:0}));
+const BSIT=seated($('bedSit'),{robe:'#8B5E3C',skin:'#B8876A',head:'shemagh'});
+const BSTAND=standing($('bedStand'),{robe:'#8B5E3C',skin:'#B8876A',head:'shemagh'});
+const SPK=[...Array(18)].map(()=>({c:mk($('sparks5'),'circle',{r:1.5+rnd()*2.5,fill:'#FFC66B'}),x:600+rnd()*40,sp:.4+rnd()*.5,ph:rnd()}));
+const RW=[0,1,2,3].map(()=>mk($('recWaves'),'path',{}));
+const WALK=standing($('walker'));
+const DUST3=[...Array(60)].map(()=>({c:mk($('dust3'),'circle',{cx:rnd()*1080,cy:rnd()*1920,r:.8+rnd()*1.8,fill:'#F3E6DC'}),p:rnd()*6}));
+
+/* رص كلمات السطر التاني من الآية (يمين لشمال) */
+function layoutV2(){const ws=['w1','w2','w3'].map($),gap=26;let tot=0;ws.forEach(w=>tot+=w.getComputedTextLength());tot+=gap*2;
+  let x=540+tot/2;ws.forEach(w=>{const L=w.getComputedTextLength();w.setAttribute('x',x-L/2);w.setAttribute('y',960);w.setAttribute('text-anchor','middle');
+    if(w.id==='w2'){$('w2line').setAttribute('x',x-L);$('w2line').setAttribute('y',990);$('w2line').setAttribute('width',L)}x-=L+gap})}
+
+/* ===== الكلام ===== */
+const capEl=$('cap');let lastCap=-1,capWords=[];
+function drawCaption(t){
+  const i=CAPS.findIndex(c=>t>=c[0]-.05&&t<c[1]+.25);
+  if(i!==lastCap){lastCap=i;capEl.innerHTML='';capWords=[];
+    if(i>=0){capEl.className='cap'+(CAPS[i][2].length>6?' long':'');CAPS[i][2].forEach(w=>{const s=document.createElement('span');s.textContent=w[0];if(w[2])s.className='a';capEl.appendChild(s);capWords.push(s)})}}
+  if(i<0)return;const[,end,words]=CAPS[i],out=1-seg(t,end,end+.25);
+  capWords.forEach((s,k)=>{const p=easeOut(seg(t,words[k][1]-.05,words[k][1]+.18));
+    s.style.opacity=p*out;s.style.transform=`translateY(${(1-p)*16}px)`;s.style.filter=`blur(${(1-p)*6}px)`});
+}
+
+/* ===== الرسم ===== */
+function render(t){
+  drawCaption(t);
+  const oPit=Math.max(kf(t,[[0,0],[.3,1],[11.4,1],[12.0,0]]),kf(t,[[0,0],[89.6,0],[90.3,1]]));
+  const oCity=kf(t,[[0,0],[11.6,0],[12.2,1],[19.9,1],[20.5,0]]);
+  const oCard=Math.max(kf(t,[[0,0],[20.2,0],[20.8,1],[42.2,1],[42.7,0]]),0);
+  const oVisit=kf(t,[[0,0],[42.3,0],[42.8,1],[55.0,1],[55.5,0]]);
+  const oDes=kf(t,[[0,0],[55.1,0],[55.7,1],[75.2,1],[75.8,0]]);
+  const oRoad=kf(t,[[0,0],[75.4,0],[76.0,1],[89.6,1],[90.2,0]]);
+  show('gPit',oPit);show('gCity',oCity);show('gCard',oCard);show('gVisit',oVisit);show('gDesert',oDes);show('gRoad',oRoad);
+
+  /* ---- 1) الحفرة ---- */
+  if(oPit>0){
+    twinkle(PS,t);
+    const end=t>80;
+    const z=end?lerp(1.3,1.42,seg(t,90,94.9)):kf(t,[[0,1.45],[4.5,1.2],[6.5,1.0],[11.5,1.0]]);
+    const cy=end?1100:kf(t,[[0,1050],[4.5,1150],[6.5,1250]]);
+    $('pitCam').setAttribute('transform',`translate(540 ${cy}) scale(${z}) translate(-540 ${-cy})`);
+    // الكفن: فوق، وبعدين بينزل في الحفرة
+    const lower=ease(seg(t,4.75,6.0));
+    const sy=lerp(1000,1500,lower)+(lower<1?Math.sin(t*2)*6*(1-lower):0);
+    $('shroud').setAttribute('transform',`translate(540 ${sy})`);
+    $('shroudGlow').setAttribute('cy',sy);
+    $('shroud').setAttribute('opacity',end?0:1);
+    // التراب بينزل ويملا الحفرة
+    const fillH=end?420:lerp(0,170,easeOut(seg(t,6.0,10.5)));
+    $('pitFill').setAttribute('y',1570-fillH);$('pitFill').setAttribute('height',fillH);const cov=Math.min(fillH,lerp(0,150,seg(t,6.2,10.5)));$('pitCover').setAttribute('y',1570-fillH);$('pitCover').setAttribute('height',end?0:fillH);$('pitHole').setAttribute('opacity',end?0:1);
+    const sOn=end?seg(t,92.0,92.3)*(1-seg(t,93.6,94.2)):seg(t,6.0,6.3)*(1-seg(t,9.8,10.6));
+    SOIL.forEach(o=>{const k=((t*1.1+o.d)%1.6)/1.6;o.c.setAttribute('cx',o.x+Math.sin(k*5+o.d)*8);o.c.setAttribute('cy',end?lerp(820,1100,k):lerp(820,1570-fillH,k));o.c.setAttribute('opacity',sOn*(k<.95?1:0))});
+    $('grave').setAttribute('opacity',end?easeOut(seg(t,90.3,91.4)):0);
+    $('grave').setAttribute('transform',`translate(0 ${end?(1-easeOut(seg(t,90.3,91.4)))*30:0})`);
+    const rj=kf(t,[[0,0],[6.45,0],[6.8,1],[8.8,1],[9.3,0]]);
+    show('rajea',rj);$('rajea').setAttribute('transform',`translate(540 800) scale(${back(seg(t,6.45,6.9))*(1+.025*Math.sin(t*10)*rj)}) translate(-540 -800)`);
+    const ak=kf(t,[[0,0],[93.7,0],[94.0,1]]);
+    show('akhirtak',ak);$('akhirtak').setAttribute('transform',`translate(540 780) scale(${back(seg(t,93.7,94.1))}) translate(-540 -780)`);
+  }
+
+  /* ---- 2) ناس بتجري ورا الدنيا ---- */
+  if(oCity>0){
+    const z=kf(t,[[0,1.15],[12,1.15],[19.9,1.0]]);
+    $('cityCam').setAttribute('transform',`translate(540 1500) scale(${z}) translate(-540 -1500)`);
+    $('roadDash').setAttribute('transform',`translate(${(t*260)%80} 0)`);
+    const sp=kf(t,[[0,90],[15.9,90],[16.4,200]]);
+    RUN.forEach((r,i)=>{const x=((r.x0-t*sp)%1140+1140)%1140+20, w=t*10+r.ph;
+      r.f.update({x,y:1700+(i%2)*60,s:.9+(i%2)*.1,walk:w,dir:-1})});
+    CHASE.forEach(c=>{const x=((c.i*360-t*sp*1.25)%1080+1080)%1080;c.g.setAttribute('transform',`translate(${x} ${1250+Math.sin(t*2+c.i)*20}) scale(1.4)`);
+      c.g.setAttribute('opacity',seg(t,15.0,15.5))});
+  }
+
+  /* ---- 3) كارت الآية ---- */
+  if(oCard>0){
+    if(!layoutV2.done){layoutV2();layoutV2.done=1}
+    DUST3.forEach(o=>o.c.setAttribute('opacity',.15+.35*(.5+.5*Math.sin(o.p+t*1.1))));
+    const ca=easeOut(seg(t,24.1,24.8));
+    $('card').setAttribute('opacity',ca);$('card').setAttribute('transform',`translate(0 ${(1-ca)*30})`);
+    const foc=kf(t,[[0,0],[28.7,0],[29.2,1],[42.2,1]]);
+    ['v1','w1','w3','vref'].forEach(id=>$(id).setAttribute('opacity',(id==='vref'?.55:1)*(1-.65*foc)));
+    $('w2').setAttribute('fill',foc>.5?'#E8C26A':'#F3E6DC');$('w2').setAttribute('filter',foc>.5?'url(#glow)':'');
+    $('w2line').setAttribute('opacity',foc);
+    const zoom=1+.18*foc*(1-seg(t,33.5,34.5));
+    $('card').setAttribute('transform',`translate(540 960) scale(${zoom}) translate(-540 -960) translate(0 ${(1-ca)*30-foc*seg(t,33.5,34.5)*180})`);
+    $('ba3th').setAttribute('opacity',kf(t,[[0,0],[25.9,0],[26.3,1],[28.5,1],[28.8,0]]));
+    const oa=easeOut(seg(t,35.9,36.4)),ob=easeOut(seg(t,40.9,41.4));
+    $('optA').setAttribute('opacity',oa*(1-.4*ob));$('optB').setAttribute('opacity',ob);
+    $('optA').setAttribute('transform',`translate(0 ${(1-oa)*30})`);$('optB').setAttribute('transform',`translate(540 1495) scale(${back(seg(t,40.9,41.4))}) translate(-540 -1495)`);
+    const st=easeOut(seg(t,39.0,39.4));$('strike').setAttribute('width',620*st);$('xA').setAttribute('opacity',st);
+  }
+
+  /* ---- 4) الزيارة ---- */
+  if(oVisit>0){
+    const inM=kf(t,[[0,0],[47.0,0],[47.5,1],[53.5,1],[54.0,0]]);
+    show('visitOut',1-inM);show('visitIn',inM);
+    // برّه: بيمشي للباب ويخبّط، والباب يتفتح
+    const leaving=t>53;
+    const vx=leaving?lerp(560,-120,seg(t,53.9,55.4)):lerp(1180,700,ease(seg(t,42.6,44.5)));
+    const walking=(t>42.6&&t<44.5)||(t>53.9);
+    const kn=Math.max(seg(t,44.5,44.8)*(1-seg(t,45.9,46.2)),0);
+    VIS.update({x:vx,y:1580,s:1.35,walk:walking?t*9:0,dir:leaving?-1:1,pose:'rest',pose2:'knock',m:kn});
+    KN.forEach((c,i)=>{const k=((t-44.6)*1.6-i*.33);const on=t>44.6&&t<46&&k>0&&k<1;c.setAttribute('r',on?20+k*80:0);c.setAttribute('opacity',on?1-k:0)});
+    const open=leaving?1-seg(t,54.6,55.2):seg(t,46.0,46.6);
+    $('door').setAttribute('transform',`translate(420 0) scale(${1-.85*open} 1) translate(-420 0)`);
+    $('voCam').setAttribute('transform',`translate(540 1300) scale(${lerp(1.0,1.12,seg(t,42.5,46.5))}) translate(-540 -1300)`);
+    // جوّه: قاعد مع صاحبه، ساعتين بتلف، ومفيش مبيت
+    HOST.update({tr:'translate(-210 -40) scale(.82) translate(120 330)'});
+    const stand=seg(t,52.4,53.2);
+    GUEST.update({tr:`translate(250 ${-40-stand*60}) scale(.82) translate(120 330)`,look:-6});
+    $('guest').setAttribute('opacity',1-stand);
+    const ns=kf(t,[[0,0],[48.6,0],[49.0,1],[50.2,1],[50.5,0]]);show('noSleep',ns);
+    $('noX').setAttribute('opacity',seg(t,49.0,49.3));
+    const ck=kf(t,[[0,0],[50.4,0],[50.8,1],[53.4,1]]);show('clock',ck);
+    const h=lerp(4,6,ease(seg(t,50.8,52.4)));const ha=h*Math.PI/6-Math.PI/2,ma=(h%1)*2*Math.PI-Math.PI/2;
+    $('hHand').setAttribute('x2',Math.cos(ha)*100);$('hHand').setAttribute('y2',Math.sin(ha)*100);
+    $('mHand').setAttribute('x2',Math.cos(ma)*150);$('mHand').setAttribute('y2',Math.sin(ma)*150);
+    const a0=4*Math.PI/6-Math.PI/2;$('arc2').setAttribute('d',h>4.02?`M${Math.cos(a0)*160} ${Math.sin(a0)*160}A160 160 0 0 1 ${Math.cos(ha)*160} ${Math.sin(ha)*160}`:'M0 0');
+    $('twoH').setAttribute('opacity',seg(t,50.7,51.0));
+  }
+
+  /* ---- 5) الأعرابي ---- */
+  if(oDes>0){
+    twinkle(DS,t,1-seg(t,71.5,74));
+    const fl=1+.08*Math.sin(t*13)+.05*Math.sin(t*29);
+    $('flame1').setAttribute('d',`M-40 0C-40 -40 -10 ${-70*fl} 0 ${-110*fl}C10 ${-70*fl} 40 -40 40 0Z`);
+    $('flame2').setAttribute('d',`M-20 0C-20 -24 -6 ${-44*fl} 0 ${-66*fl}C6 ${-44*fl} 20 -24 20 0Z`);
+    $('fireGlow').setAttribute('r',420*fl);
+    SPK.forEach(o=>{const k=((t*o.sp)+o.ph)%1;o.c.setAttribute('cx',o.x+Math.sin(k*8+o.ph*6)*30);o.c.setAttribute('cy',1500-k*360);o.c.setAttribute('opacity',Math.sin(k*Math.PI)*.9)});
+    const z=kf(t,[[0,1.0],[55.5,1.0],[62,1.12],[71.4,1.12],[72,1.0]]);
+    $('desCam').setAttribute('transform',`translate(540 1500) scale(${z}) translate(-540 -1500)`);
+    // صوت الآية جاي من بعيد
+    const wv=kf(t,[[0,0],[61.4,0],[61.9,1],[69.6,1],[70.2,0]]);
+    RW.forEach((p,i)=>{const k=((t*.6)+i/4)%1;const x=lerp(1060,520,k);p.setAttribute('d',`M${x} ${1260-60}Q${x-30} 1260 ${x} ${1260+60}`);p.setAttribute('opacity',wv*Math.sin(k*Math.PI))});
+    const up=seg(t,71.4,72.0);
+    BSIT.update({tr:'translate(-120 0) scale(.9) translate(54 160)',closed:kf(t,[[0,0],[61.5,0],[62.2,1],[70.9,1],[71.4,0]]),look:-4});
+    $('bedSit').setAttribute('opacity',1-up);
+    BSTAND.update({x:440,y:1700,s:1.45,pose:'rest',pose2:'wow',m:up,wide:up,op:up});
+    $('dawn').setAttribute('opacity',kf(t,[[0,0],[71.4,0],[73.5,1]]));
+    $('dawnStop').setAttribute('stop-color',t>71?'#6A3A3A':'#2E1838');
+    const bt=kf(t,[[0,0],[71.45,0],[71.8,1],[74.4,1],[74.9,0]]);show('ba3athT',bt);
+    $('ba3athT').setAttribute('transform',`translate(540 840) scale(${back(seg(t,71.45,71.9))}) translate(-540 -840)`);
+  }
+
+  /* ---- 6) الطريق ---- */
+  if(oRoad>0){
+    twinkle(RS,t);
+    const stO=kf(t,[[0,0],[82.1,0],[82.7,1]]);$('stations').setAttribute('opacity',stO);
+    let wx=t<82?lerp(880,820,seg(t,79.0,81.9)):kf(t,[[0,880],[84.4,880],[87.2,560],[88.7,560],[89.5,300]]);
+    if(t<82)wx=lerp(700,880,seg(t,79.0,81.6));
+    const walking=(t>79&&t<81.6)||(t>84.4&&t<87.2)||(t>88.7);
+    const think=kf(t,[[0,0],[75.6,0],[76.0,1],[78.6,1],[79.0,0]]);
+    WALK.update({x:t<79?700:wx,y:1480,s:t<82?1.4:1.0,walk:walking?t*9:0,dir:-1,pose:'rest',pose2:'think',m:think});
+    const rq=kf(t,[[0,0],[75.7,0],[76.0,1],[78.5,1],[78.9,0]]);
+    $('roadQ').setAttribute('opacity',rq);$('roadQ').setAttribute('x',700);$('roadQ').setAttribute('y',980+Math.sin(t*2)*8);
+    $('stQabr').setAttribute('transform',`translate(540 1480) scale(${1+.12*Math.exp(-Math.pow((t-87.5)*2.5,2))})`);
+    const gate=kf(t,[[0,.4],[88.6,.4],[89.2,1.3]]);$('gateGlow').setAttribute('opacity',gate);$('gateFill').setAttribute('opacity',.35*gate);
+    $('roadCam').setAttribute('transform',`translate(540 1450) scale(${t<82?1.15:lerp(1.15,1.0,seg(t,82,83))}) translate(-540 -1450)`);
+  }
+}
+
+window.renderAt=render;
+document.fonts.ready.then(()=>{
+  const q=new URLSearchParams(location.search);
+  if(q.has('t'))render(+q.get('t'));
+  else{const t0=performance.now();const loop=()=>{render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)};loop()}
+  window.ready=true;
+});
+</script>
+</body>
+</html>
