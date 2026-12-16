@@ -337,6 +337,7 @@ ar:{
     if (G) { renderStage(); renderLook(); }
     $('#demoLink').href = set.liveDemo || '#';
     $('#helpMail').href = 'mailto:' + set.email; $('#helpMail').textContent = set.email;
+    if (Array.isArray(D.reviews) && D.reviews.length) $('.revs').innerHTML = D.reviews.slice(0, 6).map(r => `<article class="rev reveal in"><div class="st">${'★'.repeat(Math.round(r.rating || 5))}</div><p>${esc(r.text)}</p><footer>${esc(r.name)}<small>${esc(r.date || '')}</small></footer></article>`).join('');
     $('#shipRows').innerHTML = D.regions.map(r => `<tr><td>${esc(nm(r))}<small>${r.gov.map(g => F.lang === 'ar' ? g[1] : g[0]).join(' · ')}</small></td><td>${fmt(r.fee)}</td><td>${r.days} ${t('days')}</td></tr>`).join('');
     const vis = F.visible();
     $('#cats').innerHTML = D.categories.map(c => { const n = vis.filter(p => p.category === c.id).length;
