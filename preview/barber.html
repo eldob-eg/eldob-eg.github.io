@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Preview · صفحة الحلاق — El-Dob</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Cinzel:wght@500;700&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../queue/site.css">
+<style>
+  :root{--bg:#121110;--panel:#1b1a18;--panel-2:#23211e;--line:#2f2c28;--ink:#f3ede4;--muted:#a39b8f;--brass:#c9a46a;--brass-deep:#9c7a45}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Alexandria",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.6;
+    background-image:radial-gradient(90% 50% at 50% -10%,rgba(201,164,106,.12),transparent 60%)}
+  .app{max-width:560px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+  .wm{font-family:"Yellowtail",cursive;font-size:2.4rem;color:#f6e7c8;text-shadow:0 0 14px rgba(255,200,110,.35);line-height:1}
+  .top{display:flex;align-items:center;gap:12px;padding:6px 0 14px;border-bottom:1px solid var(--line)}
+  .top .who{flex:1;min-width:0}
+  .top .who b{display:block;font-size:1.05rem}
+  .top .who small{color:var(--muted);font-size:.78rem}
+  .link{background:none;border:0;color:var(--muted);font:inherit;font-size:.82rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  h1{font-family:"Reem Kufi","Alexandria",sans-serif;font-size:1.5rem;margin:18px 0 4px}
+  .sub{color:var(--muted);font-size:.88rem}
+  /* sign in */
+  .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:18px}
+  .pick button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+  .pick button .q-av{width:72px;height:72px;font-size:1.6rem}
+  .pick button.nopin{opacity:.45}
+  .pin{margin-top:20px;text-align:center}
+  .dots{display:flex;justify-content:center;gap:12px;margin:14px 0 8px;direction:ltr}
+  .dots i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(241,211,155,.5)}
+  .dots i.on{background:#f1d39b;border-color:#f1d39b;box-shadow:0 0 12px rgba(241,211,155,.6)}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:10px auto 0;direction:ltr}
+  .pad button{height:62px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 1.4rem "Cinzel",serif;cursor:pointer}
+  .pad button:active{background:var(--panel-2)}
+  .pad .k-ok{background:linear-gradient(135deg,#f0d49c,#c9a46a);color:#1a140b;font-family:"Alexandria";font-size:1rem}
+  .msg{min-height:1.4em;color:#ff9a8a;font-size:.88rem;margin-top:10px}
+  /* panel */
+  .acc{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+  .acc b{font-size:.92rem}.acc small{display:block;color:var(--muted);font-size:.75rem}
+  .sw{position:relative;width:52px;height:30px;flex-shrink:0}
+  .sw input{opacity:0;width:0;height:0}
+  .sw span{position:absolute;inset:0;border-radius:999px;background:#3a3631;transition:.2s;cursor:pointer}
+  .sw span::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+  .sw input:checked + span{background:#2fa85a}
+  .sw input:checked + span::after{right:25px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+  .kpis div{text-align:center;padding:10px 4px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+  .kpis b{display:block;font-family:"Cinzel",serif;font-size:1.25rem;color:#f6e7c8;line-height:1.2}
+  .kpis small{font-size:.66rem;color:var(--muted)}
+  .chair{margin-top:14px;padding:18px;border-radius:24px;position:relative;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% -20%,rgba(241,211,155,.18),transparent 60%),linear-gradient(180deg,#211e1a,#161513);border:1px solid rgba(241,211,155,.4);box-shadow:0 0 34px rgba(201,164,106,.14)}
+  .chair.busy{border-color:rgba(62,207,110,.55);box-shadow:0 0 34px rgba(62,207,110,.15)}
+  .chair.hot{border-color:rgba(255,107,87,.75);box-shadow:0 0 40px rgba(255,107,87,.25)}
+  .chair .lab{font-size:.74rem;color:var(--muted);letter-spacing:.5px}
+  .chair h2{font-family:"Reem Kufi","Alexandria",sans-serif;font-size:1.55rem;line-height:1.3;margin:2px 0 4px}
+  .chair .who2{display:flex;align-items:center;gap:12px;margin:10px 0}
+  .chair .who2 .n{font-family:"Cinzel",serif;font-size:2.2rem;font-weight:700;color:#f1d39b;line-height:1;direction:ltr}
+  .chair .who2 b{display:block;font-size:1.1rem}
+  .chair .who2 small{display:block;color:var(--muted);font-size:.8rem}
+  .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 4px}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3ecf6e,#9ff5bd);transition:width 1s linear}
+  .bar.over i{background:linear-gradient(90deg,#f2b34b,#ff6b57)}
+  .timer{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+  .timer b{font-family:"Cinzel",serif;color:var(--ink);font-size:1rem;direction:ltr}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .row2 .wide{grid-column:1/-1}
+  .q-btn.ok{background:linear-gradient(135deg,#7ff0a8,#2fa85a);color:#08210f}
+  .q-btn.danger{background:none;border:1px solid rgba(255,107,87,.5);color:#ffb3a6;box-shadow:none}
+  .cd{font-family:"Cinzel",serif;font-size:2rem;color:#ffb3a6;direction:ltr;text-shadow:0 0 16px rgba(255,107,87,.4)}
+  /* line */
+  .sec{margin-top:22px}
+  .sec h3{display:flex;justify-content:space-between;align-items:center;font-family:"Reem Kufi","Alexandria",sans-serif;font-size:1.05rem;margin-bottom:10px;color:#ecdcbd}
+  .sec h3 small{font-family:"Alexandria";font-size:.76rem;color:var(--muted);font-weight:400}
+  .item{border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:8px;overflow:hidden}
+  .item.here{border-color:rgba(62,207,110,.45)}
+  .item.called{border-color:rgba(255,107,87,.55)}
+  .ih{display:flex;align-items:center;gap:10px;padding:12px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:start;cursor:pointer}
+  .ih .n{min-width:38px;font-family:"Cinzel",serif;font-weight:700;font-size:1.2rem;color:#f1d39b;direction:ltr;text-align:center}
+  .ih .t{flex:1;min-width:0}
+  .ih .t b{display:block;font-size:.95rem}
+  .ih .t small{display:block;font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tag{font-size:.7rem;padding:3px 8px;border-radius:999px;white-space:nowrap;background:rgba(255,255,255,.07);color:var(--muted)}
+  .tag.here{background:rgba(62,207,110,.15);color:#8ff0b0}
+  .tag.onway{background:rgba(242,179,75,.13);color:#ffd37a}
+  .tag.called{background:rgba(255,107,87,.15);color:#ffb3a6}
+  .ia{display:none;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px 12px}
+  .item.open .ia{display:grid}
+  .ia button,.ia a{padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.8rem;cursor:pointer;text-align:center;text-decoration:none}
+  .ia .go2{border-color:rgba(241,211,155,.5);color:#f1d39b}
+  .ia .bad{border-color:rgba(255,107,87,.4);color:#ffb3a6}
+  .empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;font-size:.88rem}
+  .learn{width:100%;border-collapse:collapse;font-size:.84rem}
+  .learn th,.learn td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+  .learn th{color:var(--muted);font-weight:500;font-size:.74rem}
+  .learn td:first-child,.learn th:first-child{text-align:start}
+  .learn .real{color:#8ff0b0;font-family:"Cinzel",serif}
+  .sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center}
+  .sheet-bg[hidden]{display:none}
+  .sheet{width:100%;max-width:560px;background:var(--panel);border-radius:24px 24px 0 0;border:1px solid var(--line);padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+  .sheet h3{font-family:"Reem Kufi","Alexandria",sans-serif;font-size:1.2rem;margin-bottom:10px}
+  .sheet input{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-bottom:10px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;z-index:70;padding:11px 18px;border-radius:14px;background:#2a2622;border:1px solid var(--line);font-size:.88rem;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+  .off{margin-top:10px}
+  .wake{margin-top:18px;text-align:center;font-size:.74rem;color:var(--muted)}
+</style>
+</head>
+<body><div style="position:fixed;z-index:80;top:0;left:0;right:0;padding:6px 10px;text-align:center;font:600 12px/1.4 Alexandria,sans-serif;background:#f1d39b;color:#1a140b">نسخة تجربة · الطابور هنا تجريبي ومش بيوصل للمحل · كود الحلاق 1234 · <a href="index.html#queue" target="_blank" style="color:#1a140b">افتح صفحة الزبون</a> · <a href="#" onclick="QDEMO_API.reset();location.reload();return false" style="color:#1a140b">ابدأ من الأول</a></div>
+<div class="app" id="app"><div class="q-skel"></div></div>
+<div class="sheet-bg" id="walkSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wsT">
+    <h3 id="wsT">زبون في المحل</h3>
+    <input id="wsName" maxlength="24" placeholder="اسمه (اختياري)">
+    <div class="q-svcs" id="wsSv"></div>
+    <div class="row2"><button class="q-btn" type="button" id="wsGo">ضيفه في الدور</button><button class="q-btn ghost" type="button" id="wsNo">إلغاء</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="../queue/core.js"></script>
+<script src="../queue/demo.js"></script>
+<script>
+(async function () {
+  "use strict";
+  const ROOT = "../";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const app = $("app");
+  let DATA = {};
+  try { DATA = await (await fetch("data.json?v=" + Date.now(), {cache:"no-store"})).json(); } catch (_) {}
+  const URL_ = (DATA.booking || {}).sheetUrl || "";
+  const API = window.QDEMO_API || {
+    get: q => fetch(URL_ + "?" + new URLSearchParams(q), {cache:"no-store"}).then(r => r.json()),
+    post: b => fetch(URL_, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(b)}).then(r => r.json())
+  };
+  const barbers = (DATA.barbers || []).filter(b => b.status !== "hidden" && b.id);
+  const services = ((DATA.queue || {}).services && DATA.queue.services.length ? DATA.queue.services : QCore.DEFAULT_SERVICES);
+  const svcName = id => (services.find(s => s.id === id) || {}).name || id;
+  const binfo = id => barbers.find(b => b.id === id) || {name: "حلاق"};
+  const fpos = f => (f && isFinite(f.x) && isFinite(f.y)) ? `${+f.x}% ${+f.y}%` : "50% 50%";
+  const src = p => /^(uploads|img)\//.test(p || "") ? ROOT + p : p;
+  const avatar = b => `<span class="q-av">${b.photo ? `<img src="${esc(src(b.photo))}" alt="" style="object-position:${fpos(b.focus)}">` : esc((b.name || "?").trim().charAt(0))}</span>`;
+  const cairo = new Intl.DateTimeFormat("en-GB", {timeZone:"Africa/Cairo", hour:"2-digit", minute:"2-digit", hourCycle:"h23"});
+  const fmtTime = ms => { let h = 0, m = 0; cairo.formatToParts(new Date(ms)).forEach(p => { if (p.type === "hour") h = +p.value % 24; if (p.type === "minute") m = +p.value; }); return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "ص" : "م"}`; };
+  const mmss = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+  let toastT;
+  const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400); };
+  const ERR = {busy:"فيه حد على الكرسي، خلّصه الأول", empty:"مفيش حد في الدور", ticket:"الدور ده اتغير، حدّث الصفحة", nochair:"مفيش حد على الكرسي", edge:"مينفعش أكتر من كده", auth:"لازم تدخل بالكود تاني", op:"مش متاح"};
+
+  if (!URL_ && !window.QDEMO_API) { app.innerHTML = `<div class="wm">El-Dob</div><h1>صفحة الحلاق</h1><p class="sub">شيت الحجوزات لسه مش متربط بالموقع.</p>`; return; }
+
+  // ---------- sign in ----------
+  let S = null; try { S = JSON.parse(localStorage.getItem("eldob_barber") || "null"); } catch (_) {}
+  function signIn() {
+    app.innerHTML = `<div class="top"><span class="wm">El-Dob</span></div><h1>صفحة الحلاق</h1><p class="sub">اختار اسمك وادخل الكود بتاعك.</p><div class="pick" id="pick">${barbers.map(b => `<button type="button" data-b="${esc(b.id)}">${avatar(b)}<b>${esc(b.name)}</b></button>`).join("")}</div>`;
+    API.get({q:"team"}).then(r => { (r.barbers || []).forEach(x => { const el = app.querySelector(`[data-b="${CSS.escape(x.id)}"]`); if (el && !x.hasPin) { el.classList.add("nopin"); el.dataset.nopin = "1"; } }); }).catch(() => {});
+    $("pick").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.nopin) { toast("الكود بتاعك لسه ما اتعملش، اطلبه من لوحة التحكم"); return; } pinPad(b.dataset.b); };
+  }
+  function pinPad(bid) {
+    let code = "";
+    const b = binfo(bid);
+    app.innerHTML = `<div class="top"><span class="wm">El-Dob</span></div><div class="pin">${avatar(b).replace('q-av"', 'q-av" style="width:84px;height:84px;margin:18px auto 0;font-size:2rem"')}<h1>${esc(b.name)}</h1><p class="sub">ادخل الكود بتاعك</p>
+      <div class="dots" id="dots"></div><div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(n => `<button type="button" data-k="${n}">${n}</button>`).join("")}<button type="button" data-k="del">⌫</button><button type="button" data-k="0">0</button><button type="button" class="k-ok" data-k="ok">دخول</button></div>
+      <div class="msg" id="msg"></div><button class="link" type="button" id="back" style="margin-top:14px">رجوع</button></div>`;
+    const paint = () => { $("dots").innerHTML = Array.from({length: Math.max(4, code.length)}, (_, i) => `<i class="${i < code.length ? "on" : ""}"></i>`).join(""); };
+    paint();
+    $("back").onclick = signIn;
+    const submit = async () => {
+      if (code.length < 4) { $("msg").textContent = "الكود 4 أرقام على الأقل"; return; }
+      $("msg").textContent = "لحظة…";
+      try {
+        const r = await API.post({kind:"qb", op:"login", b:bid, pin:code});
+        if (r.ok) { S = {token: r.token, b: bid}; localStorage.setItem("eldob_barber", JSON.stringify(S)); start(); return; }
+        $("msg").textContent = r.error === "locked" ? "غلط كتير، استنى ربع ساعة وجرّب تاني" : r.error === "nopin" ? "الكود لسه ما اتعملش من لوحة التحكم" : `الكود غلط${r.left != null ? ` (فاضل ${r.left} محاولات)` : ""}`;
+      } catch (_) { $("msg").textContent = "مش قادر أوصل، اتأكد من النت"; }
+      code = ""; paint();
+    };
+    $("pad").onclick = e => { const k = e.target.closest("button"); if (!k) return; const v = k.dataset.k; if (v === "del") code = code.slice(0, -1); else if (v === "ok") return submit(); else if (code.length < 8) code += v; paint(); };
+    addEventListener("keydown", function kd(e) { if (!$("pad")) return removeEventListener("keydown", kd); if (/^\d$/.test(e.key) && code.length < 8) { code += e.key; paint(); } if (e.key === "Backspace") { code = code.slice(0, -1); paint(); } if (e.key === "Enter") submit(); });
+  }
+
+  // ---------- the panel ----------
+  let V = null, open = null, prevIds = null, busy = false, timer = null, lastOk = 0, failed = false;
+  async function call(op, a) {
+    if (busy && op !== "view") return;
+    if (op !== "view") busy = true;
+    try {
+      const r = await API.post({kind:"qb", token:S.token, op, a});
+      if (r.error === "auth") { localStorage.removeItem("eldob_barber"); S = null; signIn(); toast("ادخل بالكود تاني"); return; }
+      if (r.view) { notifyNew(r.view); V = r.view; lastOk = Date.now(); failed = false; }
+      if (!r.ok && op !== "view") toast(ERR[r.error] || "حصلت مشكلة");
+      if (r.called) toast("اتنادى عليه ✓ هيوصله تنبيه على الموقع");
+      render();
+      return r;
+    } catch (_) { failed = true; render(); if (op !== "view") toast("مش قادر أوصل، جرّب تاني"); }
+    finally { if (op !== "view") busy = false; }
+  }
+  const act = a => call("act", a);
+  let actx;
+  function beep() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); [988, 1319].forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + i * .18; o.frequency.value = f; g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.25, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + .16); o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + .17); }); } catch (_) {} }
+  function notifyNew(v) {
+    const ids = v.line.filter(t => t.o !== "walk").map(t => t.i);
+    if (prevIds) { const fresh = v.line.filter(t => t.o !== "walk" && !prevIds.includes(t.i)); if (fresh.length) { beep(); try { navigator.vibrate && navigator.vibrate([150, 80, 150]); } catch (_) {} toast(`زبون جديد في الدور: ${fresh.map(t => t.nm).join("، ")}`); } }
+    prevIds = ids;
+  }
+  const svcLine = t => (t.s || []).map(svcName).join(" + ") + ` · ${t.e} د`;
+  const tagOf = t => t.st === "here" ? `<span class="tag here">في المحل ✓</span>` : t.st === "onway" ? `<span class="tag onway">في الطريق 🚗</span>` : t.st === "called" ? `<span class="tag called" data-cd="${t.graceEnd}">اتنادى ${mmss(t.graceEnd - Date.now())}</span>` : `<span class="tag">مستني</span>`;
+  const srcIcon = o => o === "walk" ? "🏪" : o === "sched" ? "⏰" : "🌐";
+
+  function chairCard() {
+    const c = V.chair, first = V.line[0], firstHere = V.line.find(t => t.st === "here");
+    if (c) {
+      const el = (Date.now() - c.a) / 60000, pct = Math.min(100, el / c.e * 100);
+      return `<div class="chair busy"><span class="lab">على الكرسي دلوقتي</span>
+        <div class="who2"><span class="n">#${c.n}</span><span><b>${esc(c.nm)}</b><small>${esc(svcLine(c))}</small></span></div>
+        <div class="bar ${el > c.e ? "over" : ""}"><i style="width:${pct}%" data-el="${c.a}" data-e="${c.e}"></i></div>
+        <div class="timer"><span>بقاله <b data-since="${c.a}">${mmss(Date.now() - c.a)}</b></span><span>المتوقع <b>${c.e}:00</b></span></div>
+        <div class="row2"><button class="q-btn ok wide" type="button" data-a="finish">✓ خلّصت</button><button class="q-btn ghost small wide" type="button" data-a="unseat">قعدته بالغلط؟ رجّعه للدور</button></div></div>`;
+    }
+    if (!first) return `<div class="chair"><span class="lab">الكرسي فاضي</span><h2>مفيش حد في الدور</h2><p class="sub">أي حد يدخل المحل ضيفه من الزرار اللي تحت.</p><div class="row2"><button class="q-btn wide" type="button" data-a="walk">+ زبون في المحل</button></div></div>`;
+    if (first.st === "here") return `<div class="chair"><span class="lab">الكرسي فاضي · اللي عليه الدور</span>
+      <div class="who2"><span class="n">#${first.n}</span><span><b>${esc(first.nm)}</b><small>${esc(svcLine(first))}</small></span>${tagOf(first)}</div>
+      <div class="row2"><button class="q-btn wide" type="button" data-a="next">▶ دخّل ${esc(first.nm)} على الكرسي</button></div></div>`;
+    if (first.st === "called") {
+      const alt = V.line.find(t => t.st === "here" && t.i !== first.i);
+      return `<div class="chair hot"><span class="lab">اتنادى على</span>
+        <div class="who2"><span class="n">#${first.n}</span><span><b>${esc(first.nm)}</b><small>لسه ما وصلش · ${esc(svcLine(first))}</small></span></div>
+        <div class="cd" data-cd="${first.graceEnd}">${mmss(first.graceEnd - Date.now())}</div><p class="sub">لو الوقت خلص وما جاش، بيتحسب غياب لوحده.</p>
+        <div class="row2"><button class="q-btn ok" type="button" data-a="seat" data-i="${first.i}">وصل ✓ دخّله</button><button class="q-btn danger" type="button" data-a="noshow" data-i="${first.i}">غياب</button>
+        ${alt ? `<button class="q-btn ghost wide" type="button" data-a="seat" data-i="${alt.i}">دخّل ${esc(alt.nm)} (موجود) ومكان ${esc(first.nm)} محفوظ</button>` : ""}
+        ${first.ph ? `<a class="q-btn ghost small wide" href="tel:${esc(first.ph)}">📞 كلّمه</a>` : ""}</div></div>`;
+    }
+    return `<div class="chair"><span class="lab">الكرسي فاضي · اللي عليه الدور</span>
+      <div class="who2"><span class="n">#${first.n}</span><span><b>${esc(first.nm)}</b><small>${esc(svcLine(first))}</small></span>${tagOf(first)}</div>
+      <div class="row2"><button class="q-btn wide" type="button" data-a="next">📣 نادي على ${esc(first.nm)}</button>
+      ${firstHere ? `<button class="q-btn ghost wide" type="button" data-a="seat" data-i="${firstHere.i}">دخّل ${esc(firstHere.nm)} (موجود) ومكان ${esc(first.nm)} محفوظ</button>` : ""}
+      ${first.ph ? `<a class="q-btn ghost small wide" href="tel:${esc(first.ph)}">📞 كلّمه</a>` : ""}</div></div>`;
+  }
+
+  function render() {
+    if (!S) return;
+    if (!V) { app.innerHTML = `<div class="q-skel"></div><div class="q-skel" style="height:220px"></div>`; return; }
+    const b = binfo(V.id);
+    const line = V.line.map((t, i) => `<div class="item ${t.st}${open === t.i ? " open" : ""}" data-i="${t.i}">
+        <button class="ih" type="button" data-toggle="${t.i}"><span class="n">#${t.n}</span><span class="t"><b>${srcIcon(t.o)} ${esc(t.nm)}</b><small>${esc(svcLine(t))} · بعد ~${t.wait} د</small></span>${tagOf(t)}</button>
+        <div class="ia">
+          <button type="button" class="go2" data-a="seat" data-i="${t.i}">▶ دخّله</button>
+          ${t.st !== "here" ? `<button type="button" data-a="arrived" data-i="${t.i}">وصل ✓</button>` : `<button type="button" data-a="call" data-i="${t.i}" disabled style="opacity:.4">في المحل</button>`}
+          ${t.st !== "here" ? `<button type="button" data-a="call" data-i="${t.i}">📣 نادي</button>` : `<span></span>`}
+          <button type="button" data-a="move" data-dir="-1" data-i="${t.i}" ${i === 0 ? "disabled style='opacity:.4'" : ""}>⬆ قدّمه</button>
+          <button type="button" data-a="move" data-dir="1" data-i="${t.i}" ${i === V.line.length - 1 ? "disabled style='opacity:.4'" : ""}>⬇ أخّره</button>
+          ${t.ph ? `<a href="tel:${esc(t.ph)}">📞 كلّمه</a>` : `<span></span>`}
+          ${t.st === "called" ? `<button type="button" class="bad" data-a="noshow" data-i="${t.i}">غياب</button>` : ""}
+          <button type="button" class="bad" data-a="remove" data-i="${t.i}">✕ شيله</button>
+        </div></div>`).join("") || `<div class="empty">مفيش حد مستني دلوقتي</div>`;
+    app.innerHTML = `<div class="top">${avatar(b)}<span class="who"><b>${esc(b.name)}</b><small>${V.open ? "المحل مفتوح" : "المحل مقفول"} · <span id="sync">لايف</span></small></span><button class="link" type="button" id="out">خروج</button></div>
+      ${failed ? `<div class="q-banner off">مش قادر أوصل، بنحاول تاني…</div>` : ""}
+      <label class="acc"><span><b>${V.accepting ? "مستقبل زباين أونلاين" : "مش مستقبل زباين أونلاين"}</b><small>لو قفلته محدش يقدر ياخد دور معاك من الموقع</small></span><span class="sw"><input type="checkbox" id="accept" ${V.accepting ? "checked" : ""}><span></span></span></label>
+      <div class="kpis"><div><b>${V.stats.done}</b><small>خلص النهارده</small></div><div><b>${V.stats.waiting}</b><small>مستني</small></div><div><b>${V.stats.noshow}</b><small>غياب</small></div><div><b>${V.stats.avg || "—"}</b><small>متوسط (د)</small></div></div>
+      ${chairCard()}
+      <div class="sec"><h3>الدور <small>${V.line.length ? `آخر واحد بعد ~${V.stats.next} د` : ""}</small></h3>${line}
+        <button class="q-btn ghost" type="button" data-a="walk" style="margin-top:4px">+ زبون في المحل</button></div>
+      ${V.sched.length ? `<div class="sec"><h3>حجوزات على ساعة</h3>${V.sched.map(t => `<div class="item"><div class="ih"><span class="n">${fmtTime(t.at).split(" ")[0]}</span><span class="t"><b>⏰ ${esc(t.nm)}</b><small>${esc((t.s || []).map(svcName).join(" + "))} · هيدخل الدور لوحده قبل ميعاده</small></span>${t.ph ? `<a class="tag" href="tel:${esc(t.ph)}">📞</a>` : ""}</div></div>`).join("")}</div>` : ""}
+      ${V.recent.length ? `<div class="sec"><h3>آخر حاجات</h3>${V.recent.map(t => `<div class="item"><div class="ih"><span class="n">#${t.n}</span><span class="t"><b>${esc(t.nm)}</b><small>${{done:"خلص ✓", noshow:"غياب", cancel:"لغى", gone:"اتشال", expired:"اليوم خلص"}[t.st] || t.st} · ${fmtTime(t.f)}</small></span></div></div>`).join("")}</div>` : ""}
+      <div class="sec"><h3>مدة خدماتي <small>الموقع بيتعلمها من شغلك</small></h3><table class="learn"><tr><th>الخدمة</th><th>المحدد</th><th>الفعلي</th><th>بيستخدم</th></tr>
+        ${V.learned.map(l => `<tr><td>${esc(l.name)}</td><td>${l.set} د</td><td class="real">${l.real != null ? `${l.real} د <small style="color:var(--muted);font-family:Alexandria">(${l.n})</small>` : "—"}</td><td><b>${l.used} د</b></td></tr>`).join("")}</table>
+        <p class="sub" style="font-size:.76rem;margin-top:8px">بعد 3 مرات لكل خدمة، الموقع بيستخدم وقتك الحقيقي في حساب الانتظار للزباين.</p></div>
+      <p class="wake" id="wake"></p>`;
+    $("out").onclick = () => { if (!confirm("تخرج من صفحة الحلاق؟")) return; localStorage.removeItem("eldob_barber"); S = null; V = null; prevIds = null; signIn(); };
+    $("accept").onchange = e => act({op:"accept", on: e.target.checked});
+    app.querySelectorAll("[data-toggle]").forEach(el => el.onclick = () => { open = open === el.dataset.toggle ? null : el.dataset.toggle; render(); });
+    app.querySelectorAll("[data-a]").forEach(el => el.onclick = e => {
+      e.preventDefault();
+      const a = el.dataset.a, i = el.dataset.i;
+      if (a === "walk") return walkSheet();
+      if (a === "remove" && !confirm("تشيله من الدور؟")) return;
+      if (a === "finish" || a === "unseat" || a === "next") return act({op:a});
+      if (a === "move") return act({op:"move", i, dir: +el.dataset.dir});
+      open = null;
+      act({op:a, i});
+    });
+    if (wakeOn) $("wake").textContent = "الشاشة هتفضل منوّرة طول ما الصفحة مفتوحة";
+  }
+  // walk-in sheet
+  function walkSheet() {
+    const sel = [services[0].id];
+    const paint = () => { $("wsSv").innerHTML = services.map(s => `<button type="button" class="q-chip${sel.includes(s.id) ? " on" : ""}" data-s="${esc(s.id)}"><span>${esc(s.name)}</span><small>${s.min} د</small></button>`).join(""); };
+    paint(); $("wsName").value = ""; $("walkSheet").hidden = false;
+    $("wsSv").onclick = e => { const c = e.target.closest(".q-chip"); if (!c) return; const k = sel.indexOf(c.dataset.s); if (k >= 0) { if (sel.length > 1) sel.splice(k, 1); } else sel.push(c.dataset.s); paint(); };
+    $("wsNo").onclick = () => { $("walkSheet").hidden = true; };
+    $("wsGo").onclick = async () => { $("walkSheet").hidden = true; const r = await act({op:"walkin", nm: $("wsName").value.trim(), s: sel}); if (r && r.ok) toast("اتضاف في الدور ✓"); };
+  }
+  // keep the screen on while working
+  let wakeOn = false;
+  async function wake() { try { if ("wakeLock" in navigator && !document.hidden) { await navigator.wakeLock.request("screen"); wakeOn = true; } } catch (_) {} }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && S) { wake(); call("view"); } });
+  // timers between syncs
+  setInterval(() => {
+    document.querySelectorAll("[data-cd]").forEach(el => { const left = +el.dataset.cd - Date.now(); el.textContent = el.classList.contains("tag") ? `اتنادى ${mmss(left)}` : mmss(left); });
+    document.querySelectorAll("[data-since]").forEach(el => { el.textContent = mmss(Date.now() - +el.dataset.since); });
+    document.querySelectorAll("[data-el]").forEach(el => { el.style.width = Math.min(100, (Date.now() - +el.dataset.el) / 60000 / +el.dataset.e * 100) + "%"; });
+    const sy = $("sync"); if (sy && lastOk) { const s = Math.round((Date.now() - lastOk) / 1000); sy.textContent = s < 10 ? "لايف" : `اتحدّث من ${s} ث`; }
+  }, 1000);
+  function loop() { clearTimeout(timer); timer = setTimeout(async () => { if (S && !document.hidden) await call("view"); loop(); }, failed ? 12000 : 7000); }
+  function start() { V = null; render(); call("view"); loop(); wake(); }
+  if (S && S.token) start(); else signIn();
+})();
+</script>
+</body>
+</html>
