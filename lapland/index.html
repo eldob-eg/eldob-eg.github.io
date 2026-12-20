@@ -4593,11 +4593,14 @@ function sunnahFast() {
         <p class="fh">${esc(F.hadith.text)}</p><p class="fs">${esc(F.hadith.src)}</p>
         <div class="fbtns"><button class="btn" type="button" data-f="yes">${esc(F.yes)}</button><button class="btn ghost" type="button" data-f="no">${esc(F.no)}</button></div>`;
     } else if (DAYS[tom.getDay()] && t.getHours() >= 17 && !forbidden(tom)) {
-      const day = DAYS[tom.getDay()], tt = prayTimes(tom, c[1], c[2]), meant = store.get(key(tom), null) === "yes";
-      html = `<p class="fk">Tomorrow · Sunnah fast</p><div class="fmoon">🌙</div><p class="ft">${esc(F.eve[tom.getDate() % F.eve.length].replace("{day}", day))}</p>
+      const day = DAYS[tom.getDay()], tt = prayTimes(tom, c[1], c[2]), plan = store.get(key(tom), null);
+      if (plan === "no") html = `<p class="fk">Tomorrow · Sunnah fast</p><div class="fmoon">🤍</div><p class="ft">${esc(F.skipTxt)}</p>
+        <div class="fbtns"><button class="btn ghost" type="button" data-f="intend">${esc(F.changeYes || F.intend)}</button></div>`;
+      else html = `<p class="fk">Tomorrow · Sunnah fast</p><div class="fmoon">🌙</div><p class="ft">${esc(F.eve[tom.getDate() % F.eve.length].replace("{day}", day))}</p>
         <p class="fh">${esc(F.hadith.text)}</p><p class="fs">${esc(F.hadith.src)}</p>
         <p class="fsub">${esc(F.suhoor.replace("{fajr}", fmtT(tt.fajr)))}</p>
-        <div class="fbtns">${meant ? waBtn(F.waIntend) : `<button class="btn" type="button" data-f="intend">${esc(F.intend)}</button>`}</div>`;
+        <div class="fbtns">${plan === "yes" ? waBtn(F.waIntend) + `<button class="btn ghost" type="button" data-f="skip">${esc(F.changeNo || F.skip)}</button>`
+          : `<button class="btn" type="button" data-f="intend">${esc(F.intend)}</button><button class="btn ghost" type="button" data-f="skip">${esc(F.skip || "مش هقدر 🤍")}</button>`}</div>`;
     }
     if (!html) {
       // the rest of the week: the card stays, pointing at the next fast
@@ -4620,8 +4623,9 @@ function sunnahFast() {
     const b = e.target.closest("[data-f]"); if (!b) return;
     const t = now(), a = b.dataset.f;
     if (a === "intend") { store.set(key(addD(dOnly(t), 1)), "yes"); toast("ربنا يتقبل 🤍 متنسيش السحور"); }
+    else if (a === "skip") store.set(key(addD(dOnly(t), 1)), "no");
     else store.set(key(t), a);
-    if (a !== "no") { const r = b.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top, "gold", 30, 1.2); }
+    if (a !== "no" && a !== "skip") { const r = b.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top, "gold", 30, 1.2); }
     draw();
   };
   draw(); clearInterval(sunnahFast.iv);
