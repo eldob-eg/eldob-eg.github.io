@@ -1273,43 +1273,44 @@ body.has-bar #lookBtn{top:calc(106px + env(safe-area-inset-top))!important}
 #lookVeil.on{opacity:1}
 html[data-look=knit] #scene{background:radial-gradient(120% 80% at 50% 35%,transparent 40%,rgba(40,3,10,.5)),var(--knit) 0 0/8px 7px}
 html[data-look=cabin] #scene{background:linear-gradient(rgba(18,6,2,.5),rgba(18,6,2,.28)),var(--planks) center top/184px 620px}
-/* ---------- look: the Nordic sweater ---------- */
-html[data-look=knit] body{--text:#fbeedb;--muted:#efcfb8;--frost:#fbeedb;--mint:#f3c66b;--aurora:#f3c66b;--gold:#f3c66b;--warm:#8e1d2a;--hair:rgba(120,30,38,.22);--serif:"El Messiri",serif;--script:"El Messiri",serif;
- font-family:"Almarai",sans-serif;background:#9a2230}
+/* ---------- look: the Nordic sweater. Its wool and pattern follow the season (KNITS in the script); these are the winter colours ---------- */
+html{--k1:#8e1d2a;--k0:#7a1623;--kb:#9a2230;--ka:#a5262f;--kd:#5e0f1b;--g1:#1f4a42;--g0:#12302b;--go:#f3c66b}
+html[data-look=knit] body{--text:#fbeedb;--muted:#efcfb8;--frost:#fbeedb;--mint:var(--go);--aurora:var(--go);--gold:var(--go);--warm:var(--k1);--hair:rgba(90,40,38,.22);--serif:"El Messiri",serif;--script:"El Messiri",serif;
+ font-family:"Almarai",sans-serif;background:var(--kb)}
 html[data-look=knit] .card,html[data-look=knit] .lock-card{--text:#43201c;--muted:#85584a;--frost:#43201c;color:#43201c;background:var(--wool) #f6e8d2!important;border:0!important;border-radius:16px!important;
- outline:2px dashed #b23a40;outline-offset:-9px;box-shadow:0 3px 0 #d9bf9d,0 6px 0 #c7a981,0 22px 34px -12px rgba(50,5,12,.65)!important}
-html[data-look=knit] .flake-ring{background:#1f4a42;border:0;box-shadow:inset 0 0 0 4px #f6e8d2,0 0 0 3px #1f4a42;width:78px;height:78px}html[data-look=knit] .flake-ring::before{display:none}
+ outline:2px dashed var(--ka);outline-offset:-9px;box-shadow:0 3px 0 #d9bf9d,0 6px 0 #c7a981,0 22px 34px -12px rgba(50,5,12,.65)!important}
+html[data-look=knit] .flake-ring{background:var(--g1);border:0;box-shadow:inset 0 0 0 4px #f6e8d2,0 0 0 3px var(--g1);width:78px;height:78px}html[data-look=knit] .flake-ring::before{display:none}
 html[data-look=knit] .lock-card{padding-top:86px;overflow:hidden;position:relative}html[data-look=knit] .lock-card::before{content:"";position:absolute;inset:0 0 auto;height:66px;background:var(--bandG) center/auto 66px repeat-x}
-html[data-look=knit] .lock-card h1{font:700 32px/1.4 "El Messiri";color:#8e1d2a}
-html[data-look=knit] .ice input{background:#fffaf0;border:0;border-radius:10px;color:#43201c;box-shadow:inset 0 0 0 2px #1f4a42}html[data-look=knit] .ice input::placeholder{color:#c7a48a}html[data-look=knit] .date-row .sep{color:#b23a40}
-html[data-look=knit] .btn,html[data-look=knit] .t-row .go{background:#1f4a42;color:#fbeedb;border-radius:12px;box-shadow:0 4px 0 #12302b,inset 0 0 0 1.5px #1f4a42,inset 0 0 0 3px rgba(251,238,219,.55)}
-html[data-look=knit] .t-row .go{border-radius:9px}html[data-look=knit] .btn.ghost{background:transparent!important;color:#8e1d2a;border:2px dashed #b23a40!important}
-html[data-look=knit] .hero .kicker{font:700 26px "El Messiri";color:#f3c66b}html[data-look=knit] .hero{padding-top:150px}
-html[data-look=knit] .hero .coords{border:0;background:none;color:#fbeedb;padding:0;font-size:10.5px}html[data-look=knit] .hero .season-tag{border:0;background:#1f4a42;border-radius:8px;color:#fbeedb;letter-spacing:0;font:700 13px "Almarai";padding:9px 16px;margin-top:12px;box-shadow:inset 0 0 0 1.5px #1f4a42,inset 0 0 0 3px rgba(251,238,219,.4)}
+html[data-look=knit] .lock-card h1{font:700 32px/1.4 "El Messiri";color:var(--k1)}
+html[data-look=knit] .ice input{background:#fffaf0;border:0;border-radius:10px;color:#43201c;box-shadow:inset 0 0 0 2px var(--g1)}html[data-look=knit] .ice input::placeholder{color:#c7a48a}html[data-look=knit] .date-row .sep{color:var(--ka)}
+html[data-look=knit] .btn,html[data-look=knit] .t-row .go{background:var(--g1);color:#fbeedb;border-radius:12px;box-shadow:0 4px 0 var(--g0),inset 0 0 0 1.5px var(--g1),inset 0 0 0 3px rgba(251,238,219,.55)}
+html[data-look=knit] .t-row .go{border-radius:9px}html[data-look=knit] .btn.ghost{background:transparent!important;color:var(--k1);border:2px dashed var(--ka)!important}
+html[data-look=knit] .hero .kicker{font:700 26px "El Messiri";color:var(--go)}html[data-look=knit] .hero{padding-top:150px}
+html[data-look=knit] .hero .coords{border:0;background:none;color:#fbeedb;padding:0;font-size:10.5px}html[data-look=knit] .hero .season-tag{border:0;background:var(--g1);border-radius:8px;color:#fbeedb;letter-spacing:0;font:700 13px "Almarai";padding:9px 16px;margin-top:12px;box-shadow:inset 0 0 0 1.5px var(--g1),inset 0 0 0 3px rgba(251,238,219,.4)}
 html[data-look=knit] .hero .hi{font:600 27px "El Messiri";font-style:normal;color:#fbeedb;margin-top:16px}
-html[data-look=knit] .hero .nick{font:700 27px "El Messiri";color:#f3c66b;margin-top:-4px}html[data-look=knit] .hero .sub{color:#fbeedb;font-size:16px}
-html[data-look=knit] .greet,html[data-look=knit] .cue{background:#7a1623;border:0;border-radius:10px;color:#fbeedb}
+html[data-look=knit] .hero .nick{font:700 27px "El Messiri";color:var(--go);margin-top:-4px}html[data-look=knit] .hero .sub{color:#fbeedb;font-size:16px}
+html[data-look=knit] .greet,html[data-look=knit] .cue{background:var(--k0);border:0;border-radius:10px;color:#fbeedb}
 html[data-look=knit] #app>.sec{padding-top:128px}html[data-look=knit] #app>.sec.today-sec{padding-top:0}
 html[data-look=knit] #app>.sec:not(.hero):not(.today-sec)::before{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;top:14px;height:78px;background:var(--bandC) center/auto 78px repeat-x;box-shadow:0 6px 14px -4px rgba(50,5,12,.5)}
-html[data-look=knit] #app>.sec>.kicker{font:600 19px "El Messiri";color:#f3c66b}html[data-look=knit] #app>.sec>.kicker::after{box-shadow:none;height:0;border-top:2px dashed #f3c66b;background:none}
+html[data-look=knit] #app>.sec>.kicker{font:600 19px "El Messiri";color:var(--go)}html[data-look=knit] #app>.sec>.kicker::after{box-shadow:none;height:0;border-top:2px dashed var(--go);background:none}
 html[data-look=knit] #app>.sec>.h{font:700 38px/1.4 "El Messiri";color:#fbeedb}html[data-look=knit] #app>.sec>.sub{color:#f7dcc8}
-html[data-look=knit] .t-head b{font:700 25px "El Messiri";color:#8e1d2a}html[data-look=knit] .t-row{border-top:2px dashed rgba(178,58,64,.35)}html[data-look=knit] .t-row .ic{background:#8e1d2a;border:0;border-radius:10px;width:42px;height:42px}html[data-look=knit] .today{padding:26px 24px 20px}
+html[data-look=knit] .t-head b{font:700 25px "El Messiri";color:var(--k1)}html[data-look=knit] .t-row{border-top:2px dashed var(--ka)}html[data-look=knit] .t-row .ic{background:var(--k1);border:0;border-radius:10px;width:42px;height:42px}html[data-look=knit] .today{padding:26px 24px 20px}
 html[data-look=knit] #tabs{background:var(--wool) #f6e8d2;border:0;border-radius:18px;box-shadow:0 4px 0 #c7a981,0 16px 30px -8px rgba(50,5,12,.8)}html[data-look=knit] #tabs button{color:#85584a}html[data-look=knit] #tabs button span{font:700 11px "Almarai";letter-spacing:0;text-transform:none}
-html[data-look=knit] #tabs .ind{top:6px;bottom:6px;height:auto;border-radius:12px;background:#8e1d2a;box-shadow:inset 0 0 0 2px #8e1d2a,inset 0 0 0 3.5px rgba(251,238,219,.5)}html[data-look=knit] #tabs button.on span{color:#fbeedb}
+html[data-look=knit] #tabs .ind{top:6px;bottom:6px;height:auto;border-radius:12px;background:var(--k1);box-shadow:inset 0 0 0 2px var(--k1),inset 0 0 0 3.5px rgba(251,238,219,.5)}html[data-look=knit] #tabs button.on span{color:#fbeedb}
 html[data-look=knit] #music,html[data-look=knit] #songBtn,html[data-look=knit] #inbox{background:#f6e8d2!important;border:0!important;border-radius:12px!important;box-shadow:0 3px 0 #c7a981,0 10px 18px -6px rgba(50,5,12,.7)}
-html[data-look=knit] #topbar{background:var(--wool) #f6e8d2;border:0;border-radius:14px;box-shadow:0 3px 0 #c7a981,0 12px 22px -8px rgba(50,5,12,.7)}html[data-look=knit] #topbar .tt{font:700 22px "El Messiri";color:#8e1d2a}html[data-look=knit] #topbar .dd,html[data-look=knit] #topbar .up{background:#1f4a42;border:0;color:#fbeedb;border-radius:8px;letter-spacing:0}
+html[data-look=knit] #topbar{background:var(--wool) #f6e8d2;border:0;border-radius:14px;box-shadow:0 3px 0 #c7a981,0 12px 22px -8px rgba(50,5,12,.7)}html[data-look=knit] #topbar .tt{font:700 22px "El Messiri";color:var(--k1)}html[data-look=knit] #topbar .dd,html[data-look=knit] #topbar .up{background:var(--g1);border:0;color:#fbeedb;border-radius:8px;letter-spacing:0}
 html[data-look=knit] .polaroid{background:#fffaf0;border-radius:4px;box-shadow:0 16px 26px -10px rgba(50,5,12,.8)}html[data-look=knit] .polaroid::before{width:20px;height:46px;margin-left:-10px;top:-24px;border-radius:4px;background:linear-gradient(90deg,#b98147,#dca869 45%,#a87038);box-shadow:0 3px 5px rgba(0,0,0,.35);transform:none}
 html[data-look=knit] .polaroid figcaption{font:600 15.5px/1.6 "El Messiri";color:#43201c}
 html[data-look=knit] .hero{padding:calc(150px + env(safe-area-inset-top)) 18px 176px}
-html[data-look=knit] .hero .name{font:700 clamp(112px,35.5vw,190px)/1.15 "El Messiri";color:#fbeedb;text-shadow:0 4px 0 #5e0f1b,0 14px 26px rgba(50,5,12,.55)}
+html[data-look=knit] .hero .name{font:700 clamp(112px,35.5vw,190px)/1.15 "El Messiri";color:#fbeedb;text-shadow:0 4px 0 var(--kd),0 14px 26px rgba(50,5,12,.55)}
 html[data-look=knit] .tilt-chip{display:none}
 .lk-band{left:0;right:0;background-color:#f6e8d2;background-repeat:repeat-x;background-position:center bottom;box-shadow:0 0 18px rgba(50,5,12,.55)}
 .lk-band.top{top:0;height:calc(126px + env(safe-area-inset-top));background-image:var(--bandC);background-size:auto 126px}
-.lk-band.mid{bottom:24px;height:118px;background-image:var(--bandG);background-size:auto 118px;background-color:#1f4a42}
+.lk-band.mid{bottom:24px;height:118px;background-image:var(--bandG);background-size:auto 118px;background-color:var(--g1)}
 #lock .lk-band.mid{bottom:46px}
 html[data-look=knit] #app>.sec.pg-head{padding-top:calc(156px + env(safe-area-inset-top))}
 html[data-look=knit] #app>.sec.pg-head::before{top:0!important;height:calc(126px + env(safe-area-inset-top))!important;background:var(--bandC) center bottom/auto 126px repeat-x #f6e8d2!important}
-html[data-look=knit] .gate-card h1{font:700 34px/1.4 "El Messiri";color:#8e1d2a}html[data-look=knit] .gate-card input{background:#fffaf0;border:2px solid #1f4a42;color:#43201c}
+html[data-look=knit] .gate-card h1{font:700 34px/1.4 "El Messiri";color:var(--k1)}html[data-look=knit] .gate-card input{background:#fffaf0;border:2px solid var(--g1);color:#43201c}
 /* ---------- look: inside the cabin ---------- */
 html[data-look=cabin] body{--text:#ffe9c9;--muted:#d3ab7f;--frost:#ffe9c9;--mint:#ffb649;--aurora:#ffb649;--gold:#ffb649;--warm:#ffb649;--hair:rgba(255,182,73,.22);--serif:"Rakkas",serif;--script:"Rakkas",serif;font-family:"Almarai",sans-serif;background:#3a2013}
 html[data-look=cabin] .card,html[data-look=cabin] .lock-card{background:radial-gradient(130% 70% at 50% 0,rgba(255,170,70,.20),transparent 70%),#26130b!important;border:0!important;border-radius:14px!important;box-shadow:inset 0 0 0 1.5px #c98a3c,inset 0 0 0 6px #26130b,inset 0 0 0 7px rgba(201,138,60,.45),0 20px 36px -12px #000!important}
@@ -1363,30 +1364,30 @@ html[data-look=cabin] #snow{display:none}
 /* both looks: small parts that carry their own night colours */
 html[data-look] .hero .lk{animation-play-state:inherit}
 html[data-look] .chips button{border:0!important;background:rgba(255,255,255,.12)!important;color:inherit;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
-html[data-look] footer button{color:inherit;opacity:.85}
+html[data-look] footer button{color:inherit;opacity:1}
 html[data-look] .since-from{font-family:var(--serif)}
 html[data-look] .dqNum,html[data-look] .fk,html[data-look] .ex-sub{font-family:"Almarai",sans-serif!important;letter-spacing:.12em!important}
 /* sweater: everything on cream wool is written in dark thread */
-html[data-look=knit] .card{--line:#dcc4a2;--mint:#a5262f;--aurora:#1f6b52;--gold:#a5262f;--hair:#dcc4a2;--warm:#a5262f;--teal:#1f4a42}
+html[data-look=knit] .card{--line:#dcc4a2;--mint:var(--ka);--aurora:var(--g1);--gold:var(--ka);--hair:#dcc4a2;--warm:var(--ka);--teal:var(--g1)}
 html[data-look=knit] .card :is(.ft,.fsub,.ex-when,.ex-cd b,.ex-msg,.ex-name,.tm,.pn,h3,h4,.dqQ,.big,.line,.qq),html[data-look=knit] .tl p,html[data-look=knit] .card .sub,html[data-look=knit] .card .fh{color:#43201c}
-html[data-look=knit] .card :is(.fk,.ex-sub,.dqNum,.fcd,.when),html[data-look=knit] .tl .d,html[data-look=knit] .tl a{color:#a5262f;text-shadow:none}
-html[data-look=knit] .tile b,html[data-look=knit] .ny .tile b,html[data-look=knit] .iftar b{color:#8e1d2a;-webkit-text-fill-color:#8e1d2a;background:none}
+html[data-look=knit] .card :is(.fk,.ex-sub,.dqNum,.fcd,.when),html[data-look=knit] .tl .d,html[data-look=knit] .tl a{color:var(--ka);text-shadow:none}
+html[data-look=knit] .tile b,html[data-look=knit] .ny .tile b,html[data-look=knit] .iftar b{color:var(--k1);-webkit-text-fill-color:var(--k1);background:none}
 html[data-look=knit] .tiles .tile{outline-width:1.5px;outline-offset:-5px;border-radius:12px!important}
 html[data-look=knit] .ny .tile,html[data-look=cabin] .ny .tile{padding-inline:2px}
-html[data-look=knit] .ex-left,html[data-look=knit] .next-m{color:#ffdf9a}
-html[data-look=knit] .road .st i{background:#1f4a42;border-color:#f6e8d2;color:#fbeedb}html[data-look=knit] .road .st small{color:#f7dcc8}html[data-look=knit] .road .st.done i{background:#f3c66b;color:#43201c;box-shadow:none}html[data-look=knit] .road .st.end i{background:#7a1623}
-html[data-look=knit] .pomo .bg{stroke:#e6d0ae}html[data-look=knit] .pomo .fg{stroke:#a5262f;filter:none}
-html[data-look=knit] .timeline::before{width:0;background:none;border-right:3px dashed #f3c66b}html[data-look=knit] .tl::before{background:#1f4a42;border:2px solid #f6e8d2;border-radius:6px;color:#fbeedb}
+html[data-look=knit] .ex-left,html[data-look=knit] .next-m{color:var(--go)}
+html[data-look=knit] .road .st i{background:var(--g1);border-color:#f6e8d2;color:#fbeedb}html[data-look=knit] .road .st small{color:#f7dcc8}html[data-look=knit] .road .st.done i{background:var(--go);color:#43201c;box-shadow:none}html[data-look=knit] .road .st.end i{background:var(--k0)}
+html[data-look=knit] .pomo .bg{stroke:#e6d0ae}html[data-look=knit] .pomo .fg{stroke:var(--ka);filter:none}
+html[data-look=knit] .timeline::before{width:0;background:none;border-right:3px dashed var(--go)}html[data-look=knit] .tl::before{background:var(--g1);border:2px solid #f6e8d2;border-radius:6px;color:#fbeedb}
 html[data-look=knit] .card textarea,html[data-look=knit] .card input:not([type=checkbox]):not([type=range]),html[data-look=knit] .card select{background:#fffaf0!important;color:#43201c!important;border:1.5px solid #cdb189!important}
-html[data-look=knit] .quiz .opt,html[data-look=knit] .juz button,html[data-look=knit] .card .opts button{background:#fffaf0;border:1.5px solid #cdb189;color:#43201c}html[data-look=knit] .quiz .opt.ok,html[data-look=knit] .juz button.on{background:#cfe6d8;border-color:#1f6b52;color:#143b30}html[data-look=knit] .quiz .opt.no{background:#f6cfcf;border-color:#a5262f}
+html[data-look=knit] .quiz .opt,html[data-look=knit] .juz button,html[data-look=knit] .card .opts button{background:#fffaf0;border:1.5px solid #cdb189;color:#43201c}html[data-look=knit] .quiz .opt.ok,html[data-look=knit] .juz button.on{background:#cfe6d8;border-color:var(--g1);color:#143b30}html[data-look=knit] .quiz .opt.no{background:#f6cfcf;border-color:var(--ka)}
 html[data-look=knit] .mc .bk{background:var(--bandG) center/auto 60px;border:2px solid #f6e8d2;color:#fbeedb;box-shadow:0 2px 0 #c7a981}html[data-look=knit] .mc .bk{font-size:0}
 html[data-look=cabin] .mc .bk{background-color:#5b341d}
-html[data-look=knit] .btn.ghost{background:transparent!important;color:#fbeedb;border:2px dashed #f3c66b!important;box-shadow:none}
-html[data-look=knit] :is(.card,.mcard,.paper,.diary,.lock-card,.mcard2) .btn.ghost{color:#8e1d2a;border-color:#b23a40!important}
-html[data-look=knit] .chips button.on{background:#f3c66b!important;color:#43201c;box-shadow:none}
-html[data-look=knit] .ram-bar{background:#e6d0ae}html[data-look=knit] .prow.nx{background:rgba(31,107,82,.1)}html[data-look=knit] .prow input[type=checkbox]{border-color:#1f6b52}html[data-look=knit] .iftar{background:var(--wool) #f6e8d2!important}
-html[data-look=knit] .dua-card p.d,html[data-look=knit] .eid h3{background:none;color:#8e1d2a;-webkit-text-fill-color:#8e1d2a}
-html[data-look=knit] .hunt-hint{color:#ffdf9a}html[data-look=knit] .eid.card{max-width:min(560px,calc(100% - 32px))!important}
+html[data-look=knit] .btn.ghost{background:transparent!important;color:#fbeedb;border:2px dashed var(--go)!important;box-shadow:none}
+html[data-look=knit] :is(.card,.mcard,.paper,.diary,.lock-card,.mcard2) .btn.ghost{color:var(--k1);border-color:var(--ka)!important}
+html[data-look=knit] .chips button.on{background:var(--go)!important;color:#43201c;box-shadow:none}
+html[data-look=knit] .ram-bar{background:#e6d0ae}html[data-look=knit] .prow.nx{background:rgba(31,107,82,.1)}html[data-look=knit] .prow input[type=checkbox]{border-color:var(--g1)}html[data-look=knit] .iftar{background:var(--wool) #f6e8d2!important}
+html[data-look=knit] .dua-card p.d,html[data-look=knit] .eid h3{background:none;color:var(--k1);-webkit-text-fill-color:var(--k1)}
+html[data-look=knit] .hunt-hint{color:var(--go)}html[data-look=knit] .eid.card{max-width:min(560px,calc(100% - 32px))!important}
 html[data-look=knit] #app>.sec.eid::before,html[data-look=knit] #app>.sec.nopage::before{display:none}
 /* cabin */
 html[data-look=cabin] body{--serif:"El Messiri",serif;--script:"El Messiri",serif}
@@ -1410,11 +1411,12 @@ html[data-look=cabin] .lk-hearth .fire{width:142px;height:188px}
 html[data-look] .tiles .tile{padding-inline:4px;min-width:62px}
 html[data-look] .tiles .tile b{font-size:clamp(28px,8.4vw,40px)}
 html[data-look=knit] .card .pass{background:#fff6f8;color:#9c1840}
-html[data-look=knit] .eid.card .kicker{color:#a5262f}
+html[data-look=knit] .eid.card .kicker{color:var(--ka)}
 /* the letters button sits inside the bar once she scrolls, so it never covers a heading */
 html[data-look] #topbar.show ~ #inbox{right:auto!important;left:calc(58px + env(safe-area-inset-left))!important;top:calc(12px + env(safe-area-inset-top))!important;width:38px!important;height:38px!important;font-size:17px;box-shadow:none!important}
 html[data-look] body.has-bar #topbar.show ~ #inbox{top:calc(46px + env(safe-area-inset-top))!important}
-html[data-look=knit] .d100Read .n{color:#a5262f}html[data-look=knit] .d100Read .t{color:#43201c}
+html[data-look=knit] .d100Read .n{color:var(--ka)}html[data-look=knit] .d100Read .t{color:#43201c}
+html[data-look=knit] #app>.eid.card>.kicker{color:var(--ka)}html[data-look] .eid h3{font-family:"El Messiri",serif}
 </style>
 <script>try{var lk=JSON.parse(localStorage.getItem("lap.look"));if(lk==="knit"||lk==="cabin")document.documentElement.dataset.look=lk}catch(e){}</script>
 </head>
@@ -5048,7 +5050,7 @@ const LOOKS = {
   list: [
     { id: "", n: "الشفق ❄️", d: "الشكل الأصلي: سما لابلاند والشفق", bar: "#060a17",
       th: '<rect width="62" height="84" fill="#0b1a48"/><path d="M0 26Q16 8 32 20T62 10V24Q40 34 24 32T0 42Z" fill="#5effc4" opacity=".75"/><path d="M0 16Q20 2 40 12T62 4V10Q40 22 24 20T0 26Z" fill="#c59bff" opacity=".7"/><path d="M0 66L16 46L28 60L42 42L62 64V84H0Z" fill="#2b4688"/><path d="M0 72Q30 62 62 70V84H0Z" fill="#dfe9ff"/>' },
-    { id: "knit", n: "البلوفر النوردي 🧶", d: "صوف أحمر متريكو، ورنة، ورقم 11 جواه", bar: "#7a1623", fonts: "El+Messiri:wght@600;700&family=Almarai:wght@400;700;800",
+    { id: "knit", n: "البلوفر النوردي 🧶", d: "صوف متريكو لونه بيتغير مع كل موسم، ورقم 11 جواه", bar: "#7a1623", fonts: "El+Messiri:wght@600;700&family=Almarai:wght@400;700;800",
       th: '<rect width="62" height="84" fill="#9a2230"/><rect y="8" width="62" height="20" fill="#f6e8d2"/><path d="M4 18l4-6 4 6-4 6zM50 18l4-6 4 6-4 6z" fill="#1f4a42"/><path d="M31 25c-9-6-7-12-3-11q2 .6 3 3 1-2.400 3-3c4-1 6 5-3 11z" fill="#9a2230"/><rect x="8" y="38" width="46" height="36" rx="5" fill="#f6e8d2"/><rect x="11" y="41" width="40" height="30" rx="3" fill="none" stroke="#b23a40" stroke-width="1.4" stroke-dasharray="3 2"/><rect x="18" y="60" width="26" height="7" rx="2" fill="#1f4a42"/>' },
     { id: "cabin", n: "جوه الكوخ 🔥", d: "الشفق من الشباك، والدفاية، وتيمو نايم جنبها", bar: "#3a2013", fonts: "Rakkas&family=Amiri:wght@400;700&family=El+Messiri:wght@600;700&family=Almarai:wght@400;700;800",
       th: '<rect width="62" height="84" fill="#5e351b"/><path d="M15 0V84M31 0V84M47 0V84" stroke="#3a2013"/><path d="M12 48V26Q12 9 31 9T50 26V48Z" fill="#a4632f"/><path d="M15 45V27Q15 12 31 12T47 27V45Z" fill="#14306a"/><path d="M15 28Q30 16 47 24V30Q30 26 15 36Z" fill="#46e0a4" opacity=".8"/><path d="M15 41Q30 35 47 41V45H15Z" fill="#fff"/><rect x="38" y="56" width="20" height="28" fill="#6b6668"/><path d="M42 84V68Q42 61 48 61T54 68V84Z" fill="#160703"/><path d="M48 66Q53 74 50 80H46Q43 74 48 66Z" fill="#ff9a2f"/><ellipse cx="20" cy="78" rx="12" ry="6" fill="#fbf7f0"/>' }
@@ -5056,12 +5058,33 @@ const LOOKS = {
   cur: document.documentElement.dataset.look || "", px: [], fitOff: null
 };
 /* knitted bands, drawn stitch by stitch: snowflake, reindeer, heart, and our 11 */
+/* one sweater per season and occasion: two motifs, then the heart and the 11 that never change */
+const KNITS = {
+  winter: { m: ["flake", "deer"], k: ["#8e1d2a", "#7a1623", "#9a2230", "#a5262f", "#5e0f1b"], s: ["#a52636", "#982030"], g: ["#1f4a42", "#12302b"], go: "#f3c66b" },
+  spring: { m: ["flower", "deer"], k: ["#96305a", "#7d2549", "#a33a66", "#a0305c", "#641b3a"], s: ["#ad4470", "#a03a65"], g: ["#3c6440", "#26442a"], go: "#ffe08f" },
+  summer: { m: ["sun", "deer"], k: ["#1d5a7d", "#174866", "#246789", "#1d5f86", "#0f3850"], s: ["#2b7197", "#24668a"], g: ["#a04a18", "#74330d"], go: "#ffd766" },
+  autumn: { m: ["leaf", "deer"], k: ["#823a14", "#692d0e", "#8d441b", "#94420f", "#4f2008"], s: ["#9a4d21", "#8d431a"], g: ["#554817", "#3a310d"], go: "#ffd27a" },
+  ramadan: { m: ["lantern", "moon"], k: ["#1f2d66", "#172252", "#243374", "#2f4193", "#0f173a"], s: ["#2b3b82", "#253476"], g: ["#4b2a70", "#321a4e"], go: "#ffd36e" },
+  eidFitr: { m: ["star", "moon"], k: ["#5c2a78", "#4a2062", "#673285", "#74359a", "#34134a"], s: ["#713b90", "#663384"], g: ["#0f5f5c", "#083f3d"], go: "#ffd36e" },
+  eidAdha: { m: ["star", "sheep"], k: ["#17594f", "#10463e", "#1d655a", "#1a6b5e", "#0a302a"], s: ["#257064", "#1f655a"], g: ["#6b3d16", "#4a280b"], go: "#ffd98a" }
+};
+const KNIT = KNITS[THEME] || KNITS[SEASON] || KNITS.winter;
+const MOTIFS = {
+  sun: "......#......|..#...#...#..|...#.....#...|.....###.....|....#####....|...#######...|##.#######.##|...#######...|....#####....|.....###.....|...#.....#...|..#...#...#..|......#......",
+  moon: ".....####....|...####......|..####.......|..###........|.####......#.|.####.....###|.####......#.|.####........|..###........|..####.......|..####.......|...####......|.....####....",
+  lantern: "......#......|.....#.#.....|......#......|....#####....|...#######...|...#.#.#.#...|...#.#.#.#...|...#.#.#.#...|...#.#.#.#...|...#######...|....#####....|.....###.....|......#......",
+  star: "......#......|.....###.....|..#..###..#..|..#########..|...#######...|.#####.#####.|#####...#####|.#####.#####.|...#######...|..#########..|..#..###..#..|.....###.....|......#......",
+  flower: "....##.##....|...#######...|...###.###...|.##..#.#..##.|####..#..####|####.###.####|.#..##.##..#.|####.###.####|####..#..####|.##..#.#..##.|...###.###...|...#######...|....##.##....",
+  leaf: "......#......|.....###.....|.#...###...#.|.##.#####.##.|.###########.|..#########..|#############|.###########.|...#######...|..####.####..|......#......|......#......|......#......",
+  sheep: ".............|....######...|..##########.|.###########.|###.########.|###.########.|.###########.|..##########.|...########..|...#.#..#.#..|...#.#..#.#..|.............|............."
+};
 function knitArt() {
   if (knitArt.done) return; knitArt.done = true;
   const M = ["#..#..#..#..#|.#.#.#.#.#.#.|..##..#..##..|#..#.###.#..#|.#..#.#.#..#.|..#..###..#..|######.######|..#..###..#..|.#..#.#.#..#.|#..#.###.#..#|..##..#..##..|.#.#.#.#.#.#.|#..#..#..#..#",
     "..#.#...#.#..|..#.#...#.#..|...##...##...|....#...#....|....###......|...#####.....|...##.###....|......######.|......#######|......#######|......#.#.#.#|......#.#.#.#|.............",
     ".............|.............|...##...##...|..####.####..|..#########..|..#########..|...#######...|....#####....|.....###.....|......#......|.............|.............|.............",
     ".............|...##....##..|..###...###..|...##....##..|...##....##..|...##....##..|...##....##..|...##....##..|...##....##..|..####..####.|.............|.............|............."].map(s => s.split("|"));
+  const K = KNIT, [k1, k0, kb, ka, kd] = K.k, [g1, g0] = K.g; K.m.forEach((n, i) => { if (MOTIFS[n]) M[i] = MOTIFS[n].split("|"); });
   const Z = 2, sw = 8 * Z, sh = 7 * Z;
   const stitch = (x, px, py, a, b) => { [[a, 1], [b, -1]].forEach(([c, k]) => { const o = k > 0 ? px : px + sw; x.fillStyle = c; x.beginPath(); x.moveTo(o, py); x.lineTo(o + k * sw / 2, py + sh * .75); x.lineTo(o + k * sw / 2, py + sh * 1.36); x.lineTo(o, py + sh * .62); x.fill(); }); };
   const band = (bg, shd, fg, fg2) => {
@@ -5076,8 +5099,9 @@ function knitArt() {
   };
   const tile = (w, h, f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; f(c.getContext("2d")); return `url(${c.toDataURL("image/png")})`; };
   const R = document.documentElement.style;
-  R.setProperty("--bandC", band("#f6e8d2", "#d3b88f", "#8e1d2a", "#1f4a42")); R.setProperty("--bandG", band("#1f4a42", "#12302b", "#fbeedb", "#f3c66b"));
-  R.setProperty("--knit", tile(sw, sh, x => { x.fillStyle = "#7a1623"; x.fillRect(0, 0, sw, sh); stitch(x, 0, -sh, "#a52636", "#982030"); stitch(x, 0, 0, "#a52636", "#982030"); }));
+  Object.entries({ k1, k0, kb, ka, kd, g1, g0, go: K.go }).forEach(([n, c]) => R.setProperty("--" + n, c));
+  R.setProperty("--bandC", band("#f6e8d2", "#d3b88f", k1, g1)); R.setProperty("--bandG", band(g1, g0, "#fbeedb", K.go));
+  R.setProperty("--knit", tile(sw, sh, x => { x.fillStyle = k0; x.fillRect(0, 0, sw, sh); stitch(x, 0, -sh, ...K.s); stitch(x, 0, 0, ...K.s); }));
   R.setProperty("--wool", tile(sw, sh, x => { x.strokeStyle = "rgba(201,168,124,.28)"; x.lineWidth = Z; x.beginPath(); x.moveTo(0, 0); x.lineTo(sw / 2, sh * .72); x.moveTo(sw, 0); x.lineTo(sw / 2, sh * .72); x.stroke(); }));
 }
 /* the cabin: plank walls, a window on Lapland that follows the season, the fireplace, and Timo asleep next to it */
@@ -5120,7 +5144,7 @@ function applyLook(id) {
   const H = document.documentElement, L = LOOKS.list.find(l => l.id === id) || LOOKS.list[0], hero = document.querySelector("#app > .hero");
   LOOKS.cur = L.id; if (L.id) H.dataset.look = L.id; else delete H.dataset.look;
   document.querySelectorAll(".lk,#scene").forEach(e => e.remove()); LOOKS.px = [];
-  document.querySelector('meta[name="theme-color"]').content = L.bar;
+  document.querySelector('meta[name="theme-color"]').content = L.id === "knit" ? KNIT.k[0] : L.bar;
   if (L.fonts && !document.getElementById("lf-" + L.id)) { const k = document.createElement("link"); k.id = "lf-" + L.id; k.rel = "stylesheet"; k.href = `https://fonts.googleapis.com/css2?family=${L.fonts}&display=swap`; document.head.append(k); }
   if (L.id) { const s = document.createElement("div"); s.id = "scene"; s.setAttribute("aria-hidden", "true"); document.body.prepend(s); }
   const band = c => `<div class="lk lk-band ${c}" aria-hidden="true"></div>`;
