@@ -1,7 +1,7 @@
 // El-Dob: lets the site open as an app and load fast. Always tries the network first,
 // so edits from the admin panel show right away; the saved copy is only used offline.
-const CACHE = "eldob-v5";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const CACHE = "eldob-v6";
+const SHELL = ["./", "index.html", "theme.css", "queue/site.css", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
