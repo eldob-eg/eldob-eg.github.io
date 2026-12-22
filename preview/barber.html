@@ -5,26 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Preview · صفحة الحلاق — El-Dob</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#121110">
+<meta name="theme-color" content="#1b1424">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Cinzel:wght@500;700&family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../queue/site.css">
 <style>
-  :root{--bg:#121110;--panel:#1b1a18;--panel-2:#23211e;--line:#2f2c28;--ink:#f3ede4;--muted:#a39b8f;--brass:#c9a46a;--brass-deep:#9c7a45}
+  :root{--bg:#1b1424;--panel:#281e34;--panel-2:#342843;--line:#43355a;--ink:#fff6e3;--muted:#b9a9c4;--brass:#ffd27a;--brass-deep:#d79b3c}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Alexandria",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.6;
-    background-image:radial-gradient(90% 50% at 50% -10%,rgba(201,164,106,.12),transparent 60%)}
+  body{font-family:"Readex Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.6;
+    background-image:radial-gradient(90% 50% at 50% -10%,rgba(255,205,115,.12),transparent 60%)}
   .app{max-width:560px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
-  .wm{font-family:"Yellowtail",cursive;font-size:2.4rem;color:#f6e7c8;text-shadow:0 0 14px rgba(255,200,110,.35);line-height:1}
+  .wm{font-family:"Yellowtail",cursive;font-size:2.4rem;color:#fff6e3;text-shadow:0 0 14px rgba(255,200,110,.35);line-height:1}
   .top{display:flex;align-items:center;gap:12px;padding:6px 0 14px;border-bottom:1px solid var(--line)}
   .top .who{flex:1;min-width:0}
   .top .who b{display:block;font-size:1.05rem}
   .top .who small{color:var(--muted);font-size:.78rem}
   .link{background:none;border:0;color:var(--muted);font:inherit;font-size:.82rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-  h1{font-family:"Reem Kufi","Alexandria",sans-serif;font-size:1.5rem;margin:18px 0 4px}
+  h1{font-family:"Readex Pro",sans-serif;font-size:1.5rem;margin:18px 0 4px}
   .sub{color:var(--muted);font-size:.88rem}
   /* sign in */
   .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:18px}
@@ -33,55 +33,55 @@
   .pick button.nopin{opacity:.45}
   .pin{margin-top:20px;text-align:center}
   .dots{display:flex;justify-content:center;gap:12px;margin:14px 0 8px;direction:ltr}
-  .dots i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(241,211,155,.5)}
-  .dots i.on{background:#f1d39b;border-color:#f1d39b;box-shadow:0 0 12px rgba(241,211,155,.6)}
+  .dots i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,214,130,.5)}
+  .dots i.on{background:#ffd27a;border-color:#ffd27a;box-shadow:0 0 12px rgba(255,214,130,.6)}
   .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:10px auto 0;direction:ltr}
-  .pad button{height:62px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 1.4rem "Cinzel",serif;cursor:pointer}
+  .pad button{height:62px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 1.4rem "Readex Pro",sans-serif;cursor:pointer}
   .pad button:active{background:var(--panel-2)}
-  .pad .k-ok{background:linear-gradient(135deg,#f0d49c,#c9a46a);color:#1a140b;font-family:"Alexandria";font-size:1rem}
+  .pad .k-ok{background:linear-gradient(135deg,#ffe0a0,#ffd27a);color:#2a1c08;font-family:"Readex Pro";font-size:1rem}
   .msg{min-height:1.4em;color:#ff9a8a;font-size:.88rem;margin-top:10px}
   /* panel */
   .acc{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
   .acc b{font-size:.92rem}.acc small{display:block;color:var(--muted);font-size:.75rem}
   .sw{position:relative;width:52px;height:30px;flex-shrink:0}
   .sw input{opacity:0;width:0;height:0}
-  .sw span{position:absolute;inset:0;border-radius:999px;background:#3a3631;transition:.2s;cursor:pointer}
+  .sw span{position:absolute;inset:0;border-radius:999px;background:#54446b;transition:.2s;cursor:pointer}
   .sw span::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
   .sw input:checked + span{background:#2fa85a}
   .sw input:checked + span::after{right:25px}
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
   .kpis div{text-align:center;padding:10px 4px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
-  .kpis b{display:block;font-family:"Cinzel",serif;font-size:1.25rem;color:#f6e7c8;line-height:1.2}
+  .kpis b{display:block;font-family:"Readex Pro",sans-serif;font-size:1.25rem;color:#fff6e3;line-height:1.2}
   .kpis small{font-size:.66rem;color:var(--muted)}
   .chair{margin-top:14px;padding:18px;border-radius:24px;position:relative;overflow:hidden;
-    background:radial-gradient(120% 90% at 50% -20%,rgba(241,211,155,.18),transparent 60%),linear-gradient(180deg,#211e1a,#161513);border:1px solid rgba(241,211,155,.4);box-shadow:0 0 34px rgba(201,164,106,.14)}
+    background:radial-gradient(120% 90% at 50% -20%,rgba(255,214,130,.18),transparent 60%),linear-gradient(180deg,#3b2d4c,#241a30);border:1px solid rgba(255,214,130,.4);box-shadow:0 0 34px rgba(255,205,115,.14)}
   .chair.busy{border-color:rgba(62,207,110,.55);box-shadow:0 0 34px rgba(62,207,110,.15)}
   .chair.hot{border-color:rgba(255,107,87,.75);box-shadow:0 0 40px rgba(255,107,87,.25)}
   .chair .lab{font-size:.74rem;color:var(--muted);letter-spacing:.5px}
-  .chair h2{font-family:"Reem Kufi","Alexandria",sans-serif;font-size:1.55rem;line-height:1.3;margin:2px 0 4px}
+  .chair h2{font-family:"Readex Pro",sans-serif;font-size:1.55rem;line-height:1.3;margin:2px 0 4px}
   .chair .who2{display:flex;align-items:center;gap:12px;margin:10px 0}
-  .chair .who2 .n{font-family:"Cinzel",serif;font-size:2.2rem;font-weight:700;color:#f1d39b;line-height:1;direction:ltr}
+  .chair .who2 .n{font-family:"Readex Pro",sans-serif;font-size:2.2rem;font-weight:700;color:#ffd27a;line-height:1;direction:ltr}
   .chair .who2 b{display:block;font-size:1.1rem}
   .chair .who2 small{display:block;color:var(--muted);font-size:.8rem}
   .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 4px}
   .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3ecf6e,#9ff5bd);transition:width 1s linear}
   .bar.over i{background:linear-gradient(90deg,#f2b34b,#ff6b57)}
   .timer{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
-  .timer b{font-family:"Cinzel",serif;color:var(--ink);font-size:1rem;direction:ltr}
+  .timer b{font-family:"Readex Pro",sans-serif;color:var(--ink);font-size:1rem;direction:ltr}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
   .row2 .wide{grid-column:1/-1}
   .q-btn.ok{background:linear-gradient(135deg,#7ff0a8,#2fa85a);color:#08210f}
   .q-btn.danger{background:none;border:1px solid rgba(255,107,87,.5);color:#ffb3a6;box-shadow:none}
-  .cd{font-family:"Cinzel",serif;font-size:2rem;color:#ffb3a6;direction:ltr;text-shadow:0 0 16px rgba(255,107,87,.4)}
+  .cd{font-family:"Readex Pro",sans-serif;font-size:2rem;color:#ffb3a6;direction:ltr;text-shadow:0 0 16px rgba(255,107,87,.4)}
   /* line */
   .sec{margin-top:22px}
-  .sec h3{display:flex;justify-content:space-between;align-items:center;font-family:"Reem Kufi","Alexandria",sans-serif;font-size:1.05rem;margin-bottom:10px;color:#ecdcbd}
-  .sec h3 small{font-family:"Alexandria";font-size:.76rem;color:var(--muted);font-weight:400}
+  .sec h3{display:flex;justify-content:space-between;align-items:center;font-family:"Readex Pro",sans-serif;font-size:1.05rem;margin-bottom:10px;color:#fff6e3}
+  .sec h3 small{font-family:"Readex Pro";font-size:.76rem;color:var(--muted);font-weight:400}
   .item{border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:8px;overflow:hidden}
   .item.here{border-color:rgba(62,207,110,.45)}
   .item.called{border-color:rgba(255,107,87,.55)}
   .ih{display:flex;align-items:center;gap:10px;padding:12px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:start;cursor:pointer}
-  .ih .n{min-width:38px;font-family:"Cinzel",serif;font-weight:700;font-size:1.2rem;color:#f1d39b;direction:ltr;text-align:center}
+  .ih .n{min-width:38px;font-family:"Readex Pro",sans-serif;font-weight:700;font-size:1.2rem;color:#ffd27a;direction:ltr;text-align:center}
   .ih .t{flex:1;min-width:0}
   .ih .t b{display:block;font-size:.95rem}
   .ih .t small{display:block;font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -92,26 +92,27 @@
   .ia{display:none;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px 12px}
   .item.open .ia{display:grid}
   .ia button,.ia a{padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.8rem;cursor:pointer;text-align:center;text-decoration:none}
-  .ia .go2{border-color:rgba(241,211,155,.5);color:#f1d39b}
+  .ia .go2{border-color:rgba(255,214,130,.5);color:#ffd27a}
   .ia .bad{border-color:rgba(255,107,87,.4);color:#ffb3a6}
   .empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;font-size:.88rem}
   .learn{width:100%;border-collapse:collapse;font-size:.84rem}
   .learn th,.learn td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
   .learn th{color:var(--muted);font-weight:500;font-size:.74rem}
   .learn td:first-child,.learn th:first-child{text-align:start}
-  .learn .real{color:#8ff0b0;font-family:"Cinzel",serif}
+  .learn .real{color:#8ff0b0;font-family:"Readex Pro",sans-serif}
   .sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center}
   .sheet-bg[hidden]{display:none}
   .sheet{width:100%;max-width:560px;background:var(--panel);border-radius:24px 24px 0 0;border:1px solid var(--line);padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
-  .sheet h3{font-family:"Reem Kufi","Alexandria",sans-serif;font-size:1.2rem;margin-bottom:10px}
+  .sheet h3{font-family:"Readex Pro",sans-serif;font-size:1.2rem;margin-bottom:10px}
   .sheet input{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-bottom:10px}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;z-index:70;padding:11px 18px;border-radius:14px;background:#2a2622;border:1px solid var(--line);font-size:.88rem;pointer-events:none}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;z-index:70;padding:11px 18px;border-radius:14px;background:#3b2d4c;border:1px solid var(--line);font-size:.88rem;pointer-events:none}
   .toast.show{opacity:1;transform:translateX(-50%)}
   .off{margin-top:10px}
   .wake{margin-top:18px;text-align:center;font-size:.74rem;color:var(--muted)}
 </style>
+<link rel="stylesheet" href="../theme.css">
 </head>
-<body><div style="position:fixed;z-index:80;top:0;left:0;right:0;padding:6px 10px;text-align:center;font:600 12px/1.4 Alexandria,sans-serif;background:#f1d39b;color:#1a140b">نسخة تجربة · الطابور هنا تجريبي ومش بيوصل للمحل · كود الحلاق 1234 · <a href="index.html#queue" target="_blank" style="color:#1a140b">افتح صفحة الزبون</a> · <a href="#" onclick="QDEMO_API.reset();location.reload();return false" style="color:#1a140b">ابدأ من الأول</a></div>
+<body><style>@media(min-width:900px){#pvr{position:fixed!important;bottom:0;left:0;right:0}}</style><div id="pvr" style="position:relative;z-index:80;padding:6px 10px;text-align:center;font:600 12px/1.4 Readex Pro,sans-serif;background:#ffd27a;color:#2a1c08">نسخة تجربة · الطابور هنا تجريبي ومش بيوصل للمحل · كود الحلاق 1234 · <a href="index.html#queue" target="_blank" style="color:#1a140b">افتح صفحة الزبون</a> · <a href="#" onclick="QDEMO_API.reset();location.reload();return false" style="color:#1a140b">ابدأ من الأول</a></div>
 <div class="app" id="app"><div class="q-skel"></div></div>
 <div class="sheet-bg" id="walkSheet" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wsT">

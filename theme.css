@@ -1,0 +1,65 @@
+/* El-Dob look: the lit shop sign at night. Loaded last, on top of the base styles. */
+body{background:var(--bg);font-family:"Readex Pro",sans-serif}
+.hero{min-height:760px;align-items:flex-end}
+.hero-img{bottom:auto;height:100%}
+.hero-img::after{background:linear-gradient(180deg,rgba(27,20,36,.25) 0,transparent 25%,transparent 42%,rgba(27,20,36,.82) 66%,#1b1424 88%)}
+.crest{display:none}
+.hero .wordmark{font-size:7.4rem;color:#fffaf0;animation:none;transform:rotate(-6deg);-webkit-text-stroke:0;
+ text-shadow:0 0 6px #fff1cc,0 0 16px #ffd98a,0 0 34px #ffb63f,0 0 80px rgba(255,160,40,.75)}
+.hero .sub{font-family:"Readex Pro";font-weight:400;letter-spacing:1px;font-size:.78rem;color:#ffe7b5;margin-top:16px;text-shadow:0 0 12px rgba(255,190,80,.8)}
+.hero-in{padding-bottom:18px}
+.hero-chips{flex-direction:row;justify-content:center;gap:8px;align-items:stretch;margin-top:26px}
+.hero-chips .status,.hero-chips .crowd{background:rgba(52,40,67,.72)!important;border:0;border-radius:20px;padding:11px 14px;font-size:.82rem;flex-wrap:wrap;gap:0 8px;text-align:right}
+.hero-chips .status{max-width:44%}.hero-chips .crowd{flex-wrap:nowrap}
+.quick{background:var(--panel);border-radius:28px;padding:16px 8px;gap:0;margin-top:0;box-shadow:0 -1px 0 rgba(255,220,150,.25),0 -18px 50px rgba(255,180,70,.14)}
+.quick a,.quick button{background:none;border:0;padding:0}.quick .qi{width:52px;height:52px;background:#ffd27a;border:0;box-shadow:0 0 22px rgba(255,195,90,.35)}.quick .qi svg{stroke:#2a1c08}
+.label{font-family:"Readex Pro";font-weight:600;font-size:1.4rem;color:#fff6e3;letter-spacing:0;margin:44px 0 14px;text-shadow:0 0 18px rgba(255,200,100,.5)}.label::after{height:2px;border-radius:2px;background:linear-gradient(to left,#ffd27a,transparent);box-shadow:0 0 12px rgba(255,190,80,.7)}
+.q-home{border:0;border-radius:28px;background:linear-gradient(200deg,#46345c,#281e34 60%);box-shadow:none;margin-top:14px}
+.q-home-h b,.q-hello h2,.q-sec>h3{font-family:"Readex Pro";color:#fff6e3}
+.q-row{border:0;background:rgba(27,20,36,.55);border-radius:20px}.q-av{width:52px;height:52px;border:2px solid #ffd27a;box-shadow:0 0 14px rgba(255,195,90,.4)}
+.q-row .w b,.q-bcard .wait{font-family:"Readex Pro";color:#ffd27a}
+.q-btn{background:#ffd27a;box-shadow:0 0 30px rgba(255,190,80,.4);border-radius:20px;color:#2a1c08}
+.card,.hours,.map,.review,.panel,.x-btn,.s-btn,.barber,.quick,.rev{border-color:transparent}
+.pay-seg{border:0}.map-art{background:linear-gradient(0deg,transparent 48%,#4a3b60 48% 52%,transparent 52%),linear-gradient(90deg,transparent 30%,#4a3b60 30% 33%,transparent 33%),linear-gradient(90deg,transparent 72%,#4a3b60 72% 74%,transparent 74%),#2f2440}
+.hours .time{font-family:"Readex Pro"}
+.teaser{border-radius:28px;gap:0;display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;gap:12px;border-radius:0}.teaser a{flex:0 0 66%;aspect-ratio:4/5;border-radius:28px;overflow:hidden}
+.see-all{border:0;background:var(--panel);border-radius:18px;padding:14px}
+.page-head{background:rgba(27,20,36,.92);border:0}.ph-t b{font-family:"Readex Pro";color:#fff6e3;letter-spacing:0;font-size:1.15rem}
+.ph-logo,.f-logo{color:#fffaf0;text-shadow:0 0 5px #fff1cc,0 0 14px #ffc861,0 0 30px rgba(255,170,50,.7)}
+.tabbar{background:rgba(40,30,52,.96);border:0;border-radius:28px 28px 0 0}.tabbar a{font-family:"Readex Pro";font-weight:500}
+.tabbar a.q-tab .q-orb{background:#ffd27a;box-shadow:0 0 0 5px #281e34,0 0 26px 6px rgba(255,190,80,.5)}
+.barber{flex-basis:84%;border-radius:32px}.barber .info{background:linear-gradient(transparent,#1b1424 90%)}.barber b{font-size:1.7rem;font-weight:600;text-shadow:0 0 18px rgba(255,200,100,.6)}
+.rev{border-radius:26px}.rev p{font-size:1.1rem}.rev-avg b{font-family:"Readex Pro";font-size:2.4rem}.rev-write{border:0;background:var(--panel-2)}
+.page[data-page="gallery"] .gallery{gap:8px}.page[data-page="gallery"] .g-item{border:0;border-radius:22px}
+.hero .wordmark{white-space:nowrap;font-size:6.6rem}.barber .more{margin-inline-start:8px}
+
+/* one sign that flickers on once */
+.hero .wordmark{animation:nightOn 1.5s ease-out .15s both}
+@keyframes nightOn{0%{opacity:0}10%{opacity:.9}14%{opacity:.15}22%{opacity:.95}26%{opacity:.35}38%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero .wordmark{animation:none}}
+.tabbar a.on::before{box-shadow:0 0 12px rgba(255,205,115,.9)}
+.q-bcard,.q-chip,.q-hello,.q-card{border-color:transparent}
+.q-bcard{border-radius:26px}.q-hello{border-radius:28px;background:linear-gradient(200deg,#46345c,#281e34 60%)}
+.q-bcard.sel{border-color:#ffd27a}
+.bp-ph{border:0;border-radius:28px}.bp-name{font-family:"Readex Pro",sans-serif;font-weight:600}
+.bp-grid{gap:8px}.bp-grid figure{border-radius:20px}.bp-days span:not(.on){border-color:transparent}
+.sheet{border-color:transparent;border-radius:30px 30px 0 0}
+.chair,.kpis div,.acc,.item{border-radius:22px}
+@media (max-width:360px){.hero .wordmark{font-size:5.6rem}.quick .qi{width:46px;height:46px}}
+@media (min-width:900px){
+  .hero{min-height:min(86vh,820px)}.hero .wordmark{font-size:11rem}.hero .sub{font-size:1.05rem}
+  .hero-in{padding-bottom:64px}.quick{margin:-34px auto 0;padding:20px}.quick .qi{width:58px;height:58px}
+  .hero-chips .status{max-width:none}.hero-chips .status,.hero-chips .crowd{padding:14px 20px}
+  .teaser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;overflow:visible}
+  .teaser a:first-child{grid-row:span 2;aspect-ratio:auto}.teaser a{aspect-ratio:1/1}
+  .teaser a:nth-child(n+6){display:none}
+  .tabbar{border-radius:0}.tabbar a.q-tab .q-orb{box-shadow:0 0 16px rgba(255,190,80,.5)}
+  .barber{border-radius:28px}.sheet{border-radius:30px}
+}
+/* mixed Arabic + numbers read right to left ("~1 س 21 د") */
+.q-bcard .wait{direction:rtl;unicode-bidi:isolate}
+.q-rules{background:var(--panel);border-color:transparent}
+.hero-img::after{background:linear-gradient(180deg,rgba(27,20,36,.25) 0,transparent 25%,transparent 42%,rgba(27,20,36,.8) 62%,rgba(27,20,36,.97) 74%,#1b1424 88%)}
+@media (min-width:900px){.hero .wordmark{font-size:9.6rem}}
+.bp-actions a[href^="#queue"]{background:#ffd27a;color:#2a1c08;border-color:transparent;box-shadow:0 0 26px rgba(255,190,80,.35)}
+.q-total b{direction:rtl}
