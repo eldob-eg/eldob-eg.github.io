@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>يقين 14: ليلة رأس السنة</title>
+<!-- فيديو 14: ليلة رأس السنة، و«العبادة في الهرج كهجرةٍ إليّ». ثيم: navy
+     عدّ تنازلي وصواريخ، كرة أرضية بتنوّر، شباك واحد فيه راجل ساجد، زرار "آمين"، سحاب على الأرض، وفي الآخر نور العبادة.
+     الكلام متفرّغ بـ Whisper ومتراجع على ترجمة الفيديو الأصلي. ?t=ثانية بيرسم فريم واحد. -->
+<style>
+@font-face{font-family:Ruqaa;src:url(../../video-brand/fonts/aref-ruqaa-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(../../video-brand/fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(../../video-brand/fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#000}
+.frame{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(120% 70% at 50% 42%,#0F1B33,#03060D 75%)}
+svg.stage{position:absolute;inset:0}
+#topfade{position:absolute;left:0;right:0;top:0;height:600px;background:linear-gradient(180deg,rgba(3,6,14,.9),rgba(3,6,14,.4) 60%,transparent)}
+.wm{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:13px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.wm svg{width:65px;height:65px;overflow:visible}
+.wm .w{font:700 44px Amiri;color:#F2EAD6;line-height:1}
+.wm .s{width:1px;height:42px;background:#F2EAD6;opacity:.35}
+.wm .n{font:700 34px Ruqaa;color:#E8C26A;line-height:1}
+.cap{position:absolute;top:285px;left:60px;right:60px;text-align:center;font:700 72px/1.45 Amiri;color:#F2EAD6;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.cap.long{font-size:62px}
+.cap span{display:inline-block;margin:0 8px}
+.cap .a{color:#E8C26A;text-shadow:0 0 22px rgba(232,194,106,.55),0 2px 10px rgba(0,0,0,.7)}
+.cap .r{color:#FF7A6E;text-shadow:0 0 22px rgba(224,103,94,.6),0 2px 10px rgba(0,0,0,.7)}
+#flash{position:absolute;inset:0;background:#FFF1DE;opacity:0;pointer-events:none}
+#redflash{position:absolute;inset:0;background:#B8323F;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="frame">
+<svg class="stage" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="goldG"><stop offset="0" stop-color="#E8C26A" stop-opacity=".55"/><stop offset="1" stop-color="#E8C26A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="earthG" cx=".38" cy=".35"><stop offset="0" stop-color="#1E3A5A"/><stop offset=".75" stop-color="#0C1A30"/><stop offset="1" stop-color="#060D1A"/></radialGradient>
+    <radialGradient id="warmG"><stop offset="0" stop-color="#FFC66B" stop-opacity=".6"/><stop offset="1" stop-color="#FFC66B" stop-opacity="0"/></radialGradient>
+    <clipPath id="globeClip"><circle cx="540" cy="1000" r="360"/></clipPath>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="cloudB"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+  <g id="stars"></g>
+  <g id="cam">
+    <!-- A) العدّ التنازلي والصواريخ -->
+    <g id="sA">
+      <g id="fireworks"></g>
+      <g transform="translate(540 1000)">
+        <rect x="-400" y="-150" width="800" height="300" rx="30" fill="#0B1326" stroke="#E8C26A" stroke-width="5"/>
+        <text id="clockT" y="60" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="190" fill="#F2EAD6" direction="ltr">23:59:50</text>
+      </g>
+      <text id="kAsiya" x="540" y="1420" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="120" fill="#FF7A6E" filter="url(#softglow)">بيُعصى فيها</text>
+    </g>
+    <!-- B/E) الكرة الأرضية -->
+    <g id="sB"><g id="globeCam">
+      <circle cx="540" cy="1000" r="430" fill="url(#goldG)" opacity=".25" id="globeHalo"/>
+      <circle cx="540" cy="1000" r="360" fill="url(#earthG)" stroke="#2A4A70" stroke-width="4"/>
+      <g clip-path="url(#globeClip)"><g id="land" fill="#15283F"></g><g id="cityDots"></g><g id="globeClouds" filter="url(#cloudB)"></g></g>
+      <circle cx="540" cy="1000" r="360" fill="none" stroke="#86A8D0" stroke-width="3" opacity=".4"/>
+    </g>
+      <text id="kAlam" x="540" y="1560" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="140" fill="#E8C26A" filter="url(#softglow)">في العالم</text>
+      <text id="kKolaha" x="540" y="1560" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="120" fill="#F2EAD6" filter="url(#glow)">الناس كلها</text>
+    </g>
+    <!-- C/D) ليلة مرعبة + ذنوب -->
+    <g id="sC">
+      <circle cx="540" cy="960" r="520" fill="#B8323F" opacity=".18" filter="url(#cloudB)" id="redPulse"/>
+      <text id="kMorea" x="540" y="1000" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="200" fill="#FF7A6E" filter="url(#softglow)">ليلة مرعبة</text>
+      <g id="sins3"></g>
+    </g>
+    <!-- F/H) المدينة والشباك المنوّر -->
+    <g id="sF"><g id="cityCam">
+      <g id="fw2"></g>
+      <g fill="#0A1222" id="skyline"></g>
+      <g id="cityWins"></g>
+      <g id="theWindow" transform="translate(540 1180)">
+        <rect x="-120" y="-150" width="240" height="300" rx="10" fill="#14203A" stroke="#3A4A6A" stroke-width="6"/>
+        <rect id="winLight" x="-110" y="-140" width="220" height="280" rx="6" fill="#FFD27A" opacity="0"/>
+        <circle id="winGlow" r="300" fill="url(#warmG)" opacity="0"/>
+        <g id="sujud" opacity="0"><path d="M-80 100H90" stroke="#6B3A22" stroke-width="12"/>
+          <path d="M-60 96C-70 60 -40 30 10 30C40 30 60 50 62 96Z" fill="#3A2416"/><circle cx="70" cy="80" r="18" fill="#3A2416"/></g>
+        <path d="M0 -150V150M-120 0H120" stroke="#3A4A6A" stroke-width="6"/>
+      </g>
+      <g id="youth"></g>
+    </g>
+      <text id="kEzay" x="540" y="820" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="180" fill="#E8C26A" filter="url(#softglow)">إزاي؟!</text>
+    </g>
+    <!-- G) كارت الحديث -->
+    <g id="sG">
+      <circle cx="540" cy="960" r="560" fill="url(#goldG)" opacity=".35"/>
+      <rect x="70" y="660" width="940" height="520" rx="30" fill="#0B1326" fill-opacity=".92" stroke="#E8C26A" stroke-width="3"/>
+      <rect x="92" y="682" width="896" height="476" rx="22" fill="none" stroke="#E8C26A" stroke-width="1.5" stroke-dasharray="6 8" opacity=".7"/>
+      <path d="M540 640L564 664L540 688L516 664Z" fill="#E8C26A" filter="url(#glow)"/>
+      <text x="540" y="790" text-anchor="middle" font-family="Amiri" font-weight="400" font-size="50" fill="#F2EAD6" opacity=".8">قال رسول الله ﷺ</text>
+      <text id="hd1" x="540" y="930" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="104" fill="#F2EAD6">«العبادةُ في الهَرْجِ</text>
+      <text id="hd2" x="540" y="1060" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="110" fill="#E8C26A" filter="url(#glow)">كهِجرةٍ إليّ»</text>
+      <text x="540" y="1140" text-anchor="middle" font-family="Amiri" font-weight="400" font-size="36" fill="#F2EAD6" opacity=".55">رواه مسلم</text>
+    </g>
+    <!-- J) آمين -->
+    <g id="sJ">
+      <g id="amenRings" fill="none" stroke="#E8C26A" stroke-width="5"></g>
+      <g id="amenBtn" transform="translate(540 1050)">
+        <circle r="230" fill="#0B1326" stroke="#E8C26A" stroke-width="10" filter="url(#glow)"/>
+        <circle id="amenFill" r="200" fill="#E8C26A" opacity="0"/>
+        <text id="amenT" y="50" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="150" fill="#E8C26A">آمين</text>
+      </g>
+      <text id="amenCount" x="540" y="1440" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="70" fill="#F2EAD6">آمين ×١</text>
+    </g>
+    <!-- L) تفزع إلى العبادة: سجادة ونور -->
+    <g id="sL">
+      <g id="ripples" fill="none" stroke="#E8C26A" stroke-width="4"></g>
+      <circle cx="540" cy="1180" r="460" fill="url(#warmG)" id="rugGlow"/>
+      <g transform="translate(540 1260)">
+        <polygon points="-170,-80 170,-80 230,140 -230,140" fill="#7A2331"/>
+        <polygon points="-150,-64 150,-64 204,124 -204,124" fill="none" stroke="#C9A24E" stroke-width="5"/>
+        <path d="M-120 60C-130 0 -80 -50 0 -50C50 -50 90 -20 92 60Z" fill="#E7E1D3"/><circle cx="110" cy="40" r="30" fill="#C99A78"/>
+        <path d="M85 30Q110 0 135 30Z" fill="#F2EEE6"/>
+      </g>
+    </g>
+    <!-- M) احتفال ✗ / عبادة ✓ -->
+    <g id="sM">
+      <g id="noParty" transform="translate(320 1000)">
+        <circle r="190" fill="#0B1326" stroke="#E0675E" stroke-width="5"/>
+        <g stroke="#F2EAD6" stroke-width="6" stroke-linecap="round"><path d="M0 0L0 -110M0 0L80 -80M0 0L110 0M0 0L80 80M0 0L-80 -80M0 0L-110 0M0 0L-80 80M0 0L0 110"/></g>
+        <circle r="18" fill="#E8C26A"/>
+        <text y="260" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="60" fill="#F2EAD6">احتفال</text>
+        <path id="xP" class="ln" d="M-140 -140L140 140M140 -140L-140 140" stroke="#E0675E" stroke-width="20"/>
+      </g>
+      <g id="yesIbada" transform="translate(760 1000)">
+        <circle r="190" fill="#0B1326" stroke="#E8C26A" stroke-width="5" filter="url(#glow)"/>
+        <path d="M-90 40C-100 -10 -60 -50 0 -50C40 -50 70 -26 72 40Z" fill="#E7E1D3"/><circle cx="88" cy="24" r="24" fill="#C99A78"/>
+        <path d="M-120 60H120" stroke="#C9A24E" stroke-width="10"/>
+        <text y="260" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="60" fill="#E8C26A">عبادة</text>
+        <path id="vI" class="ln" d="M-60 -150L-20 -110L60 -190" stroke="#86DCDC" stroke-width="18"/>
+      </g>
+    </g>
+    <!-- N) الختام -->
+    <g id="sN">
+      <circle cx="540" cy="960" r="560" fill="url(#goldG)" opacity=".5"/>
+      <text id="n1" x="540" y="900" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="104" fill="#F2EAD6">«لمحنا أمورًا</text>
+      <text id="n2" x="540" y="1060" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="116" fill="#E8C26A" filter="url(#softglow)">تُفزِعنا إلى العبادة»</text>
+    </g>
+  </g>
+</svg>
+<div id="redflash"></div>
+<div id="flash"></div>
+<div id="topfade"></div>
+<div class="wm">
+  <svg viewBox="0 0 100 100">
+    <path d="M50 4v8" fill="none" stroke="#F2EAD6" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="50" cy="15" r="3" fill="none" stroke="#F2EAD6" stroke-width="2.2"/>
+    <path d="M30 92V52Q30 30 50 20Q70 30 70 52V92M24 92h52" fill="none" stroke="#F2EAD6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50 44C57 55 59 61 59 66A9 9 0 0 1 41 66C41 61 43 55 50 44Z" fill="#E8C26A" style="filter:drop-shadow(0 0 3px #E8C26A) drop-shadow(0 0 9px #E8C26A)"/>
+  </svg>
+  <div class="w">يَقين</div><div class="s"></div><div class="n">إسلام الفرماوي</div>
+</div>
+<div class="cap" id="cap"></div>
+</div>
+
+<script>
+/* الكلام كلمة كلمة — العلامة 1 = دهبي، 2 = أحمر */
+const C=(a,b,ws)=>[a,b,ws];
+const CAPS=[
+ C(0.00,2.30,[['ليلة',0.0],['رأس',0.14],['السنة',0.3,1],['دي..',0.62],['ما',0.76],['نعرفش',0.84],['ليلة',1.18],['في',1.5],['الدنيا',1.68]]),
+ C(2.32,5.60,[['ربنا',2.38],['بيُعصى',4.18,2],['فيها',4.5],['زي',4.8],['الليلة',5.14],['دي',5.32]]),
+ C(6.30,8.20,[['مفيش',6.34],['في',7.02],['الدنيا',7.12],['ليلة',7.48,1]]),
+ C(8.25,11.50,[['بيجتمع',8.32],['معظم',10.06],['الناس',10.76,1]]),
+ C(11.55,15.50,[['على',11.58],['اختلاف',11.84],['مِلَلهم',12.58],['على',13.0],['جنسياتهم',13.42],['على',14.52],['أي',14.8],['حاجة',15.1]]),
+ C(18.85,21.00,[['ومش',18.88],['بيُعصى',19.66,2],['ربنا',20.02],['بالذنوب',20.34],['اللي..',20.78],['لأ',21.06]]),
+ C(21.05,23.05,[['ده',21.22],['خمرة',21.82,2],['ومخدرات',22.16,2],['وزنا',22.7,2]]),
+ C(23.08,26.90,[['وفين؟',23.1],['مش',24.22],['في',24.62],['بلد',24.76],['ولا',24.96],['اتنين..',25.06],['في',25.36],['العالم',25.64,1]]),
+ C(28.55,31.20,[['فإزاي',28.6],['واحد',29.32],['مؤمن',29.58,1],['الليلة',29.88],['دي',30.0],['تعدّي',30.08],['عليه',30.4],['كده؟',30.52]]),
+ C(35.50,38.40,[['أهو',35.58],['ممكن',36.3],['نعبد',36.9,1],['ربنا',37.14],['عشان',37.48],['كده',38.12]]),
+ C(38.80,41.40,[['وبعدين',38.82],['يبقى',39.54],['إحياء',40.32,1],['زمان',40.68],['غفلة',41.0,1]]),
+ C(42.05,45.10,[['يبقى',42.1],['الشباب',42.82],['في',43.2],['الليلة',43.9],['دي',44.2],['رايحين',44.34],['يصيّعوا',44.72,2]]),
+ C(45.15,46.80,[['ورايحين',45.18],['يفجُروا',45.78,2]]),
+ C(46.90,49.00,[['ربنا',46.94],['يهديهم..',47.66,1],['قولوا',48.14],['آمين',48.62,1]]),
+ C(49.80,52.30,[['وانت',49.86],['بقى',50.58],['راجل',50.88],['مؤمن',51.26],['وتقي',51.68,1]]),
+ C(52.35,53.40,[['قول',52.42],['آمين',52.94,1],['برضه',53.12]]),
+ C(53.45,54.62,[['لا',53.48],['مؤمن',53.9],['ولا',54.26],['تقي..',54.36]]),
+ C(54.65,55.60,[['يعني',54.68],['قول',54.74],['آمين',55.0,1]]),
+ C(59.00,60.80,[['تخاف',59.08],['بقى..',59.6],['تخاف',59.98],['إن',60.5],['إيه؟',60.6]]),
+ C(60.85,64.00,[['ربنا',60.9],['سبحانه',61.12],['ينظر',61.46],['إلى',61.92],['الأرض',62.6],['فيمقُتها',62.84,2]]),
+ C(64.05,66.00,[['ويرسل',64.08],['علينا',65.54],['العذاب',65.76,2]]),
+ C(66.10,69.10,[['العذاب',66.12],['لو',66.44],['نزل',66.56],['هياخد',66.88],['دول',67.94],['بس؟',68.1],['ولا',68.4],['هياخد',68.6],['الناس',68.84],['كلها؟',69.02,1]]),
+ C(69.90,72.40,[['هياخد',69.96],['الناس',70.48],['كلها..',70.66,1],['مش',71.58],['كده؟',72.1]]),
+ C(74.25,78.50,[['تفزع',74.3,1],['إلى',74.82],['إنك',75.1],['تنشئ',76.34],['العبادة',77.98,1],['في',78.32],['الليلة',78.4],['دي',78.56]]),
+ C(78.95,81.00,[['لهذا',79.0],['المعنى..',79.32],['لهذا',79.66],['المعنى',80.78,1]]),
+ C(81.05,84.85,[['يعني',81.12],['إحنا',81.26],['مش',81.46],['بنقول:',81.5],['ليلة',82.0],['رأس',82.36],['السنة..',82.56],['أنا',84.0],['هصلّي',84.26],['النهارده',84.56]]),
+ C(84.88,88.20,[['مش',84.9],['كده؟',85.36],['يعني',85.68],['إحنا',85.8],['مش',85.96],['بنحتفل',86.04,2],['بليلة',86.64],['رأس',86.86],['السنة',87.08]]),
+ C(88.22,89.50,[['إحنا',87.44],['آه..',88.24],['يعني',89.1],['إيه؟',89.38]]),
+];
+const DUR=94.6;
+const SC=[['sA',0,6.2],['sB',6.2,15.5],['sC',15.5,23.05],['sB2',23.05,28.5],['sF',28.5,32.9],['sG',32.9,35.5],['sF2',35.5,46.85],['sJ',46.85,58.8],['sB3',58.8,74.2],['sL',74.2,81.05],['sM',81.05,89.5],['sN',89.5,94.6]];
+const HITS=[4.18,15.58,16.68,18.22,21.82,22.16,22.7,25.64,30.74,48.62,52.94,55.0,62.84,70.66,74.3,86.04,90.86];
+
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const easeOut=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,m)=>a+(b-a)*m;
+function kf(t,k){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++){if(t<=k[i][0]){const[a,va]=k[i-1],[b,vb]=k[i];return va+(vb-va)*ease((t-a)/(b-a))}}return k[k.length-1][1]}
+let seed=141;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const mk=(p,tag,a={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;p.appendChild(e);return e};
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const punch=(t,t0,from=1.6)=>t<t0?from:lerp(from,1,easeOut(seg(t,t0,t0+.22)));
+
+/* تجهيز */
+const STARS=[...Array(140)].map(()=>({c:mk($('stars'),'circle',{cx:rnd()*1080,cy:rnd()*1920,r:.7+rnd()*1.8,fill:'#FFF'}),p:rnd()*6}));
+const FW=(parent,n)=>[...Array(n)].map((_,i)=>{const g=mk(parent,'g',{});const col=['#E8C26A','#E0675E','#86DCDC','#C9A0D6','#F2EAD6'][i%5];
+  const rays=[...Array(16)].map(()=>mk(g,'line',{stroke:col,'stroke-width':4,'stroke-linecap':'round'}));return{g,rays,x:150+rnd()*780,y:500+rnd()*500,t0:rnd()*2.2,col}});
+const FWA=FW($('fireworks'),7), FWB=FW($('fw2'),6);
+function drawFW(list,t,dim){list.forEach(f=>{const k=((t+f.t0)%2.2)/2.2;f.rays.forEach((r,i)=>{const a=i/16*Math.PI*2,d=40+k*170;
+  r.setAttribute('x1',f.x+Math.cos(a)*d*.6);r.setAttribute('y1',f.y+Math.sin(a)*d*.6+k*k*60);r.setAttribute('x2',f.x+Math.cos(a)*d);r.setAttribute('y2',f.y+Math.sin(a)*d+k*k*60)});
+  f.g.setAttribute('opacity',(1-k)*dim)})}
+/* القارات (تقريبية) والمدن */
+['M380 820C440 760 520 770 560 820S600 920 540 960S420 960 380 900Z','M600 900C660 860 760 880 800 940S780 1060 720 1080S620 1020 600 960Z','M420 1040C470 1010 540 1030 560 1090S530 1220 480 1240S400 1160 410 1100Z','M640 1150C690 1120 760 1150 770 1200S720 1280 680 1270S630 1200 640 1150Z']
+  .forEach(d=>mk($('land'),'path',{d}));
+const CITIES=[...Array(140)].map(()=>{const a=rnd()*6.28,r=Math.sqrt(rnd())*340;return{c:mk($('cityDots'),'circle',{cx:540+Math.cos(a)*r,cy:1000+Math.sin(a)*r,r:2+rnd()*4,fill:['#FFD27A','#FF7A6E','#86DCDC','#C9A0D6','#F2EAD6'][Math.floor(rnd()*5)],filter:'url(#glow)'}),k:rnd(),d:r}});
+const GC=[...Array(10)].map(()=>mk($('globeClouds'),'ellipse',{cx:200+rnd()*680,cy:700+rnd()*600,rx:150+rnd()*120,ry:60+rnd()*40,fill:'#2A3040'}));
+const SINS=[['خمرة',21.82],['مخدرات',22.16],['زنا',22.7]].map(([w,t0],i)=>({t0,e:mk($('sins3'),'text',{x:[810,540,270][i],y:1380,'text-anchor':'middle','font-family':'Amiri','font-weight':700,'font-size':100,fill:'#F2EAD6',stroke:'#03060D','stroke-width':6,'paint-order':'stroke'},w)}));
+/* المدينة */
+for(let x=0;x<1080;x+=90){const h=300+rnd()*500;mk($('skyline'),'rect',{x,y:1500-h,width:92,height:h+420})}
+const WINS=[...Array(60)].map(()=>{const x=20+rnd()*1040,y=1050+rnd()*400;if(Math.abs(x-540)<170&&y<1360)return null;return mk($('cityWins'),'rect',{x,y,width:16,height:22,rx:2,fill:['#C9A0D6','#FF7A6E','#86DCDC'][Math.floor(rnd()*3)],opacity:.7})}).filter(Boolean);
+const YOUTH=[...Array(6)].map((_,i)=>{const g=mk($('youth'),'g',{});mk(g,'path',{d:'M-30 0C-34 -70 -26 -130 -16 -150L16 -150C26 -130 34 -70 30 0Z',fill:'#3A4A6A'});mk(g,'circle',{cy:-172,r:22,fill:'#3A4A6A'});return{g,i,ph:rnd()*6}});
+const RINGS=[0,1,2].map(()=>mk($('amenRings'),'circle',{cx:540,cy:1050,r:230}));
+const RIP=[0,1,2,3].map(()=>mk($('ripples'),'ellipse',{cx:540,cy:1300}));
+
+/* الكلام */
+const capEl=$('cap');let lastCap=-1,capWords=[];
+function drawCaption(t){
+  const i=CAPS.findIndex(c=>t>=c[0]-.05&&t<c[1]+.15);
+  if(i!==lastCap){lastCap=i;capEl.innerHTML='';capWords=[];
+    if(i>=0){capEl.className='cap'+(CAPS[i][2].length>6?' long':'');CAPS[i][2].forEach(w=>{const s=document.createElement('span');s.textContent=w[0];if(w[2]===1)s.className='a';if(w[2]===2)s.className='r';capEl.appendChild(s);capWords.push(s)})}}
+  if(i<0)return;const[,end,words]=CAPS[i],out=1-seg(t,end,end+.15);
+  capWords.forEach((s,k)=>{const wt=words[k][1],p=easeOut(seg(t,wt-.04,wt+.12)),pop=words[k][2]?back(seg(t,wt-.04,wt+.2)):1;
+    s.style.opacity=p*out;s.style.transform=`translateY(${(1-p)*20}px) scale(${words[k][2]?(t<wt?.6:pop):1})`;s.style.filter=`blur(${(1-p)*6}px)`});
+}
+
+function render(t){
+  drawCaption(t);
+  STARS.forEach(o=>o.c.setAttribute('opacity',.15+.45*(.5+.5*Math.sin(o.p+t*1.2))));
+  let sx=0,sy=0,rot=0;HITS.forEach(h=>{const d=t-h;if(d>=0&&d<.35){const k=Math.exp(-d*12);sx+=Math.sin(d*90)*20*k;sy+=Math.cos(d*77)*14*k;rot+=Math.sin(d*60)*1.1*k}});
+  $('cam').setAttribute('transform',`translate(${sx} ${sy}) rotate(${rot} 540 960)`);
+  /* المشاهد (بعضها بيرجع: sB و sF) */
+  const groups={sA:0,sB:0,sC:0,sF:0,sG:0,sJ:0,sL:0,sM:0,sN:0};let flash=0;
+  SC.forEach(([id,a,b],k)=>{const g=id.replace(/\d$/,'');if(t>=a&&t<b){const inK=k===0?1:easeOut(seg(t,a,a+.22)),outK=k===SC.length-1?0:ease(seg(t,b-.18,b));
+    groups[g]={x:(1-inK)*320-outK*320,bl:(1-inK)*18+outK*18};if(k>0)flash=Math.max(flash,.4*(1-seg(t,a,a+.16)))}});
+  for(const g in groups){const e=$(g),v=groups[g];e.style.display=v?'':'none';if(v){e.setAttribute('transform',`translate(${v.x} 0)`);e.style.filter=v.bl>.3?`blur(${v.bl}px)`:''}}
+  HITS.forEach(h=>{if(t>=h&&t<h+.12)flash=Math.max(flash,.16*(1-seg(t,h,h+.12)))});
+  $('flash').style.opacity=flash;
+  $('redflash').style.opacity=Math.max((t>=15.58&&t<16.2)?.4*(1-seg(t,15.58,16.2)):0,(t>=62.84&&t<63.4)?.3*(1-seg(t,62.84,63.4)):0);
+
+  /* A) عدّ تنازلي */
+  if(groups.sA){const s=Math.min(59,50+Math.floor(t*2));$('clockT').textContent=t<5?`23:59:${s}`:'00:00:00';
+    $('clockT').setAttribute('fill',t<5?'#F2EAD6':'#E8C26A');drawFW(FWA,t,t<4.18?1:.5);
+    FWA.forEach(f=>f.rays.forEach(r=>r.setAttribute('stroke',t>4.18?'#B8323F':f.col)));
+    $('kAsiya').setAttribute('opacity',t>4.18?1:0);$('kAsiya').setAttribute('transform',`translate(540 1380) scale(${punch(t,4.18)}) translate(-540 -1380)`);}
+
+  /* B) الكرة الأرضية: المدن بتنوّر / السحاب */
+  if(groups.sB){$('land').setAttribute('transform',`translate(${(t*12)%200-100} 0)`);
+    let lit=0,z=1;
+    if(t<15.5){lit=seg(t,8.3,11.5);z=lerp(1.25,1,seg(t,6.2,9))}
+    else if(t<28.5){const one=seg(t,24.7,24.9),two=seg(t,25.0,25.2),all=seg(t,25.5,26.3);lit=Math.max(one*.01,two*.03,all);z=lerp(3,1,easeOut(seg(t,25.3,26.4)))}
+    else{lit=1-seg(t,67.9,70.7)*.85;z=lerp(1,1.08,seg(t,59,74))}
+    CITIES.forEach((c,i)=>c.c.setAttribute('opacity',c.k<lit?.5+.5*Math.sin(t*4+i):0));
+    $('globeCam').setAttribute('transform',`translate(540 1000) scale(${z}) translate(-540 -1000)`);
+    const cl=t>58?seg(t,61.4,66.0):0;GC.forEach((g,i)=>{g.setAttribute('opacity',cl*.95);g.setAttribute('transform',`translate(${Math.sin(t*.4+i)*30} 0)`)});
+    $('globeHalo').setAttribute('opacity',t>58?.25*(1-cl):.25);
+    $('kAlam').setAttribute('opacity',(t>25.64&&t<28.5)?1:0);$('kAlam').setAttribute('transform',`translate(540 1520) scale(${punch(t,25.64)}) translate(-540 -1520)`);
+    $('kKolaha').setAttribute('opacity',(t>70.66&&t<74.2)?1:0);$('kKolaha').setAttribute('transform',`translate(540 1520) scale(${punch(t,70.66)}) translate(-540 -1520)`);}
+
+  /* C) ليلة مرعبة + ذنوب */
+  if(groups.sC){$('kMorea').setAttribute('transform',`translate(540 960) scale(${punch(t,15.58,2)*(t>18.22?punch(t,18.22,1.25):1)}) translate(-540 -960)`);
+    $('kMorea').setAttribute('opacity',t>15.58?1-seg(t,20.9,21.4)*.6:0);$('redPulse').setAttribute('opacity',.18+.15*Math.abs(Math.sin(t*5)));
+    SINS.forEach(s=>{s.e.setAttribute('opacity',t>s.t0?1:0);s.e.setAttribute('transform',`translate(${s.e.getAttribute('x')} 1360) scale(${punch(t,s.t0,2)}) translate(${-s.e.getAttribute('x')} -1360)`)});}
+
+  /* F/H) المدينة والشباك */
+  if(groups.sF){drawFW(FWB,t,.9);
+    const inside=t>35.5;const wl=inside?easeOut(seg(t,35.6,36.4)):0;
+    $('winLight').setAttribute('opacity',wl);$('winGlow').setAttribute('opacity',wl*(1+.06*Math.sin(t*6)));$('sujud').setAttribute('opacity',wl);
+    WINS.forEach(w=>w.setAttribute('opacity',.7));
+    const z=t<35.5?lerp(1,1.15,seg(t,28.5,32.9)):(t<42?lerp(1.7,1.3,seg(t,35.5,41.5)):lerp(1.3,1,seg(t,42,43)));
+    $('cityCam').setAttribute('transform',`translate(540 1180) scale(${z}) translate(-540 -1180)`);
+    $('kEzay').setAttribute('opacity',(t>30.74&&t<32.9)?1:0);$('kEzay').setAttribute('transform',`translate(540 780) scale(${punch(t,30.74)}) translate(-540 -780)`);
+    YOUTH.forEach(y=>{const k=seg(t,42.1,46.8);y.g.setAttribute('transform',`translate(${lerp(80+y.i*60,1150+y.i*40,k)} ${1600+Math.abs(Math.sin(t*9+y.ph))*-8}) scale(1.2)`);y.g.setAttribute('opacity',t>42?1:0)});}
+
+  /* G) الحديث */
+  if(groups.sG){$('hd1').setAttribute('opacity',seg(t,33.0,33.4));$('hd2').setAttribute('opacity',seg(t,34.2,34.5));
+    $('hd2').setAttribute('transform',`translate(540 1030) scale(${punch(t,34.28,1.4)}) translate(-540 -1030)`);}
+
+  /* J) آمين */
+  if(groups.sJ){const taps=[48.62,52.94,55.0];let n=0,press=0;taps.forEach(p=>{if(t>=p)n++;const d=t-p;if(d>=0&&d<.4)press=Math.max(press,1-d/.4)});
+    $('amenBtn').setAttribute('transform',`translate(540 1050) scale(${1-.12*press})`);$('amenFill').setAttribute('opacity',press*.9);
+    $('amenT').setAttribute('fill',press>.3?'#0B1326':'#E8C26A');
+    RINGS.forEach((r,i)=>{let k=-1;taps.forEach(p=>{const d=t-p-i*.1;if(d>=0&&d<.8)k=d/.8});r.setAttribute('r',230+Math.max(0,k)*260);r.setAttribute('opacity',k>=0?1-k:0)});
+    $('amenCount').textContent='آمين ×'+AR(Math.max(1,n));$('amenCount').setAttribute('opacity',n>0?1:0);}
+
+  /* L) تفزع إلى العبادة */
+  if(groups.sL){RIP.forEach((r,i)=>{const k=((t*.5)+i/4)%1;r.setAttribute('rx',200+k*600);r.setAttribute('ry',60+k*200);r.setAttribute('opacity',1-k)});
+    $('rugGlow').setAttribute('opacity',.8+.2*Math.sin(t*3));}
+
+  /* M) احتفال ✗ / عبادة ✓ */
+  if(groups.sM){const a=back(seg(t,81.2,81.6)),b=back(seg(t,84.2,84.6));
+    $('noParty').setAttribute('transform',`translate(320 1000) scale(${a||.001})`);$('yesIbada').setAttribute('transform',`translate(760 1000) scale(${b||.001})`);
+    $('xP').setAttribute('opacity',t>86.04?1:0);$('vI').setAttribute('opacity',t>88.24?1:0);}
+
+  /* N) الختام */
+  if(groups.sN){$('n1').setAttribute('opacity',seg(t,89.56,89.9));$('n2').setAttribute('opacity',t>90.86?1:0);
+    $('n2').setAttribute('transform',`translate(540 1020) scale(${punch(t,90.86,1.5)}) translate(-540 -1020)`);}
+}
+
+window.renderAt=render;
+document.fonts.ready.then(()=>{
+  const q=new URLSearchParams(location.search);
+  if(q.has('t'))render(+q.get('t'));
+  else{const t0=performance.now();const loop=()=>{render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)};loop()}
+  window.ready=true;
+});
+</script>
+</body>
+</html>
