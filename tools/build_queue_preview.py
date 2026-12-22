@@ -10,8 +10,8 @@ def rep(s, old, new, cnt=1):
     assert s.count(old) == cnt, (old[:70], s.count(old))
     return s.replace(old, new)
 
-RIBBON = ('<div style="position:fixed;z-index:80;top:0;left:0;right:0;padding:6px 10px;text-align:center;'
-          'font:600 12px/1.4 Alexandria,sans-serif;background:#f1d39b;color:#1a140b">'
+RIBBON = ('<style>@media(min-width:900px){#pvr{position:fixed!important;bottom:0;left:0;right:0}}</style><div id="pvr" style="position:relative;z-index:80;padding:6px 10px;text-align:center;'
+          'font:600 12px/1.4 Readex Pro,sans-serif;background:#ffd27a;color:#2a1c08">'
           'نسخة تجربة · الطابور هنا تجريبي ومش بيوصل للمحل · كود الحلاق 1234 · '
           '<a href="barber.html" target="_blank" style="color:#1a140b">افتح صفحة الحلاق</a> · '
           '<a href="#" onclick="QDEMO_API.reset();location.reload();return false" style="color:#1a140b">ابدأ من الأول</a></div>')
@@ -27,6 +27,7 @@ s = rep(s, '<link rel="manifest" href="manifest.webmanifest">', '<meta name="rob
 s = rep(s, '<link rel="icon" href="icons/icon-192.png" type="image/png">', '<link rel="icon" href="../icons/icon-192.png" type="image/png">')
 s = rep(s, '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">', '<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">')
 s = rep(s, '<link rel="stylesheet" href="queue/site.css">', '<link rel="stylesheet" href="../queue/site.css">')
+s = rep(s, 'href="theme.css"', 'href="../theme.css"')
 s = rep(s, '<script src="queue/site.js" defer></script>', '<script src="../queue/site.js" defer></script>')
 s = rep(s, '<script>\n(async function(){', '<script src="../queue/core.js"></script>\n<script src="../queue/demo.js"></script>\n<script>\n(async function(){')
 s = s.replace('<title>El-Dob |', '<title>Preview · El-Dob |', 1)
@@ -48,6 +49,7 @@ if os.path.exists(bp):
     b = open(bp, encoding='utf-8').read()
     b = rep(b, '<script src="queue/core.js"></script>', '<script src="../queue/core.js"></script>\n<script src="../queue/demo.js"></script>')
     b = b.replace('href="queue/site.css"', 'href="../queue/site.css"')
+    b = b.replace('href="theme.css"', 'href="../theme.css"')
     b = b.replace('const ROOT = "";', 'const ROOT = "../";')
     b = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + RIBBON.replace('barber.html', 'index.html#queue').replace('افتح صفحة الحلاق', 'افتح صفحة الزبون'), b, count=1)
     b = rep(b, '<title>', '<title>Preview · ')
