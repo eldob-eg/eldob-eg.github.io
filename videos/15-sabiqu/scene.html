@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>يقين 15: سابقوا</title>
+<!-- فيديو 15: ﴿وَمَا الْحَيَاةُ الدُّنْيَا إِلَّا مَتَاعُ الْغُرُورِ﴾ ← ﴿سَابِقُوا إِلَى مَغْفِرَةٍ...﴾ (الحديد ٢٠-٢١). ثيم: olive
+     فقاعات وسراب، دنيا صغيرة وآخرة كبيرة، سباق على مضمار، طريقين، بوابات، وأفق واسع في الآخر.
+     الكلام متفرّغ بـ Whisper. ?t=ثانية بيرسم فريم واحد. -->
+<style>
+@font-face{font-family:Ruqaa;src:url(../../video-brand/fonts/aref-ruqaa-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(../../video-brand/fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(../../video-brand/fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#000}
+.frame{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(120% 70% at 50% 42%,#1B3324,#060E09 75%)}
+svg.stage{position:absolute;inset:0}
+#topfade{position:absolute;left:0;right:0;top:0;height:600px;background:linear-gradient(180deg,rgba(3,8,5,.9),rgba(3,8,5,.4) 60%,transparent)}
+.wm{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:13px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.wm svg{width:65px;height:65px;overflow:visible}
+.wm .w{font:700 44px Amiri;color:#EEE8D4;line-height:1}
+.wm .s{width:1px;height:42px;background:#EEE8D4;opacity:.35}
+.wm .n{font:700 34px Ruqaa;color:#E3C66C;line-height:1}
+.cap{position:absolute;top:285px;left:60px;right:60px;text-align:center;font:700 74px/1.45 Amiri;color:#EEE8D4;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.cap.long{font-size:64px}
+.cap span{display:inline-block;margin:0 8px}
+.cap .a{color:#E3C66C;text-shadow:0 0 22px rgba(227,198,108,.55),0 2px 10px rgba(0,0,0,.7)}
+#flash{position:absolute;inset:0;background:#FFF6DA;opacity:0;pointer-events:none}
+.card{position:absolute;left:70px;right:70px;text-align:center;font:700 92px/1.55 Amiri;color:rgba(238,232,212,.25);text-shadow:0 3px 18px rgba(0,0,0,.7)}
+.card span{display:inline-block;margin:0 10px}
+.card .on{color:#EEE8D4}
+.card .on.g{color:#E3C66C;text-shadow:0 0 26px rgba(227,198,108,.6),0 3px 14px rgba(0,0,0,.6)}
+.card .on.r{color:#FF8A7E;text-shadow:0 0 20px rgba(224,103,94,.5),0 3px 14px rgba(0,0,0,.6)}
+.card .ref{display:block;font:400 42px Amiri;color:rgba(238,232,212,.7);margin-top:14px}
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="frame">
+<svg class="stage" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="goldG"><stop offset="0" stop-color="#E3C66C" stop-opacity=".55"/><stop offset="1" stop-color="#E3C66C" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bubG" cx=".35" cy=".3"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".25" stop-color="#C9F0E8" stop-opacity=".35"/><stop offset=".8" stop-color="#86DCDC" stop-opacity=".15"/><stop offset="1" stop-color="#E3C66C" stop-opacity=".6"/></radialGradient>
+    <linearGradient id="desertSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4A3A"/><stop offset="1" stop-color="#E8C890"/></linearGradient>
+    <linearGradient id="mirageG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86DCDC" stop-opacity=".9"/><stop offset="1" stop-color="#86DCDC" stop-opacity=".1"/></linearGradient>
+    <linearGradient id="trackSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2216"/><stop offset="1" stop-color="#3E6A3A"/></linearGradient>
+    <linearGradient id="horizonG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3324"/><stop offset=".55" stop-color="#E3C66C"/><stop offset="1" stop-color="#FFF1C9"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="shimmer"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.01 0.06" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="20"/></filter>
+  </defs>
+  <g id="dust"></g>
+  <g id="cam">
+    <!-- 1) فقاعات: متاع الغرور -->
+    <g id="sBub"><g id="bubbles"></g><g id="popParts"></g></g>
+    <!-- 2) السراب -->
+    <g id="sMirage">
+      <rect width="1080" height="1920" fill="url(#desertSky)"/>
+      <g id="mirage" filter="url(#shimmer)"><ellipse cx="540" cy="1150" rx="380" ry="60" fill="url(#mirageG)"/>
+        <g fill="#2E6A4A"><path d="M360 1120l10 -90 10 90zM700 1120l12 -110 12 110zM650 1120l8 -70 8 70z"/></g></g>
+      <path d="M0 1180Q300 1120 540 1170T1080 1160V1920H0Z" fill="#D9B27A"/>
+      <path d="M0 1400Q260 1330 540 1390T1080 1370V1920H0Z" fill="#C99A5E"/>
+      <g id="walkerM"></g>
+    </g>
+    <!-- 3) الدنيا قد إيه والآخرة قد إيه -->
+    <g id="sScale">
+      <circle id="akhira" cx="540" cy="1000" r="10" fill="none" stroke="#E3C66C" stroke-width="8" filter="url(#glow)"/>
+      <circle id="akhiraFill" cx="540" cy="1000" r="10" fill="url(#goldG)"/>
+      <circle id="donya" cx="540" cy="1000" r="16" fill="#EEE8D4"/>
+      <text id="tDonya" x="540" y="1070" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="48" fill="#EEE8D4">الدنيا</text>
+      <text id="tAkhira" x="540" y="660" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="90" fill="#E3C66C" filter="url(#glow)">الآخرة</text>
+      <text id="bigQ" x="540" y="1100" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="300" fill="#E3C66C" stroke="#060E09" stroke-width="8" paint-order="stroke" filter="url(#softglow)">؟</text>
+    </g>
+    <!-- 4/5/7/8) المضمار -->
+    <g id="sTrack">
+      <rect width="1080" height="1920" fill="url(#trackSky)"/>
+      <circle id="trackSun" cx="540" cy="1000" r="300" fill="url(#goldG)"/>
+      <path d="M0 1000H1080" stroke="#E3C66C" stroke-width="3" opacity=".6" id="horizon"/>
+      <polygon points="460,1000 620,1000 1300,1920 -220,1920" fill="#7A2E24" id="trackFloor"/>
+      <g id="laneLines" stroke="#F7F2E4" stroke-width="5" opacity=".8"></g>
+      <g id="dashes" fill="#F7F2E4"></g>
+      <g id="gates"></g>
+      <g id="speed" stroke="#EEE8D4" stroke-width="4" stroke-linecap="round"></g>
+      <g id="runner"></g>
+      <g id="finish"></g>
+      <text id="kSabiqu" x="540" y="860" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="240" fill="#E3C66C" filter="url(#softglow)">سابِقوا!</text>
+    </g>
+    <!-- 6) طريقين: عذاب شديد / مغفرة ورضوان -->
+    <g id="sFork">
+      <path d="M540 1900L540 1500L240 1150" fill="none" stroke="#5A2A24" stroke-width="80" stroke-linecap="round"/>
+      <path d="M540 1500L840 1150" fill="none" stroke="#C9A24E" stroke-width="80" stroke-linecap="round" id="goodRoad"/>
+      <circle cx="240" cy="1050" r="200" fill="#B8323F" opacity=".2" filter="url(#softglow)" id="badGlow"/>
+      <circle cx="840" cy="1050" r="230" fill="url(#goldG)" id="goodGlow"/>
+      <g id="signBad" transform="translate(240 1060)"><rect x="-170" y="-60" width="340" height="120" rx="18" fill="#1A0A0A" stroke="#B8323F" stroke-width="5"/>
+        <text y="22" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="56" fill="#FF8A7E">عذاب شديد</text></g>
+      <g id="signGood" transform="translate(840 1060)"><rect x="-190" y="-60" width="380" height="120" rx="18" fill="#0E1A12" stroke="#E3C66C" stroke-width="5"/>
+        <text y="22" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="54" fill="#E3C66C">مغفرة ورضوان</text></g>
+      <g id="rewind" fill="#EEE8D4" opacity="0"><path d="M500 900L540 840L580 900ZM500 980L540 920L580 980Z"/></g>
+    </g>
+  </g>
+</svg>
+<div class="card" id="vcard"></div>
+<div id="flash"></div>
+<div id="topfade"></div>
+<div class="wm">
+  <svg viewBox="0 0 100 100">
+    <path d="M50 4v8" fill="none" stroke="#EEE8D4" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="50" cy="15" r="3" fill="none" stroke="#EEE8D4" stroke-width="2.2"/>
+    <path d="M30 92V52Q30 30 50 20Q70 30 70 52V92M24 92h52" fill="none" stroke="#EEE8D4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50 44C57 55 59 61 59 66A9 9 0 0 1 41 66C41 61 43 55 50 44Z" fill="#E3C66C" style="filter:drop-shadow(0 0 3px #E3C66C) drop-shadow(0 0 9px #E3C66C)"/>
+  </svg>
+  <div class="w">يَقين</div><div class="s"></div><div class="n">إسلام الفرماوي</div>
+</div>
+<div class="cap" id="cap"></div>
+</div>
+
+<script>
+const C=(a,b,ws)=>[a,b,ws];
+const CAPS=[
+ C(4.80,8.70,[['متاع',4.84],['زائل',5.7,1],['يغترّ',6.26],['به',7.16],['المغرورون',7.42,1]]),
+ C(10.40,14.25,[['طيب',10.44],['عرفت',11.3],['يا',11.92],['ابني',12.02],['الدنيا',12.3,1],['قد',12.78],['إيه',12.94],['والآخرة',13.22,1],['قد',13.78],['إيه',13.98]]),
+ C(14.28,16.60,[['إيه',14.3],['المطلوب',15.5,1],['منك',15.76],['دلوقتي؟',15.98]]),
+ C(20.90,22.25,[['الآية',20.96],['بعدها',21.82],['على',22.0],['طول',22.1,1]]),
+ C(26.40,28.52,[['شوفوا',26.48],['ختم',27.34,1],['الآية',27.86],['اللي',28.12],['فوق',28.22],['إيه',28.36]]),
+ C(32.60,34.50,[['مش',32.68],['كده؟',34.32]]),
+ C(38.30,41.00,[['طب',38.38],['نسبق',39.54,1],['ليه؟',39.96],['للمغفرة',40.18,1],['دي',40.92]]),
+ C(41.02,44.60,[['للجنة..',41.06,1],['للرضوان',42.98,1]]),
+];
+/* كروت الآيات: [بداية, نهاية, أعلى, نص, أوقات الكلمات, دهبي, أحمر, مرجع] */
+const CARDS=[
+ [0.0,3.6,700,'﴿وَمَا الْحَيَاةُ الدُّنْيَا إِلَّا مَتَاعُ الْغُرُورِ﴾',[0.0,0.62,1.06,1.52,1.84,2.42],[4,5],[],'سورة الحديد: ٢٠'],
+ [17.7,20.8,0,'',[],[],[],''],
+ [22.2,26.3,620,'﴿سَابِقُوا إِلَى مَغْفِرَةٍ مِنْ رَبِّكُمْ وَجَنَّةٍ﴾',[22.28,23.28,23.48,24.12,24.34,24.76],[0,2,5],[],''],
+ [28.5,32.62,620,'﴿وَفِي الْآخِرَةِ عَذَابٌ شَدِيدٌ وَمَغْفِرَةٌ﴾',[29.52,30.58,31.0,31.46,31.86],[4],[2,3],''],
+ [34.5,38.2,620,'﴿وَمَغْفِرَةٌ مِنَ اللَّهِ وَرِضْوَانٌ﴾',[34.58,35.48,35.66,35.94],[0,3],[],'سورة الحديد: ٢٠'],
+ [44.6,53.9,560,'﴿سَابِقُوا إِلَى مَغْفِرَةٍ مِنْ رَبِّكُمْ وَجَنَّةٍ عَرْضُهَا كَعَرْضِ السَّمَاءِ وَالْأَرْضِ﴾',[44.72,46.96,47.36,47.96,48.16,48.58,49.48,51.42,52.0,52.52],[0,2,5,6,7],[],'سورة الحديد: ٢١'],
+];
+const DUR=53.9;
+const SC=[['sBub',0,4.8],['sMirage',4.8,10.35],['sScale',10.35,17.7],['sTrack',17.7,26.4],['sFork',26.4,38.3],['sTrack2',38.3,53.9]];
+const HITS=[2.42,5.7,13.22,15.5,17.76,22.28,31.0,31.86,34.58,40.18,41.06,42.98,44.72,49.48];
+
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const easeOut=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,m)=>a+(b-a)*m;
+let seed=151;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const mk=(p,tag,a={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;p.appendChild(e);return e};
+const punch=(t,t0,from=1.6)=>t<t0?from:lerp(from,1,easeOut(seg(t,t0,t0+.22)));
+
+/* تجهيز */
+const DUST=[...Array(80)].map(()=>({c:mk($('dust'),'circle',{cx:rnd()*1080,cy:rnd()*1920,r:.8+rnd()*1.8,fill:'#EEE8D4'}),p:rnd()*6,s:.5+rnd()}));
+const BUBS=[...Array(14)].map(()=>({c:mk($('bubbles'),'circle',{fill:'url(#bubG)',stroke:'#E3C66C','stroke-width':2}),x:100+rnd()*880,y:1100+rnd()*600,r:40+rnd()*80,sp:20+rnd()*40,ph:rnd()*6,pop:2.2+rnd()*.8}));
+const POP=[...Array(60)].map(()=>({c:mk($('popParts'),'circle',{r:2+rnd()*3,fill:'#E3C66C'}),b:Math.floor(rnd()*14),a:rnd()*6.28,d:40+rnd()*90}));
+/* ماشي ناحية السراب */
+function walker(parent,robe){const g=mk(parent,'g',{});mk(g,'ellipse',{cx:0,cy:4,rx:60,ry:12,fill:'#000',opacity:.25});
+  const b=mk(g,'g',{});mk(b,'path',{d:'M-44 0C-50 -90 -40 -170 -24 -196L24 -196C40 -170 50 -90 44 0Z',fill:robe});
+  mk(b,'circle',{cx:0,cy:-226,r:32,fill:'#2A211E'});mk(b,'path',{d:'M-33 -234Q-30 -262 0 -264Q30 -262 33 -234Z',fill:'#F2EEE6'});
+  const aL=mk(b,'path',{class:'ln',stroke:robe,'stroke-width':22}),aR=mk(b,'path',{class:'ln',stroke:robe,'stroke-width':22});
+  return{g,b,aL,aR}}
+const WM=walker($('walkerM'),'#E7E1D3');
+const RUN=walker($('runner'),'#E7E1D3');
+/* المضمار */
+const VP=[540,1000];
+for(const x of [-220,280,800,1300])mk($('laneLines'),'line',{x1:VP[0]+(x-540)*.08,y1:1000,x2:x,y2:1920});
+const DASH=[...Array(10)].map((_,i)=>({e:mk($('dashes'),'polygon',{}),k:i/10}));
+const SPEED=[...Array(26)].map(()=>({l:mk($('speed'),'line',{}),a:rnd()*Math.PI*2,k:rnd()}));
+const GATES=[['مغفرة',40.18],['الجنة',41.06],['الرضوان',42.98]].map(([w,t0])=>{const g=mk($('gates'),'g',{});
+  mk(g,'path',{d:'M-260 0V-420Q-260 -560 0 -580Q260 -560 260 -420V0',fill:'none',stroke:'#E3C66C','stroke-width':14,filter:'url(#glow)'});
+  mk(g,'rect',{x:-200,y:-520,width:400,height:110,rx:20,fill:'#0E1A12',stroke:'#E3C66C','stroke-width':5});
+  mk(g,'text',{y:-445,'text-anchor':'middle','font-family':'Amiri','font-weight':700,'font-size':72,fill:'#E3C66C'},w);return{g,t0}});
+(function(){const g=$('finish');for(let i=0;i<16;i++)for(let j=0;j<2;j++)mk(g,'rect',{x:-400+i*50,y:j*40,width:50,height:40,fill:(i+j)%2?'#EEE8D4':'#1A1A1A'})})();
+
+/* الكلام */
+const capEl=$('cap');let lastCap=-1,capWords=[];
+function drawCaption(t){
+  const i=CAPS.findIndex(c=>t>=c[0]-.05&&t<c[1]+.15);
+  if(i!==lastCap){lastCap=i;capEl.innerHTML='';capWords=[];
+    if(i>=0){capEl.className='cap'+(CAPS[i][2].length>6?' long':'');CAPS[i][2].forEach(w=>{const s=document.createElement('span');s.textContent=w[0];if(w[2])s.className='a';capEl.appendChild(s);capWords.push(s)})}}
+  if(i<0)return;const[,end,words]=CAPS[i],out=1-seg(t,end,end+.15);
+  capWords.forEach((s,k)=>{const wt=words[k][1],p=easeOut(seg(t,wt-.04,wt+.12)),pop=words[k][2]?back(seg(t,wt-.04,wt+.2)):1;
+    s.style.opacity=p*out;s.style.transform=`translateY(${(1-p)*20}px) scale(${words[k][2]?(t<wt?.6:pop):1})`;s.style.filter=`blur(${(1-p)*6}px)`});
+}
+const vEl=$('vcard');let lastCard=-1,vWords=[];
+function drawCard(t){
+  const i=CARDS.findIndex(c=>t>=c[0]&&t<c[1]&&c[3]);
+  if(i!==lastCard){lastCard=i;vEl.innerHTML='';vWords=[];
+    if(i>=0){const[,,top,txt,times,gold,red,ref]=CARDS[i];vEl.style.top=top+'px';vEl.style.fontSize=(txt.length>60?80:100)+'px';
+      txt.split(' ').forEach((w,k)=>{const s=document.createElement('span');s.textContent=w;if(gold.includes(k))s.classList.add('g');if(red.includes(k))s.classList.add('r');vEl.appendChild(s);vWords.push(s)});
+      if(ref){const r=document.createElement('span');r.className='ref';r.textContent=ref;vEl.appendChild(r)}}}
+  if(i<0){vEl.style.opacity=0;return}
+  const[a,b,,,times]=CARDS[i];vEl.style.opacity=easeOut(seg(t,a,a+.3))*(i===CARDS.length-1?1:1-seg(t,b-.25,b));
+  vWords.forEach((s,k)=>{const on=t>=times[k]-.05;s.classList.toggle('on',on);s.style.transform=on?`scale(${back(seg(t,times[k]-.05,times[k]+.2))})`:''});
+}
+
+function render(t){
+  drawCaption(t);drawCard(t);
+  DUST.forEach(o=>o.c.setAttribute('opacity',.1+.3*(.5+.5*Math.sin(o.p+t*1.3*o.s))));
+  let sx=0,sy=0,rot=0;HITS.forEach(h=>{const d=t-h;if(d>=0&&d<.35){const k=Math.exp(-d*12);sx+=Math.sin(d*90)*20*k;sy+=Math.cos(d*77)*14*k;rot+=Math.sin(d*60)*1.1*k}});
+  const run=(t>17.76&&t<26.4)||(t>38.3);if(run){sx+=Math.sin(t*31)*3;sy+=Math.abs(Math.sin(t*16))*5}
+  $('cam').setAttribute('transform',`translate(${sx} ${sy}) rotate(${rot} 540 960)`);
+  const groups={sBub:0,sMirage:0,sScale:0,sTrack:0,sFork:0};let flash=0;
+  SC.forEach(([id,a,b],k)=>{const g=id.replace(/\d$/,'');if(t>=a&&t<b){const inK=k===0?1:easeOut(seg(t,a,a+.22)),outK=k===SC.length-1?0:ease(seg(t,b-.18,b));
+    groups[g]={x:(1-inK)*320-outK*320,bl:(1-inK)*18+outK*18,y:g==='sFork'&&k===4?(1-inK)*-500:0};if(k>0)flash=Math.max(flash,.4*(1-seg(t,a,a+.16)))}});
+  for(const g in groups){const e=$(g),v=groups[g];e.style.display=v?'':'none';if(v){e.setAttribute('transform',`translate(${v.x} ${v.y||0})`);e.style.filter=v.bl>.3?`blur(${v.bl}px)`:''}}
+  HITS.forEach(h=>{if(t>=h&&t<h+.12)flash=Math.max(flash,.18*(1-seg(t,h,h+.12)))});
+  $('flash').style.opacity=flash;
+
+  /* 1) فقاعات لامعة بتطلع، وبتفرقع مع "الغرور" */
+  if(groups.sBub){BUBS.forEach((b,i)=>{const popd=t>b.pop;const y=b.y-t*b.sp*3;b.c.setAttribute('cx',b.x+Math.sin(t+b.ph)*20);b.c.setAttribute('cy',y);
+      b.c.setAttribute('r',popd?b.r*(1+seg(t,b.pop,b.pop+.1)*.3):b.r);b.c.setAttribute('opacity',popd?1-seg(t,b.pop,b.pop+.12):.9)});
+    POP.forEach(p=>{const b=BUBS[p.b],k=seg(t,b.pop,b.pop+.5);const y=b.y-b.pop*b.sp*3;p.c.setAttribute('cx',b.x+Math.cos(p.a)*p.d*easeOut(k));p.c.setAttribute('cy',y+Math.sin(p.a)*p.d*easeOut(k));p.c.setAttribute('opacity',k>0&&k<1?1-k:0)});}
+
+  /* 2) السراب بيختفي */
+  if(groups.sMirage){const gone=seg(t,5.7,6.6);$('mirage').setAttribute('opacity',1-gone);$('turb').setAttribute('seed',Math.floor(t*12)%50);
+    const w=t*9;WM.g.setAttribute('transform',`translate(${540} ${lerp(1720,1560,seg(t,4.8,10))}) scale(${lerp(1.3,1.0,seg(t,4.8,10))})`);
+    WM.b.setAttribute('transform',`translate(0 ${Math.abs(Math.sin(w))*-6})`);
+    const st=t>6.6?0:Math.sin(w)*20;WM.aL.setAttribute('d',`M-20 -180L-40 -120L${-36+st} -70`);WM.aR.setAttribute('d',`M20 -180L40 -120L${36-st} -70`);}
+
+  /* 3) دنيا صغيرة وآخرة ضخمة، وبعدين "؟" */
+  if(groups.sScale){const big=easeOut(seg(t,13.22,14.0));$('akhira').setAttribute('r',lerp(10,420,big));$('akhiraFill').setAttribute('r',lerp(10,420,big));
+    $('akhira').setAttribute('opacity',seg(t,13.1,13.3));$('tAkhira').setAttribute('opacity',seg(t,13.5,13.8));
+    $('donya').setAttribute('opacity',seg(t,12.2,12.4));$('tDonya').setAttribute('opacity',seg(t,12.3,12.5));
+    const q=t>15.5;$('bigQ').setAttribute('opacity',q?1:0);$('bigQ').setAttribute('transform',`translate(540 1000) scale(${punch(t,15.5,2)}) translate(-540 -1000)`);
+    ['akhira','akhiraFill','donya','tDonya','tAkhira'].forEach(id=>$(id).style.opacity=q?.25:1);}
+
+  /* 4/7/8) المضمار */
+  if(groups.sTrack){const spd=t<17.76?0:(t<26.4?2.2:1.6);
+    DASH.forEach(d=>{const k=(d.k+t*spd*.25)%1,y=lerp(1000,1920,k*k),w=lerp(6,60,k*k),h=lerp(4,90,k*k);d.e.setAttribute('points',`${540-w/2},${y} ${540+w/2},${y} ${540+w/2},${y+h} ${540-w/2},${y+h}`)});
+    SPEED.forEach(s=>{const k=(s.k+t*1.6)%1,r1=lerp(200,900,k),r2=r1+lerp(40,260,k);s.l.setAttribute('x1',540+Math.cos(s.a)*r1);s.l.setAttribute('y1',1000+Math.sin(s.a)*r1*.8);
+      s.l.setAttribute('x2',540+Math.cos(s.a)*r2);s.l.setAttribute('y2',1000+Math.sin(s.a)*r2*.8);s.l.setAttribute('opacity',(t>17.76?.5:0)*k)});
+    const w=t*16;RUN.g.setAttribute('transform',`translate(540 ${1720-Math.abs(Math.sin(w))*24}) scale(1.4)`);
+    const sw=Math.sin(w)*40;RUN.aL.setAttribute('d',`M-20 -180L${-40-sw*.3} -130L${-30-sw} -90`);RUN.aR.setAttribute('d',`M20 -180L${40+sw*.3} -130L${30+sw} -90`);
+    RUN.b.setAttribute('transform',`rotate(${t>17.76?Math.sin(w)*3:0})`);RUN.g.setAttribute('opacity',t<17.76?0:1);
+    $('kSabiqu').setAttribute('opacity',(t>17.76&&t<20.9)?1:0);$('kSabiqu').setAttribute('transform',`translate(540 820) scale(${punch(t,17.76,2.2)}) translate(-540 -820)`);
+    // البوابات: جاية من بعيد وبتعدّي
+    GATES.forEach(g=>{const k=seg(t,g.t0-.9,g.t0+.35);const s=lerp(.08,2.4,k*k*k),y=lerp(1000,2300,k*k*k);
+      g.g.setAttribute('transform',`translate(540 ${y}) scale(${s})`);g.g.setAttribute('opacity',(t>38.3&&k>0&&k<1)?Math.min(1,(1-k)*4):0)});
+    // خط النهاية + الأفق الواسع: "عرضها كعرض السماء والأرض"
+    const fk=seg(t,47.8,49.4);$('finish').setAttribute('transform',`translate(540 ${lerp(1000,2100,fk*fk)}) scale(${lerp(.1,2.5,fk*fk)},${lerp(.05,1.5,fk*fk)})`);$('finish').setAttribute('opacity',(t>47.8&&fk<1)?1:0);
+    const wide=easeOut(seg(t,49.48,52.6));
+    $('trackSun').setAttribute('r',lerp(300,1500,wide));$('trackSun').setAttribute('opacity',lerp(1,.9,wide));
+    $('horizon').setAttribute('stroke-width',lerp(3,10,wide));$('horizon').setAttribute('opacity',.6+.4*wide);
+    $('trackFloor').setAttribute('opacity',1-wide*.6);$('laneLines').setAttribute('opacity',.8*(1-wide*.7));
+  }
+
+  /* 6) طريقين */
+  if(groups.sFork){$('rewind').setAttribute('opacity',(t>26.4&&t<27.6)?(.5+.5*Math.sin(t*20)):0);
+    const bad=seg(t,30.9,31.2),good=seg(t,31.8,32.1);
+    $('signBad').setAttribute('opacity',bad);$('signBad').setAttribute('transform',`translate(240 1060) scale(${back(bad)||.001})`);
+    $('signGood').setAttribute('opacity',good);$('signGood').setAttribute('transform',`translate(840 1060) scale(${back(good)*(t>34.58?1+.06*Math.sin(t*5):1)||.001})`);
+    $('goodGlow').setAttribute('r',230*(1+seg(t,34.58,36)*.6));$('badGlow').setAttribute('opacity',.2*(1-seg(t,34.58,36)*.6));
+    $('goodRoad').setAttribute('stroke',t>34.58?'#E3C66C':'#C9A24E');}
+}
+
+window.renderAt=render;
+document.fonts.ready.then(()=>{
+  const q=new URLSearchParams(location.search);
+  if(q.has('t'))render(+q.get('t'));
+  else{const t0=performance.now();const loop=()=>{render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)};loop()}
+  window.ready=true;
+});
+</script>
+</body>
+</html>
