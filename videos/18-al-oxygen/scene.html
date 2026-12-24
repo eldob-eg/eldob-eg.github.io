@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>يقين 18: الأكسجين</title>
+<!-- الستايل: أشعة X-ray وشاشة مراقبة مستشفى (أخضر على أسود). 500 شباك = 500 حالة، والكهربا بتقطع. -->
+<style>
+:root{--ink:#E6FFF4;--ac:#5CFFB0;--red:#FF5A5A}
+.frame{background:#020706}
+.cap{text-shadow:0 0 22px rgba(92,255,176,.25),0 2px 10px #000}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px);z-index:30}
+.topf{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(180deg,#020706 66%,rgba(2,7,6,0));z-index:29}
+.vig{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 52%,transparent 55%,rgba(0,0,0,.75));z-index:31}
+</style></head><body><div class="frame">
+<svg class="stage" viewBox="0 0 1080 1920">
+<defs>
+  <radialGradient id="lg" cx=".5" cy=".55"><stop offset="0" stop-color="#BDFBE6" stop-opacity=".75"/><stop offset="1" stop-color="#3FB794" stop-opacity=".18"/></radialGradient>
+  <radialGradient id="body"><stop offset="0" stop-color="#8FE8CC" stop-opacity=".20"/><stop offset="1" stop-color="#8FE8CC" stop-opacity="0"/></radialGradient>
+  <filter id="gl" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="2320"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g id="gridbg" stroke="#5CFFB0" stroke-width="1.5" opacity=".07"></g>
+<g id="cam">
+ <g id="xr">
+  <ellipse cx="540" cy="1080" rx="470" ry="560" fill="url(#body)"/>
+  <path d="M470 640Q470 720 380 760Q210 800 170 900L140 1480M610 640Q610 720 700 760Q870 800 910 900L940 1480" fill="none" stroke="#A9F5DC" stroke-width="7" opacity=".45"/>
+  <path d="M482 650V560Q440 520 440 440Q440 330 540 330Q640 330 640 440Q640 520 598 560V650" fill="#8FE8CC" fill-opacity=".10" stroke="#A9F5DC" stroke-width="6" opacity=".5"/>
+  <g id="ribs" fill="none" stroke="#DFFFF4" stroke-width="13" stroke-linecap="round" opacity=".20"></g>
+  <g id="spine" fill="#DFFFF4" opacity=".22"></g>
+  <g id="lungs" filter="url(#gl)"><path id="lL" d="M500 830C440 780 350 850 310 960C270 1080 262 1210 290 1290C320 1330 420 1290 480 1240C510 1200 512 1000 500 830Z" fill="url(#lg)" stroke="#BDFBE6" stroke-width="5"/><path id="lR" d="M580 830C640 780 730 850 770 960C810 1080 818 1210 790 1290C760 1330 660 1290 600 1240C570 1200 568 1000 580 830Z" fill="url(#lg)" stroke="#BDFBE6" stroke-width="5"/></g>
+  <g fill="none" stroke="#5CFFB0" stroke-width="13" stroke-linecap="round" filter="url(#gl)"><path d="M540 640V850"/><path d="M540 850Q520 900 430 930M470 915Q420 1000 380 1010M455 925Q440 1080 390 1130" stroke-width="9"/><path d="M540 850Q560 900 650 930M610 915Q660 1000 700 1010M625 925Q640 1080 690 1130" stroke-width="9"/></g>
+  <g id="o2"></g>
+ </g>
+</g>
+<g id="hosp">
+  <path d="M130 760H950V1500H130Z" fill="#06130F" stroke="#5CFFB0" stroke-width="5" stroke-opacity=".6"/><rect x="430" y="640" width="220" height="120" fill="#06130F" stroke="#5CFFB0" stroke-width="5" stroke-opacity=".6"/>
+  <path id="cross" d="M540 660V740M500 700H580" stroke="#5CFFB0" stroke-width="24"/>
+  <g id="wins"></g>
+  <text id="n500" x="540" y="1220" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="330" fill="#FF5A5A" stroke="#020706" stroke-width="18" paint-order="stroke" filter="url(#gl)">٥٠٠</text>
+  <text id="n500b" x="540" y="1370" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="110" fill="#E6FFF4" stroke="#020706" stroke-width="14" paint-order="stroke">حالة</text>
+</g>
+<g id="mon">
+  <rect x="60" y="1560" width="960" height="250" rx="22" fill="#030D0A" stroke="#5CFFB0" stroke-opacity=".45" stroke-width="3"/>
+  <path id="ecg" fill="none" stroke="#5CFFB0" stroke-width="6" stroke-linejoin="round" filter="url(#gl)"/>
+  <circle id="ecgD" r="11" fill="#E6FFF4" filter="url(#gl)"/>
+  <text id="spo" x="110" y="1625" font-family="Amiri" font-weight="700" font-size="54" fill="#5CFFB0" direction="ltr" text-anchor="start">O₂ 98%</text>
+  <text id="tm" x="970" y="1625" font-family="Amiri" font-weight="700" font-size="64" fill="#FF5A5A" direction="ltr" text-anchor="end"></text>
+</g>
+<rect id="dark" width="1080" height="1920" fill="#000" opacity="0"/>
+</svg><div class="topf"></div><div class="scan"></div><div class="vig"></div></div>
+<script src="../lib/yaqeen.js"></script>
+<script>
+const {seg,ease,easeOut,back,lerp,rng,mk,set,show,punch,shake,L,$}=Y;
+const CAPS=[
+ L('فإحنا@0 في@.68 *نِعَم..@.76',1.9),
+ L('*الأكسجين@2.08 اللي@2.92 إنت@3.08 بتاخده@3.18 ده@3.58',4.2),
+ L('اللي@4.36 هو@5.2 من@5.32 غير@5.74 *مجهود@6.06',6.45),
+ L('اللي@6.54 وإنت@6.92 *نايم@7.14',9.0),
+ L('جهازك@9.54 التنفّسي@10.38 *شغّال@10.84',12.2),
+ L('كان@12.64 فيه@13.48 *غيرك..@13.7',14.0),
+ L('لو@14.14 *الكهربا@15.48 !قطعت@16.14 *دقيقتين@16.54',18.4),
+ L('٥٠٠@18.82 حالة@19.66 !هتموت@19.98',24.4),
+ L('في@25.16 *الحركة@26 اللي@26.44 إنت@26.54 بتعملها@26.62 دي@27.08',28.1),
+ L('٥٠٠@28.3 حالة@29.14 !هتموت@29.44',29.85),
+ L('لو@29.96 الكهربا@30.72 !اتقطعت@31.1 عن@31.36 المبنى@31.48 *دقيقتين@31.9',32.9),
+];
+const DUR=33.0,HITS=[.76,2.08,10.84,16.14,18.82,19.98,28.3,31.1],r=rng(181);
+for(let i=0;i<=18;i++)mk('gridbg','line',{x1:i*60,x2:i*60,y1:0,y2:1920});for(let i=0;i<=32;i++)mk('gridbg','line',{x1:0,x2:1080,y1:i*60,y2:i*60});
+for(let i=0;i<8;i++){const y=800+i*70,w=150+Math.sin(i/7*Math.PI)*120+i*8;mk('ribs','path',{d:`M530 ${y}Q${540-w*1.25} ${y-34} ${540-w-60} ${y+90}`});mk('ribs','path',{d:`M550 ${y}Q${540+w*1.25} ${y-34} ${540+w+60} ${y+90}`})}
+for(let i=0;i<13;i++)mk('spine','rect',{x:512,y:690+i*58,width:56,height:44,rx:12});
+const OX=[...Array(60)].map(()=>{const side=r()<.5?-1:1;return{g:mk('o2','circle',{r:5+r()*6,fill:'#5CFFB0'}),side,k:r(),ex:540+side*(80+r()*160),ey:930+r()*290}});
+const W=[];for(let j=0;j<20;j++)for(let i=0;i<25;i++)W.push({e:mk('wins','rect',{x:157+i*31,y:786+j*35,width:19,height:23,rx:3,fill:'#5CFFB0'}),k:r(),p:r()*6});
+const ME=W[262];
+const OFF1=16.14,OFF2=31.1;
+const powered=t=>(t<OFF1||(t>=24.9&&t<OFF2));
+// نبضة القلب
+const beat=x=>{const p=x%1;return p>.40&&p<.44?18:p<.44?0:p<.47?-(p-.44)/.03*150:p<.50?-150+(p-.47)/.03*220:p<.53?70-(p-.50)/.03*70:p>.62&&p<.74?-34*Math.sin((p-.62)/.12*Math.PI):0};
+function flat(tt){if(tt<OFF1)return 1;if(tt<24.9)return Math.max(0,1-(tt-OFF1)/2.6);if(tt<OFF2)return 1;return Math.max(0,1-(tt-OFF2)/1.1)}
+function render(t){
+  const hosp=(t>=12.5&&t<24.9)||(t>=28.2);show('hosp',hosp);show('cam',!hosp);
+  const s=shake(t,HITS,.8);
+  const br=.5-.5*Math.cos(t/3.1*Math.PI*2);// نَفَس
+  if(!hosp){
+    const lie=ease(seg(t,6.8,7.6))*(1-ease(seg(t,9.2,9.9))),z=kf2(t);
+    set('cam',{transform:s+` translate(540 ${lerp(1020,1060,lie)}) rotate(${-90*lie}) scale(${z*(1-.12*lie)}) translate(-540 -1000)`});
+    const k=1+.09*br;set('lungs',{transform:`translate(540 1060) scale(${k} ${1+.06*br}) translate(-540 -1060)`,opacity:.75+.25*br});
+    OX.forEach(o=>{const k=((t/3.1)+o.k*.45)%1,a=seg(k,.0,.25),b=easeOut(seg(k,.25,.5)),out=seg(k,.55,.95);let x,y;
+      if(k<.25){x=540+Math.sin(o.k*50)*8;y=lerp(420,850,a)}else{x=lerp(540,o.ex,b);y=lerp(850,o.ey,b)}
+      set(o.g,{cx:x,cy:y,opacity:(k<.02?0:1)*(1-out)})});
+  }else{
+    const inn=t<24.9?easeOut(seg(t,12.5,13.7)):1;
+    set('hosp',{transform:s+` translate(540 1100) scale(${t<24.9?lerp(16,1,ease(seg(t,12.5,13.6))):1}) translate(${lerp(-(+ME.e.getAttribute('x')+9),-540,ease(seg(t,12.5,13.6)))} ${lerp(-(+ME.e.getAttribute('y')+11),-1100,ease(seg(t,12.5,13.6)))})`});
+    const pw=powered(t),t0=t<24.9?OFF1:OFF2,flick=(t>t0-.5&&t<t0+.25)?(Math.sin(t*90)>0?1:.25):1;
+    W.forEach(w=>{let o=.55+.45*Math.sin(t*3+w.p),f='#5CFFB0';if(!pw){const d=t-t0,die=t0===OFF1?lerp(.4,7.5,w.k):lerp(.1,1.6,w.k);if(d<die){o=.35+.35*Math.sin(t*14+w.p);f='#FF5A5A'}else{o=.10;f='#FF5A5A'}}w.e.setAttribute('fill',w===ME&&pw?'#fff':f);w.e.setAttribute('opacity',Math.max(.08,o*flick))});
+    const nA=(t>=18.82&&t<24.9)?18.82:(t>=28.3?28.3:null);set('n500',{opacity:nA?1:0,transform:nA?`translate(540 1100) scale(${punch(t,nA,2)*(1+.02*Math.sin(t*7))}) translate(-540 -1100)`:''});
+    const b=nA===18.82?19.66:29.14;set('n500b',{opacity:nA&&t>=b?1:0});
+    set('cross',{opacity:pw?1:.35+.3*Math.sin(t*12),stroke:pw?'#5CFFB0':'#FF5A5A'});
+  }
+  // شاشة المراقبة
+  const X0=90,X1=990,sp=250,per=.92;let d='';for(let x=X0;x<=X1;x+=5){const tt=t-(X1-x)/sp;const y=1720+beat(Math.max(0,tt+9)/per)*flat(tt)*.62;d+=(x===X0?'M':'L')+x+' '+(y+(x===X0?1.5:0)).toFixed(1)}
+  const al=flat(t);const col=al>.5?'#5CFFB0':'#FF5A5A';set('ecg',{d,stroke:col});set('ecgD',{cx:X1,cy:1720+beat((t+9)/per)*al*.62});
+  const sat=Math.round(powered(t)?98:Math.max(0,98-(t-(t<24.9?OFF1:OFF2))*(t<24.9?9:26)));const sp2=$('spo');sp2.textContent=`O₂ ${sat}%`;set(sp2,{fill:sat>90?'#5CFFB0':'#FF5A5A'});
+  let tm='';if(t>=16.54&&t<24.9){const l=Math.max(0,Math.ceil(120-(t-16.54)/8.2*120));tm=`${String(Math.floor(l/60)).padStart(2,'0')}:${String(l%60).padStart(2,'0')}`}else if(t>=31.9)tm='02:00';$('tm').textContent=tm;
+  // قطع النور
+  let dk=0;[OFF1,OFF2].forEach(o=>{const e=t-o;if(e>=0&&e<.5)dk=Math.max(dk,(Math.sin(e*70)>0?.85:.2)*(1-e/.5))});set('dark',{opacity:dk});
+}
+function kf2(t){return Y.kf(t,[[0,1.55],[1.6,1.02],[6.5,1.0],[9.6,1.0],[10.8,1.0],[11.2,1.12],[12.5,1.7],[24.9,1.02],[26,1.0],[26.7,1.22],[28.2,1.3]])}
+Y.start({dur:DUR,endcard:'teal',caps:CAPS,render,fade:.3});
+</script></body></html>

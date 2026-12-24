@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>يقين 19: وما قدروا الله حق قدره</title>
+<!-- الستايل: حبر على ورق كريمي. خط واحد زي جهاز الزلازل، والراجل قاعد عليه: كل ما يتحرم من حاجة الخط يتنطط، ومع ذكر الله يهدا. -->
+<style>
+:root{--ink:#1D2433;--ac:#B3261E;--red:#B3261E}
+.frame{background:#F1E7D2}
+.frame::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(179,38,30,.10) 0 2px,transparent 2px 54px),repeating-linear-gradient(90deg,rgba(179,38,30,.10) 0 2px,transparent 2px 54px)}
+.frame::after{content:'';position:absolute;inset:0;background:radial-gradient(90% 65% at 50% 50%,transparent 50%,rgba(94,62,20,.28));z-index:20}
+.card{position:absolute;left:70px;right:70px;top:640px;text-align:center;font:700 118px/1.6 Amiri;color:var(--ink);z-index:25}
+.card span{display:inline-block;margin:0 12px;opacity:.12}
+.card small{display:block;font:400 46px Amiri;opacity:.7}
+</style></head><body><div class="frame">
+<svg class="stage" viewBox="0 0 1080 1920">
+<defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+<g id="cam">
+  <g id="things" filter="url(#ink)" fill="none" stroke="#1D2433" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></g>
+  <g filter="url(#ink)"><path id="tr" fill="none" stroke="#1D2433" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path id="trR" fill="none" stroke="#B3261E" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <g id="man" filter="url(#ink)" fill="none" stroke="#1D2433" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><circle id="mh" r="44" fill="#F1E7D2"/><path id="mk" d="M-44 -6Q-40 -46 0 -48Q40 -46 44 -6Z" fill="#1D2433"/><path id="mb"/><path id="ma"/></g>
+  <g id="qs" font-family="Amiri" font-weight="700" fill="#B3261E" text-anchor="middle"></g>
+  <path id="heart" d="M540 1500C300 1330 210 1180 270 1070C330 970 480 990 540 1110C600 990 750 970 810 1070C870 1180 780 1330 540 1500" fill="none" stroke="#B3261E" stroke-width="16" stroke-linecap="round" filter="url(#ink)"/>
+</g></svg>
+<div class="card" id="c1"></div><div class="card" id="c2" style="top:560px"></div></div>
+<script src="../lib/yaqeen.js"></script>
+<script>
+const {seg,ease,easeOut,back,lerp,rng,mk,set,show,punch,shake,draw,L,$}=Y;
+const CAPS=[
+ L('قاعدين@4.6 *بس@5.2 كده..@5.5 الواحد@5.78 فينا@6.08 قاعد@6.3',6.5),
+ L('كل@6.6 ما@6.92 ييجي@7.12 *يتحرم@7.46 من@8.28 شوية@8.4 *رزق@8.66',8.95),
+ L('*يتنطّط@9.02 !ويشُكّ@9.6',11.0),
+ L('يتحرم@11.24 من@11.84 شوية@11.98 *أمن@12.34 *يتنطّط@12.72 !ويشُكّ@13.28',14.1),
+ L('يتحرم@14.32 من@14.92 شوية@15.06 *هوا@15.46 *يتنطّط@15.94 !ويشُكّ@16.42',16.75),
+ L('دايمًا@16.8 كده@17.32 !بتشُكّ@17.78 في@18.42 *ربك@18.62',19.3),
+ L('ما@19.48 فيش@20.08 *اطمئنان@20.26 بيه@20.7 أبدًا@20.78',21.0),
+ L('مع@21.06 إن@21.24 ما@21.4 فيش@21.56 حد@21.8 أولى@21.98 *بالطمأنينة@22.5 بيه@23.36',23.6),
+ L('إلا@23.64 *الله@24.2 عزّ@25.32 وجلّ@26.34',26.6),
+];
+const DUR=29.9,HITS=[9.02,9.6,12.72,13.28,15.94,16.42,17.78];
+const card=(id,ws,ref)=>{const e=$(id);ws.forEach(([w,t,c])=>{const s=document.createElement('span');s.textContent=w;s._t=t;if(c)s.style.color='var(--ac)';e.appendChild(s)});const m=document.createElement('small');m.textContent=ref;e.appendChild(m);return[...e.querySelectorAll('span')]};
+const K1=card('c1',[['﴿وَمَا',0],['قَدَرُوا',.86,1],['اللَّهَ',1.36],['حَقَّ',1.52],['قَدْرِهِ﴾',3.18,1]],'سورة الزمر: ٦٧');
+const K2=card('c2',[['﴿أَلَا',26.66],['بِذِكْرِ',26.96],['اللَّهِ',27.34,1],['تَطْمَئِنُّ',27.56,1],['الْقُلُوبُ﴾',29.0,1]],'سورة الرعد: ٢٨');
+// الحاجات اللي بيتحرم منها
+const TH=[{t0:6.7,cut:8.66,end:11.0,d:[900,850,800,750,700].map((y,i)=>`M430 ${y}A110 34 0 0 0 650 ${y}V${y-40}A110 34 0 0 0 430 ${y-40}V${y}M430 ${y-40}A110 34 0 0 1 650 ${y-40}`),drop:3,q:[9.6]},
+ {t0:11.1,cut:12.34,end:14.1,d:['M430 790H650V960H430Z','M540 850V900','M470 790V720Q470 650 540 650Q610 650 610 720V790'],drop:2,q:[13.28]},
+ {t0:14.2,cut:15.46,end:16.8,d:['M400 740H620Q690 740 690 690Q690 640 640 640Q600 640 600 680','M380 810H740','M430 880H650Q710 880 710 925Q710 965 670 965Q640 965 640 935'],drop:1,q:[16.42]}];
+TH.forEach(o=>{o.g=mk('things','g');o.p=o.d.map(d=>mk(o.g,'path',{d}))});
+const Q=[[9.6,300,1000,150],[9.75,800,900,110],[13.28,800,1010,160],[13.45,280,900,120],[16.42,300,980,170],[17.78,540,860,240],[17.9,250,960,150],[18.05,840,980,160],[18.3,400,740,110],[18.45,700,720,120]].map(([t,x,y,s])=>({t,x,y,e:mk('qs','text',{'font-size':s},'؟')}));
+const BASE=1400,PX=540,SP=300;
+const env=t=>{let a=0;[[9.02,10.9,1],[12.72,14.1,1.1],[15.94,16.8,1.1],[16.8,19.4,1.5],[19.4,23.5,.75]].forEach(([s,e,m])=>{if(t>=s&&t<e)a=Math.max(a,m*(e-s>3&&s>19?1-(t-s)/(e-s):Math.min(1,(t-s)*8)*Math.max(.35,1-(t-s)/(e-s)*.6)))});return a};
+const sig=t=>{const a=env(t);if(a<=0)return 6*Math.sin(t*2);return a*120*(Math.sin(t*23)*.6+Math.sin(t*41+1)*.4+Math.sin(t*9)*.25)};
+function render(t){
+  set('cam',{transform:shake(t,HITS,.9)});
+  // كروت الآيات
+  [[K1,'c1',0,4.35],[K2,'c2',26.5,99]].forEach(([w,id,a,b])=>{const e=$(id);e.style.opacity=seg(t,a-.01,a+.25)*(1-seg(t,b-.3,b));w.forEach(s=>{const k=easeOut(seg(t,s._t-.05,s._t+.25));s.style.opacity=.12+.88*k;s.style.transform=`scale(${1+.18*Math.sin(k*Math.PI)})`})});
+  // الخط: يتكتب من أول الفيديو
+  const y0=BASE,end=seg(t,26.6,27.5);let d='',dr='',pen=false;
+  const xL=0,xR=PX;for(let x=xL;x<=xR;x+=4){const tt=t-(xR-x)/SP;if(tt<0)continue;const y=y0+sig(tt),hot=env(tt)>.2;d+=(d?'L':'M')+x+' '+y.toFixed(1);if(hot){dr+=(pen?'L':'M')+x+' '+y.toFixed(1);pen=true}else pen=false}
+  for(let x=xR+4;x<=1080;x+=12)d+=(d?'L':'M')+x+' '+(y0+sig(t)*Math.exp(-(x-xR)/60));
+  set('tr',{d:d||'M0 0',opacity:1-end});set('trR',{d:dr||'M0 0',opacity:1-end});
+  // الراجل قاعد على الخط
+  const a=env(t),hop=a>0?Math.abs(Math.sin(t*15))*150*Math.min(1,a):0,my=y0+sig(t)*.3-hop-6,rot=a?Math.sin(t*19)*14*a:0,calm=seg(t,23.5,24.4);
+  const vis=seg(t,4.2,4.7)*(1-end);set('man',{transform:`translate(${PX} ${my}) rotate(${rot}) scale(1.35)`,opacity:vis});
+  set('mh',{transform:`translate(0 ${-176+4*Math.sin(t*2)})`});set('mk',{transform:`translate(0 ${-176+4*Math.sin(t*2)}) rotate(${a?0:-3})`});
+  set('mb',{d:hop>20?'M0 -130V-50M0 -50L-46 -14L-66 30M0 -50L46 -14L66 30':'M0 -130V-14M0 -14L-70 -10L-20 -2M0 -14L70 -10L20 -2'});
+  set('ma',{d:a>.15?`M0 -110L-60 -140L-84 ${-200+Math.sin(t*22)*24}M0 -110L60 -140L84 ${-200-Math.sin(t*22)*24}`:calm>0?`M0 -110L${lerp(-46,-40,calm)} ${lerp(-70,-84,calm)}L${lerp(-40,-14,calm)} ${lerp(-24,-112,calm)}M0 -110L${lerp(46,40,calm)} ${lerp(-70,-84,calm)}L${lerp(40,14,calm)} ${lerp(-24,-112,calm)}`:'M0 -110L-46 -70L-40 -24M0 -110L46 -70L40 -24'});
+  TH.forEach(o=>{const k=seg(t,o.t0,o.t0+.6)*(1-seg(t,o.end-.2,o.end));show(o.g,k>0);if(k<=0)return;o.g.setAttribute('opacity',Math.min(1,k*2));o.p.forEach((p,i)=>{draw(p,seg(t,o.t0+i*.12,o.t0+.5+i*.12));const c=i>=o.drop-(o.drop===1?0:0)?easeOut(seg(t,o.cut,o.cut+.5)):0;p.setAttribute('transform',c?`translate(${c*420} ${-c*260}) rotate(${c*50} 540 780)`:'');if(c)p.style.opacity=1-c})});
+  Q.forEach(q=>{const k=back(seg(t,q.t,q.t+.25))*(1-seg(t,q.t<17?q.t+1.0:20.8,q.t<17?q.t+1.3:21.4));set(q.e,{transform:`translate(${q.x} ${q.y}) scale(${Math.max(.001,k)}) rotate(${Math.sin(t*6+q.x)*12})`})});
+  draw('heart',ease(seg(t,26.9,29.0)));const pl=t>29?1+.05*Math.sin((t-29)*8):1;set('heart',{transform:`translate(540 1250) scale(${pl}) translate(-540 -1250)`,fill:'#B3261E','fill-opacity':.16*seg(t,28.9,29.4)});
+}
+Y.start({dur:DUR,endcard:'plum',caps:CAPS,render});
+</script></body></html>

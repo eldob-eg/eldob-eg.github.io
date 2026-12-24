@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>يقين 22: لاخترت أن أكون رمادًا</title>
+<!-- الستايل: أبيض وأسود بس. الشاشة نصين (جنة / نار) والواحد واقف على الخط، وكل حاجة بتتفتت رماد (جزيئات على canvas). -->
+<style>
+:root{--ink:#151515;--ac:#fff;--red:#fff}
+.frame{background:#CFCCC7}
+.wm .n{color:#4A4743}.wm svg path[fill="var(--ac)"]{fill:#151515}
+.cap .a,.cap .r{background:#151515;color:#fff;padding:0 20px;border-radius:6px}
+canvas{position:absolute;inset:0}
+.gr{position:absolute;inset:0;background:radial-gradient(90% 65% at 50% 55%,transparent 55%,rgba(0,0,0,.28));z-index:20}
+</style></head><body><div class="frame">
+<svg class="stage" viewBox="0 0 1080 1920">
+<defs><clipPath id="cl"><rect id="clL" x="0" y="0" width="540" height="1920"/></clipPath><clipPath id="cr"><rect id="clR" x="540" y="0" width="540" height="1920"/></clipPath></defs>
+<g id="cam">
+ <g id="split"><rect id="wh" y="560" height="1360" fill="#fff"/><rect id="bk" y="560" height="1360" fill="#0B0B0B"/>
+  <text id="tJ" y="980" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="220" fill="#111">جنة</text><text id="tN" y="980" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="220" fill="#fff">نار</text>
+  <g clip-path="url(#cl)"><g id="fB"></g></g><g clip-path="url(#cr)"><g id="fW"></g></g></g>
+ <g id="icons"></g>
+ <g id="doors"><g id="dW"><path d="M0 0V-460Q0 -600 150 -640Q300 -600 300 -460V0Z" fill="#fff"/><path d="M150 -640V0" stroke="#CFCCC7" stroke-width="6"/><text x="150" y="-250" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="100" fill="#111">الجنة</text></g>
+  <g id="dK"><path d="M0 0V-460Q0 -600 150 -640Q300 -600 300 -460V0Z" fill="#0B0B0B"/><path d="M150 -640V0" stroke="#3A3A3A" stroke-width="6"/><text x="150" y="-250" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="100" fill="#fff">النار</text></g></g>
+</g></svg>
+<canvas id="cv" width="1080" height="1920"></canvas><div class="gr"></div></div>
+<script src="../lib/yaqeen.js"></script>
+<script>
+const {seg,ease,easeOut,easeIn,back,lerp,rng,mk,set,show,punch,shake,L,$}=Y;
+const CAPS=[
+ L('يعني@0 *فكرة@.12 بس@.46 والله@.82 يا@1.52 جماعة@1.64',1.72),
+ L('الفكرة@1.76 دي@1.96 لو@2.08 قعدنا@2.14 *نتخيّلها@2.34',4.0),
+ L('فكرة@4.44 إن@5.04 احنا@5.52 علينا@5.92 *حساب@6.16 يوم@6.42 *القيامة@6.62',7.9),
+ L('وهتقف@8.12 للحظة@8.72 مش@9.28 عارف@9.84',10.3),
+ L('إنت@10.34 في@10.5 *جنة@10.62 ولا@10.78 في@10.86 *نار@10.98',14.2),
+ L('لو@14.66 بس@15.26 ما@15.7 فكرناش@15.86 في@16.84 أي@16.96 حاجة@17.04 غير@17.12 الفكرة@17.26 *دي@17.64',18.3),
+ L('دي@18.52 *تنغّص@18.94 الحياة@19.32 والله@19.7',19.95),
+ L('ولذلك@20 جاء@20.78 عن@21.26 بعض@21.36 *السلف@21.56 أنه@21.84 قال:@22.04',22.15),
+ L('لو@22.18 قيل@23.1 لي@23.4 يوم@23.54 *القيامة@23.72',25.3),
+ L('تختار@25.54 أن@26.14 تعرف@26.24 *منزلك@26.74 من@27.18 الجنة@27.36 أو@27.76 النار@28.02',28.35),
+ L('أو@28.4 أن@28.72 تكون@28.86 *رمادًا@29.18',30.3),
+ L('لاخترتُ@30.54 أن@31.26 أكون@31.54 *رمادًا@31.94',34.2),
+];
+const DUR=34.2,HITS=[.12,6.16,10.62,10.98,18.94,29.18,31.94],r=rng(221);
+const X=$('cv').getContext('2d');
+// نقط من شكل مرسوم
+function pts(fn,step=6){const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';fn(x);const d=x.getImageData(0,0,1080,1920).data,o=[];for(let j=0;j<1920;j+=step)for(let i=0;i<1080;i+=step)if(d[(j*1080+i)*4+3]>120)o.push({x:i,y:j,r:r(),q:r(),a:r()*6.28});return o}
+const txt=(s,sz,y)=>x=>{x.font=`700 ${sz}px Amiri`;x.textAlign='center';x.direction='rtl';x.fillText(s,540,y)};
+let P=null;
+const man=x=>{x.translate(540,1560);x.scale(2.1,2.1);x.beginPath();x.moveTo(-52,0);x.bezierCurveTo(-58,-100,-46,-190,-28,-224);x.lineTo(28,-224);x.bezierCurveTo(46,-190,58,-100,52,0);x.fill();x.beginPath();x.arc(0,-262,38,0,7);x.fill();x.lineWidth=26;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(-28,-212);x.lineTo(-42,-150);x.lineTo(-38,-90);x.moveTo(28,-212);x.lineTo(42,-150);x.lineTo(38,-90);x.stroke()};
+function build(){P={fikra:pts(txt('فكرة',430,1180)),hisab:pts(txt('حساب',400,1180)),qala:pts(txt('السلف',360,1180)),man:pts(man,6),pile:pts(x=>{x.beginPath();x.moveTo(300,1560);x.quadraticCurveTo(430,1470,540,1380);x.quadraticCurveTo(650,1470,780,1560);x.fill()},6),amb:[...Array(260)].map(()=>({x:r()*1080,y:r()*1920,r:r(),q:r()}))}}
+// in: تجميع 0→1 ، out: تفتّت 0→1
+function draw(p,t,inn,out,col='#151515',size=6,dir=1){X.fillStyle=col;for(const o of p){const ki=easeOut(Math.max(0,Math.min(1,inn*1.7-o.r*.7))),e=dir>0?o.x/1080:1-o.x/1080,ko=Math.max(0,Math.min(1,out*2.1-e*.8-o.r*.3));if(ki<=0||ko>=1)continue;
+  const a=o.a+t*.8,dx=(1-ki)*Math.cos(a)*(260+o.q*520)+ko*ko*dir*(-1)*(260+o.q*620)+Math.sin(t*3+o.a)*ko*50,dy=(1-ki)*Math.sin(a)*(260+o.q*520)-ko*(120+o.q*520)+Math.sin(t*4+o.a)*ko*40;
+  X.globalAlpha=ki*(1-ko)*(ko>0||ki<1?.85:1);const s=size*(1-ko*.5);X.fillRect(o.x+dx,o.y+dy,s,s)}X.globalAlpha=1}
+const FB=Y.person($('fB'),{robe:'#111',skin:'#111',kufi:'#111',beard:null,face:false,shadow:0}),FW=Y.person($('fW'),{robe:'#fff',skin:'#fff',kufi:'#fff',beard:null,face:false,shadow:0});
+// حاجات الدنيا اللي بتشغلنا
+const IC=[['M-60 -110H60V110H-60ZM-14 86H14',220,820],['M-100 -60H100V60H-100ZM0 -30A30 30 0 1 0 1 -30',850,800],['M-120 40V0L-80 -10L-50 -60H50L85 -10L120 0V40ZM-70 40A24 24 0 1 0 -69 40M70 40A24 24 0 1 0 71 40',230,1500],['M0 -90A90 90 0 1 0 1 -90M-40 -20L0 -50L40 -20L26 28H-26Z',860,1480],['M-100 90V-10L0 -100L100 -10V90ZM-24 90V20H24V90',180,1160],['M-90 -80H90V40H-90ZM-40 90H40M0 40V90',900,1150]].map(([d,x,y],i)=>({g:mk('icons','path',{d,fill:'none',stroke:'#151515','stroke-width':10,'stroke-linecap':'round','stroke-linejoin':'round'}),x,y,t:16+i*.27}));
+function render(t){
+  if(!P)build();X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,1080,1920);
+  const sh=shake(t,HITS,1.1);set('cam',{transform:sh});
+  // رماد طاير في الجو
+  const dens=t>28?1:.45;X.fillStyle='#3B3835';P.amb.forEach(a=>{if(a.r>dens)return;const y=((a.y+t*(26+a.q*60))%2000)-40,x=a.x+Math.sin(t*.8+a.q*9)*50;X.globalAlpha=.16+.35*a.q;X.fillRect(x,y,3+a.q*6,3+a.q*5)});X.globalAlpha=1;
+  if(t<4.5)draw(P.fikra,t,t<.05?1:Math.max(.85,seg(t,0,.5)),seg(t,2.9,4.4));
+  if(t>4.5&&t<8.3)draw(P.hisab,t,seg(t,5.2,6.3),seg(t,7.0,8.2));
+  // نصين
+  const sp=t>=8.1&&t<14.7;show('split',sp);if(sp){const op=easeOut(seg(t,8.1,8.9)),cl=ease(seg(t,14.2,14.7));const sway=540+Math.sin(t*2.1)*lerp(0,120,seg(t,9.3,11))*(1-seg(t,13.4,14.2))+Math.sin(t*31)*6*seg(t,11.2,13.6);
+    const mid=sway;set('wh',{x:lerp(-1080,0,op)-cl*1100+0,width:Math.max(0,mid)});set('bk',{x:lerp(2160,mid,op)+cl*1100,width:Math.max(0,1080-mid)});set('clL',{x:mid-2000,width:2000});set('clR',{x:mid,width:2000});
+    const o=seg(t,8.6,9)*(1-cl),z=lerp(1.5,2.3,ease(seg(t,11,14)));[FB,FW].forEach(f=>f.up({x:540,y:1780+(z-1.5)*60,s:z,pose:'rest',op:o,bob:0}));
+    set('tJ',{x:mid/2,opacity:t>10.62?1-cl:0,transform:`translate(${mid/2} 900) scale(${punch(t,10.62,1.8)}) translate(${-mid/2} -900)`});const nx=(mid+1080)/2;set('tN',{x:nx,opacity:t>10.98?1-cl:0,transform:`translate(${nx} 900) scale(${punch(t,10.98,1.8)}) translate(${-nx} -900)`})}
+  // حاجات بتتمسح، والفكرة تفضل
+  const ic=t>=14.6&&t<20.1;show('icons',ic);if(ic){IC.forEach((c,i)=>{const k=back(seg(t,14.6+i*.09,15+i*.09)),o=easeIn(seg(t,c.t,c.t+.6));set(c.g,{transform:`translate(${c.x+Math.sin(t*2+i)*14-o*200} ${c.y+Math.cos(t*2+i)*14-o*160}) scale(${Math.max(.001,k*(1-o*.5))}) rotate(${o*40})`,opacity:1-o})})
+    X.save();X.translate(540,1160);const s=t>17.64?punch(t,17.64,1.25):1,j=t>18.9?Math.sin(t*50)*7:0;X.scale(.62*s,.62*s);X.translate(-540+j,-1060);draw(P.fikra,t,seg(t,14.8,15.8),0);X.restore()}
+  if(t>=20&&t<25.4)draw(P.qala,t,seg(t,20,21.4),seg(t,24.1,25.3),'#151515',6);
+  // بابين واختيار تالت
+  const dr=t>=25.3&&t<31;show('doors',dr);if(dr){const a=back(seg(t,25.45,25.95)),b=back(seg(t,25.6,26.1)),f=seg(t,30.3,31);set('dW',{transform:`translate(730 1560) scale(${Math.max(.001,a)}) `,opacity:(1-f)});set('dK',{transform:`translate(50 1560) scale(${Math.max(.001,b)})`,opacity:(1-f)});
+    if(t>28.6)draw(P.pile,t,seg(t,28.7,29.4),0,'#4A4743',7)}
+  if(t>=25.5&&t<28.75){X.save();X.translate(540,1560);X.scale(.62,.62);X.translate(-540,-1560);draw(P.man,t,seg(t,25.5,26.1),seg(t,28.3,28.75));X.restore()}
+  // "أكون رمادًا": الراجل بيتفتت
+  if(t>=30.5){X.save();X.translate(540,1620);X.scale(1.4,1.4);X.translate(-540,-1560);draw(P.man,t,seg(t,30.5,31.1),seg(t,31.94,34.6)*.92,'#151515',6);X.restore()}
+}
+Y.start({dur:DUR,endcard:'navy',caps:CAPS,render});
+</script></body></html>
