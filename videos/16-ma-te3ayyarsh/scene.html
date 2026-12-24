@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>يقين 16: ما تعيّرش أخوك</title>
+<!-- فيديو 16: "يا عم انشغل بنفسك... ما تعيّرش أخوك". ثيم: teal
+     عدسة على الناس بتلف عليك، صباع بيشاور وتلاتة راجعين عليك، لفّة قدر، درع "القدر" بيتكسر، واتنين إيد على كتف.
+     الكلام متفرّغ بـ Whisper ومتراجع على ترجمة الفيديو الأصلي. ?t=ثانية بيرسم فريم واحد. -->
+<style>
+@font-face{font-family:Ruqaa;src:url(../../video-brand/fonts/aref-ruqaa-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(../../video-brand/fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(../../video-brand/fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#000}
+.frame{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(120% 70% at 50% 42%,#103538,#04100F 75%)}
+svg.stage{position:absolute;inset:0}
+#topfade{position:absolute;left:0;right:0;top:0;height:600px;background:linear-gradient(180deg,rgba(2,10,10,.9),rgba(2,10,10,.4) 60%,transparent)}
+.wm{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:13px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.wm svg{width:65px;height:65px;overflow:visible}
+.wm .w{font:700 44px Amiri;color:#EAF4F2;line-height:1}
+.wm .s{width:1px;height:42px;background:#EAF4F2;opacity:.35}
+.wm .n{font:700 34px Ruqaa;color:#86DCDC;line-height:1}
+.cap{position:absolute;top:285px;left:60px;right:60px;text-align:center;font:700 74px/1.45 Amiri;color:#EAF4F2;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.cap.long{font-size:64px}
+.cap span{display:inline-block;margin:0 8px}
+.cap .a{color:#E8C26A;text-shadow:0 0 22px rgba(232,194,106,.55),0 2px 10px rgba(0,0,0,.7)}
+#flash{position:absolute;inset:0;background:#F2FFFD;opacity:0;pointer-events:none}
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="frame">
+<svg class="stage" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="goldG"><stop offset="0" stop-color="#E8C26A" stop-opacity=".55"/><stop offset="1" stop-color="#E8C26A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="aquaG"><stop offset="0" stop-color="#86DCDC" stop-opacity=".45"/><stop offset="1" stop-color="#86DCDC" stop-opacity="0"/></radialGradient>
+    <clipPath id="lensClip"><circle id="lensC" r="170"/></clipPath>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g id="dust"></g>
+  <g id="cam">
+    <!-- 1-2) العدسة: على الناس، وبعدين عليك -->
+    <g id="sLens">
+      <rect y="1560" width="1080" height="360" fill="#0A2427"/>
+      <g id="people"></g>
+      <g id="heroL"></g>
+      <g id="lens">
+        <circle r="170" fill="#86DCDC" opacity=".08"/>
+        <circle r="170" fill="none" stroke="#E8C26A" stroke-width="14" filter="url(#glow)"/>
+        <path d="M120 120L260 260" stroke="#E8C26A" stroke-width="34" stroke-linecap="round"/>
+      </g>
+      <g id="mirrorSpots"></g>
+    </g>
+    <!-- 3-4) الصباع -->
+    <g id="sHand">
+      <g id="brother"></g>
+      <g id="hand" transform="translate(540 1150)">
+        <circle id="backGlow" cx="60" cy="40" r="200" fill="url(#goldG)" opacity="0"/>
+        <path d="M-80 -60H-300Q-330 -60 -330 -30Q-330 0 -300 0H-90" fill="#C99A78" stroke="#8E6A50" stroke-width="5"/>
+        <rect x="-110" y="-80" width="240" height="220" rx="60" fill="#C99A78" stroke="#8E6A50" stroke-width="5"/>
+        <g id="curled" stroke="#8E6A50" stroke-width="5" fill="#B8876A">
+          <rect x="-100" y="10" width="200" height="44" rx="22"/><rect x="-96" y="56" width="190" height="42" rx="21"/><rect x="-90" y="100" width="176" height="40" rx="20"/>
+        </g>
+        <path d="M90 -60Q170 -40 150 30" fill="none" stroke="#8E6A50" stroke-width="40" stroke-linecap="round"/>
+        <path d="M90 -60Q170 -40 150 30" fill="none" stroke="#C99A78" stroke-width="30" stroke-linecap="round"/>
+        <rect x="-120" y="120" width="260" height="200" rx="30" fill="#E7E1D3"/>
+        <g id="backArrows" fill="none" stroke="#E8C26A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"></g>
+      </g>
+    </g>
+    <!-- 5) قدر الله -->
+    <g id="sQadar">
+      <circle cx="540" cy="1000" r="560" fill="url(#aquaG)" opacity=".7"/>
+      <g id="scroll" transform="translate(540 1000)">
+        <rect id="paper" x="-330" y="-40" width="660" height="80" fill="#F2EAD6"/>
+        <rect x="-370" y="-80" width="40" height="160" rx="18" fill="#C9A24E" id="rollL"/>
+        <rect x="330" y="-80" width="40" height="160" rx="18" fill="#C9A24E" id="rollR"/>
+        <text id="qadarT" y="34" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="130" fill="#0E3A33">قدر الله</text>
+      </g>
+      <g id="rays5" stroke="#E8C26A" stroke-width="4" stroke-linecap="round" opacity=".6"></g>
+    </g>
+    <!-- 6) ما عيّرته: الإيد على القلب -->
+    <g id="sHeart">
+      <g id="heroH"></g>
+      <path id="heartIcon" d="M0 40C-40 10 -70 -14 -70 -40A34 34 0 0 1 0 -54A34 34 0 0 1 70 -40C70 -14 40 10 0 40Z" fill="#E8C26A" filter="url(#glow)"/>
+    </g>
+    <!-- 7) مش حجة: درع القدر بيتكسر -->
+    <g id="sShield">
+      <g id="sinner"></g>
+      <g id="shield" transform="translate(620 1250)">
+        <path id="shL" d="M0 -230L-170 -170V10Q-170 150 0 220Z" fill="#0E3A33" stroke="#86DCDC" stroke-width="6"/>
+        <path id="shR" d="M0 -230L170 -170V10Q170 150 0 220Z" fill="#0E3A33" stroke="#86DCDC" stroke-width="6"/>
+        <text y="20" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="70" fill="#EAF4F2">القدر</text>
+      </g>
+      <g id="arrowYou"><path d="M900 820Q760 900 560 1120" fill="none" stroke="#E8C26A" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/><path d="M560 1120L620 1060M560 1120L640 1110" stroke="#E8C26A" stroke-width="12" stroke-linecap="round"/></g>
+      <text id="kAna" x="540" y="900" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="170" fill="#E8C26A" filter="url(#softglow)">طب أنا؟</text>
+    </g>
+    <!-- 8) ما تعيّرش أخوك -->
+    <g id="sEnd">
+      <circle cx="540" cy="1250" r="600" fill="url(#goldG)" opacity=".5"/>
+      <g id="pairA"></g><g id="pairB"></g>
+      <path id="shoulderArm" class="ln" stroke="#E7E1D3" stroke-width="26"/>
+      <text id="kEnd" x="540" y="860" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="150" fill="#E8C26A" filter="url(#softglow)">ما تعيّرش أخوك</text>
+    </g>
+  </g>
+</svg>
+<div id="flash"></div>
+<div id="topfade"></div>
+<div class="wm">
+  <svg viewBox="0 0 100 100">
+    <path d="M50 4v8" fill="none" stroke="#EAF4F2" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="50" cy="15" r="3" fill="none" stroke="#EAF4F2" stroke-width="2.2"/>
+    <path d="M30 92V52Q30 30 50 20Q70 30 70 52V92M24 92h52" fill="none" stroke="#EAF4F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50 44C57 55 59 61 59 66A9 9 0 0 1 41 66C41 61 43 55 50 44Z" fill="#86DCDC" style="filter:drop-shadow(0 0 3px #86DCDC) drop-shadow(0 0 9px #86DCDC)"/>
+  </svg>
+  <div class="w">يَقين</div><div class="s"></div><div class="n">إسلام الفرماوي</div>
+</div>
+<div class="cap" id="cap"></div>
+</div>
+
+<script>
+const C=(a,b,ws)=>[a,b,ws];
+const CAPS=[
+ C(0.00,1.40,[['يا',0.0],['عم',0.08],['انشغل',0.3,1],['بنفسك',0.46,1],['يا',0.88],['عم',0.9]]),
+ C(1.95,3.80,[['انت',2.0],['مركّز',2.52,1],['ليه',2.88],['على',3.0],['الناس؟',3.08]]),
+ C(5.10,6.28,[['مركّز',5.16],['ليه',5.88],['على',5.96],['الناس؟',6.02,1]]),
+ C(6.29,7.80,[['انشغل',6.3,1],['بنفسك',6.42,1]]),
+ C(7.95,9.36,[['يبقى',8.0],['انت',8.66,1],['اللي',8.75],['تعيّر',8.84,1]]),
+ C(9.37,11.02,[['انت',9.38],['رايح',10.0],['تعيّر',10.1,1],['أخوك',10.2],['بالمعصية',10.34]]),
+ C(11.03,13.20,[['انت',11.04],['أصلًا',11.66],['شاغل',12.0,1],['نفسك',12.12],['بيه',12.28]]),
+ C(13.90,15.22,[['يبقى',13.98],['انت',14.7,1],['اللي',14.78],['تعيّر',14.86,1]]),
+ C(15.23,17.50,[['ثانيًا:',15.24],['كأنك',15.76],['لم',16.82],['تلمح',16.98,1]]),
+ C(17.51,21.20,[['قدر',17.52,1],['الله',19.72,1],['في',19.88],['تلك',20.22],['المعصية',20.62]]),
+ C(21.80,23.40,[['اللي',21.86],['بتعيّره',22.22],['بيها',22.68],['دي',22.8]]),
+ C(25.10,27.38,[['ولو',25.16],['تلمّحت',25.88,1],['قدر',26.34],['الله',26.72],['فيها',26.9]]),
+ C(27.39,29.50,[['ما',27.4],['عيّرته',28.56,1]]),
+ C(30.15,32.30,[['خلّي',30.2],['بالك..',30.92],['مش',31.22],['بقول',31.32],['إن',31.5],['هو',31.66],['يحتجّ',31.78,1]]),
+ C(32.31,34.30,[['هو',32.32],['هييجي',33.44],['يقول',33.78],['له',34.04],['إيه؟',34.12]]),
+ C(34.31,36.26,[['ما',34.32],['تبصّش',34.96],['للقدر',35.34,1],['ولا',35.78],['حاجة',35.88]]),
+ C(36.27,37.26,[['انت',36.28],['اللي',36.52],['عامل',36.68,1],['المعصية',36.84]]),
+ C(38.90,40.80,[['ما',38.94],['تعيّرش',39.66,1],['أخوك',40.22,1]]),
+ C(41.55,43.95,[['وتَرى',41.62],['في',42.34],['ذلك',42.5],['فعل',42.68],['الله',43.1,1],['عزّ',43.28],['وجل',43.64]]),
+ C(43.96,45.60,[['فما',43.98],['تعيّروهوش',44.96,1]]),
+];
+const DUR=46.2;
+const SC=[['sLens',0,7.9],['sHand',7.9,15.2],['sQadar',15.2,25.1],['sHeart',25.1,30.1],['sShield',30.1,38.9],['sEnd',38.9,46.2]];
+const HITS=[0.3,2.52,6.3,8.84,10.1,12.0,14.86,16.98,19.72,28.56,31.78,35.34,36.68,37.94,39.66,44.96];
+
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const easeOut=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,m)=>a+(b-a)*m;
+let seed=161;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const mk=(p,tag,a={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;p.appendChild(e);return e};
+const punch=(t,t0,from=1.6)=>t<t0?from:lerp(from,1,easeOut(seg(t,t0,t0+.22)));
+
+/* شخص واقف (رسم مسطّح) بأوضاع إيد */
+function person(parent,{robe='#E7E1D3',skin='#C99A78',kufi=true,spot=false}={}){
+  const g=mk(parent,'g',{});
+  mk(g,'ellipse',{cx:0,cy:4,rx:70,ry:14,fill:'#000',opacity:.3});
+  mk(g,'path',{d:'M-52 0C-58 -100 -46 -190 -28 -224L28 -224C46 -190 58 -100 52 0Z',fill:robe});
+  if(spot)mk(g,'circle',{cx:-6,cy:-150,r:18,fill:'#1A0A10',stroke:'#E0675E','stroke-width':3});
+  const aL=mk(g,'path',{class:'ln',stroke:robe,'stroke-width':26}),aR=mk(g,'path',{class:'ln',stroke:robe,'stroke-width':26});
+  const hL=mk(g,'circle',{r:12,fill:skin}),hR=mk(g,'circle',{r:12,fill:skin});
+  mk(g,'rect',{x:-10,y:-240,width:20,height:24,fill:'#B98A6A'});
+  mk(g,'circle',{cx:0,cy:-262,r:36,fill:skin});
+  mk(g,'path',{d:'M-36 -262Q-36 -212 0 -206Q36 -212 36 -262Q18 -244 0 -244Q-18 -244 -36 -262Z',fill:'#2A211E'});
+  if(kufi)mk(g,'path',{d:'M-37 -270Q-34 -302 0 -304Q34 -302 37 -270Z',fill:'#F2EEE6'});
+  const eL=mk(g,'ellipse',{cx:-12,cy:-264,rx:3.2,ry:3.6,fill:'#1C1513'}),eR=mk(g,'ellipse',{cx:12,cy:-264,rx:3.2,ry:3.6,fill:'#1C1513'});
+  const P={rest:[[-28,-212],[-40,-150],[-36,-96],[28,-212],[40,-150],[36,-96]],
+    point:[[-28,-212],[-40,-150],[-36,-96],[28,-212],[90,-200],[150,-205]],
+    heart:[[-28,-212],[-40,-150],[-36,-96],[28,-212],[40,-160],[0,-170]],
+    self:[[-28,-212],[-40,-150],[-36,-96],[28,-212],[60,-170],[10,-190]],
+    shrug:[[-28,-212],[-80,-170],[-96,-210],[28,-212],[80,-170],[96,-210]],
+    hold:[[-28,-212],[-40,-150],[-36,-96],[28,-212],[70,-160],[110,-150]]};
+  return{g,update({x,y,s=1,pose='rest',pose2=null,m=0,dir=1,look=0,op=1}){
+    let a=P[pose];if(pose2)a=a.map((p,i)=>[lerp(p[0],P[pose2][i][0],m),lerp(p[1],P[pose2][i][1],m)]);
+    g.setAttribute('transform',`translate(${x} ${y}) scale(${s*dir} ${s})`);g.setAttribute('opacity',op);
+    aL.setAttribute('d',`M${a[0]}L${a[1]}L${a[2]}`);aR.setAttribute('d',`M${a[3]}L${a[4]}L${a[5]}`);
+    hL.setAttribute('cx',a[2][0]);hL.setAttribute('cy',a[2][1]);hR.setAttribute('cx',a[5][0]);hR.setAttribute('cy',a[5][1]);
+    eL.setAttribute('cx',-12+look*6);eR.setAttribute('cx',12+look*6);}};
+}
+
+/* تجهيز */
+const DUST=[...Array(80)].map(()=>({c:mk($('dust'),'circle',{cx:rnd()*1080,cy:rnd()*1920,r:.8+rnd()*1.8,fill:'#EAF4F2'}),p:rnd()*6,s:.5+rnd()}));
+const ROBES=['#5D7A8C','#8E6E5A','#4F6B60','#A68A6D','#6E5A73'];
+const PEOPLE=[160,360,720,920].map((x,i)=>({f:person($('people'),{robe:ROBES[i],kufi:i%2===0,spot:true}),x}));
+const HERO_L=person($('heroL'));
+const SPOTS=[[520,1400],[560,1460],[510,1500]].map(([x,y])=>mk($('mirrorSpots'),'circle',{cx:x,cy:y,r:16,fill:'#1A0A10',stroke:'#E0675E','stroke-width':4,opacity:0}));
+const BRO=person($('brother'),{robe:'#5D7A8C',spot:true});
+const BACKA=[0,1,2].map(i=>mk($('backArrows'),'path',{d:`M110 ${30+i*44}H220M190 ${10+i*44}L220 ${30+i*44}L190 ${50+i*44}`}));
+for(let i=0;i<14;i++){const a=i/14*Math.PI*2;mk($('rays5'),'line',{x1:540+Math.cos(a)*420,y1:1000+Math.sin(a)*420,x2:540+Math.cos(a)*560,y2:1000+Math.sin(a)*560})}
+const HERO_H=person($('heroH'));
+const SINNER=person($('sinner'),{robe:'#6E5A73',kufi:false});
+const PA=person($('pairA')),PB=person($('pairB'),{robe:'#5D7A8C'});
+
+/* الكلام */
+const capEl=$('cap');let lastCap=-1,capWords=[];
+function drawCaption(t){
+  const i=CAPS.findIndex(c=>t>=c[0]-.05&&t<c[1]+.15);
+  if(i!==lastCap){lastCap=i;capEl.innerHTML='';capWords=[];
+    if(i>=0){capEl.className='cap'+(CAPS[i][2].length>6?' long':'');CAPS[i][2].forEach(w=>{const s=document.createElement('span');s.textContent=w[0];if(w[2])s.className='a';capEl.appendChild(s);capWords.push(s)})}}
+  if(i<0)return;const[,end,words]=CAPS[i],out=1-seg(t,end,end+.15);
+  capWords.forEach((s,k)=>{const wt=words[k][1],p=easeOut(seg(t,wt-.04,wt+.12)),pop=words[k][2]?back(seg(t,wt-.04,wt+.2)):1;
+    s.style.opacity=p*out;s.style.transform=`translateY(${(1-p)*20}px) scale(${words[k][2]?(t<wt?.6:pop):1})`;s.style.filter=`blur(${(1-p)*6}px)`});
+}
+
+function render(t){
+  drawCaption(t);
+  DUST.forEach(o=>o.c.setAttribute('opacity',.1+.3*(.5+.5*Math.sin(o.p+t*1.3*o.s))));
+  let sx=0,sy=0,rot=0;HITS.forEach(h=>{const d=t-h;if(d>=0&&d<.35){const k=Math.exp(-d*12);sx+=Math.sin(d*90)*20*k;sy+=Math.cos(d*77)*14*k;rot+=Math.sin(d*60)*1.1*k}});
+  $('cam').setAttribute('transform',`translate(${sx} ${sy}) rotate(${rot} 540 960)`);
+  let flash=0;
+  SC.forEach(([id,a,b],k)=>{const e=$(id);const vis=t>=a-.001&&t<b;e.style.display=vis?'':'none';if(!vis)return;
+    const inK=k===0?1:easeOut(seg(t,a,a+.22)),outK=k===SC.length-1?0:ease(seg(t,b-.18,b));
+    e.setAttribute('transform',`translate(${(1-inK)*320-outK*320} 0)`);const bl=(1-inK)*18+outK*18;e.style.filter=bl>.3?`blur(${bl}px)`:'';
+    if(k>0)flash=Math.max(flash,.4*(1-seg(t,a,a+.16)))});
+  HITS.forEach(h=>{if(t>=h&&t<h+.12)flash=Math.max(flash,.16*(1-seg(t,h,h+.12)))});
+  $('flash').style.opacity=flash;
+
+  /* 1-2) العدسة على الناس، وبعدين بتلف على البطل */
+  if(t<7.9){PEOPLE.forEach((p,i)=>p.f.update({x:p.x,y:1600+(i%2)*40,s:1.05,look:p.x<540?1:-1}));
+    const self=easeOut(seg(t,6.3,6.9));
+    HERO_L.update({x:540,y:1700,s:1.35,pose:'hold',pose2:'self',m:self});
+    let lx,ly;if(t<6.3){const k=(t*.55)%1;lx=160+Math.abs(Math.sin(t*1.1))*760;ly=1380+Math.sin(t*2)*60}else{lx=lerp(700,540,self);ly=lerp(1380,1440,self)}
+    $('lens').setAttribute('transform',`translate(${lx} ${ly}) rotate(${self*90})`);
+    SPOTS.forEach((s,i)=>s.setAttribute('opacity',seg(t,6.6+i*.15,6.8+i*.15)));}
+
+  /* 3-4) الصباع بيشاور، وتلاتة راجعين عليك */
+  if(t>=7.9&&t<15.2){BRO.update({x:200,y:1500,s:1.1,pose:'rest',pose2:'shrug',m:seg(t,10.1,10.5)*.5});
+    const back3=seg(t,11.9,12.4);
+    $('hand').setAttribute('transform',`translate(${lerp(1300,640,easeOut(seg(t,7.95,8.6)))} 1150) scale(${punch(t,8.84,1.25)*(t>14.86?punch(t,14.86,1.2):1)})`);
+    $('backGlow').setAttribute('opacity',back3*(1+.1*Math.sin(t*8)));
+    BACKA.forEach((a,i)=>{a.setAttribute('opacity',seg(t,11.95+i*.12,12.1+i*.12));a.setAttribute('transform',`translate(${Math.sin(t*8+i)*8} 0)`)});
+}
+
+  /* 5) قدر الله: لفّة بتنفرد */
+  if(t>=15.2&&t<25.1){const op=easeOut(seg(t,17.4,18.6));const w=lerp(20,660,op);
+    $('paper').setAttribute('x',-w/2);$('paper').setAttribute('width',w);$('paper').setAttribute('y',-lerp(40,140,op));$('paper').setAttribute('height',lerp(80,280,op));
+    $('rollL').setAttribute('x',-w/2-40);$('rollR').setAttribute('x',w/2);$('rollL').setAttribute('y',-lerp(80,170,op));$('rollR').setAttribute('y',-lerp(80,170,op));
+    $('rollL').setAttribute('height',lerp(160,340,op));$('rollR').setAttribute('height',lerp(160,340,op));
+    $('qadarT').setAttribute('opacity',seg(t,18.6,19.0)*(t>19.72?1:.6));$('qadarT').setAttribute('transform',`scale(${t>19.72?punch(t,19.72,1.3):1})`);
+    $('rays5').setAttribute('opacity',.6*seg(t,19.7,20.2));$('rays5').setAttribute('transform',`rotate(${t*6} 540 1000)`);
+    $('scroll').setAttribute('transform',`translate(540 1000) scale(${lerp(.8,1,easeOut(seg(t,15.3,16)))})`);}
+
+  /* 6) ما عيّرته: الإيد بتنزل على القلب */
+  if(t>=25.1&&t<30.1){const m=easeOut(seg(t,27.4,28.4));HERO_H.update({x:540,y:1680,s:1.6,pose:'point',pose2:'heart',m});
+    $('heartIcon').setAttribute('opacity',seg(t,28.4,28.8));$('heartIcon').setAttribute('transform',`translate(540 1440) scale(${.7*punch(t,28.56,1.8)*(1+.06*Math.sin(t*6))})`);}
+
+  /* 7) القدر مش حجة */
+  if(t>=30.1&&t<38.9){SINNER.update({x:440,y:1560,s:1.3,pose:'hold'});
+    const brk=seg(t,35.34,35.8);
+    $('shL').setAttribute('transform',`translate(${-brk*90} ${brk*120}) rotate(${-brk*25})`);$('shR').setAttribute('transform',`translate(${brk*90} ${brk*140}) rotate(${brk*25})`);
+    $('shield').setAttribute('opacity',(1-seg(t,35.9,36.3))*seg(t,30.2,30.6));
+    $('arrowYou').setAttribute('opacity',seg(t,36.6,36.9)*(1-seg(t,37.8,38.0)));
+    $('kAna').setAttribute('opacity',t>37.94?1:0);$('kAna').setAttribute('transform',`translate(540 880) scale(${punch(t,37.94)}) translate(-540 -880)`);}
+
+  /* 8) ما تعيّرش أخوك */
+  if(t>=38.9){PA.update({x:420,y:1650,s:1.4,pose:'rest',look:1});PB.update({x:680,y:1650,s:1.4,pose:'rest',look:-1});
+    const arm=easeOut(seg(t,41.6,42.6));const sx0=420+28*1.4,sy0=1650-212*1.4,ex=lerp(420+40*1.4,680-28*1.4,arm),ey=lerp(1650-96*1.4,1650-210*1.4,arm);
+    $('shoulderArm').setAttribute('d',`M${sx0} ${sy0}L${lerp(sx0+20,(sx0+ex)/2,arm)} ${lerp(sy0+80,sy0-30,arm)}L${ex} ${ey}`);
+    $('kEnd').setAttribute('opacity',t>39.66?1:0);$('kEnd').setAttribute('transform',`translate(540 820) scale(${punch(t,39.66)*(t>44.96?punch(t,44.96,1.2):1)}) translate(-540 -820)`);}
+}
+
+window.renderAt=render;
+document.fonts.ready.then(()=>{
+  const q=new URLSearchParams(location.search);
+  if(q.has('t'))render(+q.get('t'));
+  else{const t0=performance.now();const loop=()=>{render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)};loop()}
+  window.ready=true;
+});
+</script>
+</body>
+</html>
