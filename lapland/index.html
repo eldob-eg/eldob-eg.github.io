@@ -2678,9 +2678,11 @@ function timo() {
 }
 
 /* ---- snow globe ---- */
+// photos of the two of us: the globe and the memory game skip pictures of things
+const usPhotos = () => (DATA.photos || []).filter(p => !/gift-/.test(p.name || ""));
 function globe() {
   const G = DATA.globe; if (!G) { $("#globe").hidden = true; return; }
-  const p = (DATA.photos || [])[0];
+  const p = usPhotos()[0];
   if (p) media(p).then(u => { p.url = u; $("#globeImg").src = u; }).catch(() => {});
   const cv = $("#globeSnow"), x = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2), S = 230 * dpr;
   cv.width = cv.height = S;
@@ -2929,7 +2931,7 @@ function arcade() {
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 function memoryGame(area, A) {
-  const pool = [...(DATA.photos || []).slice(0, 4), ...((DATA.timo || {}).photos || []).slice(0, 4)];
+  const pool = [...usPhotos().slice(0, 4), ...((DATA.timo || {}).photos || []).slice(0, 4)];
   const cards = shuffle(pool.flatMap((p, i) => [i, i]));
   area.innerHTML = `<p class="note">اقلبي كارتين… ولو نفس الصورة يفضلوا مفتوحين 🃏</p>
     <div class="mstat"><span id="mMoves">Moves 0</span><span id="mBest"></span><span id="mTime">0s</span></div>
