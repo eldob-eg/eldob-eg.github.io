@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 }
 .light{animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
-.smoke{animation:smoke 6s ease-out infinite;opacity:0}
+.smoke{animation:smoke 6s ease-out infinite;opacity:0;transform-box:fill-box;transform-origin:center}
 @keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.35}100%{opacity:0;transform:translate(-26px,-70px) scale(2.2)}}
 
 /* ---------- lock screen ---------- */
@@ -711,10 +711,10 @@ footer button{margin-top:10px;font-size:13px;color:rgba(200,220,255,.55);text-de
 .cake svg{width:100%;height:auto;overflow:visible}
 .cake .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
 .cake .fl.out{animation:none;opacity:0;transition:opacity .25s}
-.cake .smoke{opacity:0}
-.cake .smoke.go{animation:smoke 1.6s ease-out forwards}
+.cake .smoke{opacity:0;animation:none;transform-box:fill-box;transform-origin:center}
+.cake .smoke.go{animation:cakeSmoke 1.6s ease-out forwards}
 @keyframes flick{0%{transform:scale(1,1) rotate(-3deg)}100%{transform:scale(.88,1.12) rotate(3deg)}}
-@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-26px) scale(1.8)}}
+@keyframes cakeSmoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-26px) scale(1.8)}}
 .bday .hint{white-space:pre-line;color:var(--muted);margin:6px 0 12px;unicode-bidi:plaintext}
 .bday .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .bday .wishline{font:24px/1.8 var(--script);white-space:pre-line;margin:14px 0 4px;color:#ffe3a3;text-shadow:0 0 16px rgba(255,211,110,.5)}
