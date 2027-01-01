@@ -1073,6 +1073,7 @@ html{background:#060a17;min-height:100%}
   linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 55%) -200% 0/200% 100% no-repeat;animation:iceshine 5s ease-in-out infinite}
 @keyframes iceshine{0%,60%{background-position:-200% 0}100%{background-position:200% 0}}
 .iceblock .frozen{position:relative;z-index:1;font:800 19px/1.9 "Cairo",sans-serif;color:#082440;filter:blur(3.2px);opacity:.9;text-shadow:0 0 1px rgba(255,255,255,.4);padding-bottom:18px;text-align:center;unicode-bidi:plaintext;transition:filter .2s,opacity .2s}
+.kp.long .frozen{font-size:16px;line-height:1.85;max-height:215px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.kp.long .iceblock{padding-bottom:46px}.kp.long .wa-bubble p{font-size:15.5px;line-height:1.85}
 .iceblock .crack{position:absolute;inset:0;pointer-events:none;opacity:.5}
 .iceblock .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-weight:800;font-size:13.5px;color:#0d2a4a;text-shadow:0 1px 0 rgba(255,255,255,.6)}
 .iceblock.hold{transform:scale(.985)}
@@ -4677,8 +4678,8 @@ function keepPopup(next) {
 }
 function keepWords() {
   const K = DATA.keep, box = $("#keepList"); if (!K || !box) return;
-  const fmtT = s => { const d = parseLocal(s), h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0"); return `${d.getDate()} ${d.toLocaleDateString("en-GB", { month: "short" })} · ${(h % 12) || 12}:${m} ${h < 12 ? "AM" : "PM"}`; };
-  box.innerHTML = K.items.map((it, k) => `<div class="kp" data-k="${k}">
+  const fmtT = s => { const d = parseLocal(s), h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0"); const day = `${d.getDate()} ${d.toLocaleDateString("en-GB", { month: "short" })}`; if (!s.includes("T")) return day; return `${day} · ${(h % 12) || 12}:${m} ${h < 12 ? "AM" : "PM"}`; };
+  box.innerHTML = K.items.map((it, k) => `<div class="kp${it.text.length > 300 ? " long" : ""}" data-k="${k}">
       <div class="iceblock" role="button" aria-label="Melt the ice"><svg class="crack" viewBox="0 0 300 190" preserveAspectRatio="none"><path d="M20 30 L70 60 L60 95 L110 120 M200 20 L180 70 L230 90 L215 140 M120 170 L150 130 L140 100" stroke="#fff" stroke-width="1.2" fill="none"/></svg>
         <p class="frozen">${esc(it.text)}</p><span class="hint">${esc(K.hint)}</span></div>
       <div class="revealed" hidden>
@@ -4688,7 +4689,7 @@ function keepWords() {
         <div class="reply"><p class="rtxt"></p><p class="sig">— ${esc(DATA.from || "")} 🤍</p></div>
         <div class="share">${waBtn(K.wa)}</div>
         <button class="btn ghost again" type="button">🧊 جمّديه تاني</button>
-      </div></div>`).join("");
+      </div></div>`).reverse().join("");   // newest first
   box.querySelectorAll(".kp").forEach(el => {
     const k = +el.dataset.k, it = K.items[k], ice = el.querySelector(".iceblock"), fr = el.querySelector(".frozen"), rv = el.querySelector(".revealed");
     const graphemes = t => (window.Intl && Intl.Segmenter) ? [...new Intl.Segmenter("ar", { granularity: "grapheme" }).segment(t)].map(x => x.segment) : [...t];
